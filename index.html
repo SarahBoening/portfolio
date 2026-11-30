@@ -30,8 +30,8 @@
       </nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Sprache">
-          <a aria-current="true"><span aria-hidden="true">DE</span><span class="visually-hidden">Deutsch</span></a>
-          <a href="en/index.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>
+          <a href="index.html" aria-current="page"><span aria-hidden="true">DE</span><span class="visually-hidden">Deutsch</span></a>
+          <a href="en/index.html" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden" lang="en">English</span></a>
         </div>
         <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Dunkles Design">
           <svg class="icon icon--20 icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -66,23 +66,23 @@
           <a class="btn btn--primary btn--icon" href="#kontakt">Kontakt aufnehmen <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
           <a class="btn btn--soft" href="#projekte">Projekte ansehen</a>
         </div>
-        <p class="hero__note"><svg width="44" height="30" viewBox="0 0 44 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 26C30 27 14 24 8 8"/><path d="M3 13l5-6 6 4"/></svg> spricht fließend Figma und Python</p>
-        <ul class="facts" aria-label="Kurzfakten">
-          <li><strong>5,5 Jahre</strong><span>Software &amp; Data Science</span></li>
-          <li><strong>1,5 Jahre</strong><span>UX Research</span></li>
-          <li><strong>M.Sc. 1,1</strong><span>Medieninformatik</span></li>
-        </ul>
+        <dl class="facts">
+          <div><dt>Software &amp; Data Science</dt><dd>5,5 Jahre</dd></div>
+          <div><dt>UX Research</dt><dd>1,5 Jahre</dd></div>
+          <div><dt>Medieninformatik</dt><dd>M.Sc. 1,1</dd></div>
+        </dl>
       </div>
       <div class="hero__visual">
         <div class="shell portrait">
           <div class="core">
             <span class="portrait__blob" aria-hidden="true"></span>
-            <img class="portrait__img" src="assets/img/sarah-pixel.svg" width="320" height="440" alt="Pixel-Art-Illustration von Sarah Böning mit Brille, langen blonden Haaren und blauem Shirt" fetchpriority="high">
+            <img class="portrait__img" src="assets/img/sarah-pixel.svg" width="320" height="440" alt="Sarah Böning als Pixel-Art-Figur: verbindet Forschung, Code &amp; Daten und Product Design und spricht fließend Figma und Python" fetchpriority="high">
           </div>
         </div>
         <span class="tag tag--research" aria-hidden="true">Forschung</span>
         <span class="tag tag--code" aria-hidden="true">Code &amp; Daten</span>
         <span class="tag tag--design" aria-hidden="true">Product Design</span>
+        <p class="hero__note" aria-hidden="true"><svg width="44" height="30" viewBox="0 0 44 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 26C30 27 14 24 8 8"/><path d="M3 13l5-6 6 4"/></svg> spricht fließend Figma und Python</p>
       </div>
     </section>
 
@@ -105,10 +105,11 @@
             <h3 class="display-2">Pfotenfinder</h3>
             <p style="font-size:19px;font-weight:600">Passende Vermittlung von Tierschutztieren</p>
             <p class="body-2">Viele Adoptionen scheitern nicht am guten Willen, sondern an der zu späten Passungsfrage. Pfotenfinder dreht die Suche um: erst klären, was zum eigenen Alltag passt, dann verlieben.</p>
-            <dl class="stats stats--insight">
-              <div><dt>Kern-Insight</dt><dd>Es fehlt ein Passungscheck, bevor man sich in ein Tier verliebt.</dd></div>
-            </dl>
-            <a class="btn btn--ink btn--icon stretched-link" href="projekte/pfotenfinder.html">Case Study lesen<span class="visually-hidden">: Pfotenfinder</span> <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+            <div class="key-insight">
+              <h4 class="key-insight__label">Kern-Insight</h4>
+              <p class="key-insight__text">Es fehlt ein Passungscheck, bevor man sich in ein Tier verliebt.</p>
+            </div>
+            <a class="btn btn--ink btn--icon" href="projekte/pfotenfinder.html">Case Study lesen<span class="visually-hidden">: Pfotenfinder</span> <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
           </div>
           <div class="project__media">
             <img class="shot-desktop" src="assets/img/pfotenfinder-desktop.webp" width="1600" height="1138" loading="lazy" alt="Pfotenfinder Desktop-Entwurf für das Tierheim Musterstadt: Titel „Zuhause gesucht, zueinander gefunden.“ über einem Foto, auf dem sich ein Tier an Füße in Wollsocken kuschelt, darunter „So funktioniert’s“ in drei Schritten und die Buttons Hund finden und Katze finden">
@@ -116,7 +117,7 @@
           </div>
         </div>
       </article>
-      <!-- TODO: Zweite Case Study (die zwei besten bleiben auf der Startseite) als weiteren <article class="project reveal"> hier einfügen, mit stretched-link wie oben -->
+      <!-- TODO: Zweite Case Study (die zwei besten bleiben auf der Startseite) als weiteren <article class="project reveal"> hier einfügen -->
 
       <p style="margin-top:48px"><a class="btn btn--soft btn--icon" href="projekte.html">Alle Projekte ansehen <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></p>
     </section>

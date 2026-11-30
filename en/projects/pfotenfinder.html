@@ -31,8 +31,8 @@
       </nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language">
-          <a href="../../projekte/pfotenfinder.html" lang="de" hreflang="de"><span aria-hidden="true">DE</span><span class="visually-hidden">Deutsch</span></a>
-          <a aria-current="true"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>
+          <a href="../../projekte/pfotenfinder.html" hreflang="de"><span aria-hidden="true">DE</span><span class="visually-hidden" lang="de">Deutsch</span></a>
+          <a href="pfotenfinder.html" aria-current="page"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>
         </div>
         <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode">
           <svg class="icon icon--20 icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -236,7 +236,7 @@
       <div class="grid-auto" style="--min:320px">
         <div class="shell reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body)">Module, not portal</h3><p class="body-2">The opportunity isn't another placement platform that demands extra upkeep from associations and bothers searchers with ads. Pfotenfinder goes to the associations, to where the trust already is. In the business model canvas I set it up as an affordable subscription: associations are funded by donations, so the model has to stay lean. I found no comparable offer for the German market.</p></div></div>
         <div class="shell shell--b reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body)">Ethics as a design criterion</h3><p class="body-2">Existing matching tools put pressure on people with language: “your new best friend” next to numbers of killed animals. If you then don't find a match, you feel guilty. My guardrails: factual statements, no suggestive promises, and a result without a match is not the person's failure.</p></div></div>
-        <div class="shell shell--c shell--accent reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body);color:var(--accent)">Responsible design</h3><ul class="list"><li>Alt texts that describe the animal</li><li>Matching without forced swiping, also usable by keyboard</li><li>Plain language for terms like adoption fee, home check or giardia</li></ul></div></div>
+        <div class="shell shell--c shell--accent reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body);color:var(--accent)">Responsible design</h3><ul class="list" role="list"><li>Alt texts that describe the animal</li><li>Matching without forced swiping, also usable by keyboard</li><li>Plain language for terms like adoption fee, home check or giardia</li></ul></div></div>
       </div>
     </section>
 
@@ -312,12 +312,12 @@
       </div>
 
       <h3 class="kicker case-sub">From findings to backlog</h3>
-      <ul class="facts reveal" aria-label="Tickets from the test sessions">
-        <li><strong>23</strong><span>tickets in total</span></li>
-        <li><strong>6</strong><span>critical: block the flow or undermine trust</span></li>
-        <li><strong>11</strong><span>important: friction that worsens answers or understanding</span></li>
-        <li><strong>6</strong><span>nice-to-have</span></li>
-      </ul>
+      <dl class="facts reveal">
+        <div><dt>tickets in total</dt><dd>23</dd></div>
+        <div><dt>critical: block the flow or undermine trust</dt><dd>6</dd></div>
+        <div><dt>important: friction that worsens answers or understanding</dt><dd>11</dd></div>
+        <div><dt>nice-to-have</dt><dd>6</dd></div>
+      </dl>
       <p class="body-2" style="margin-top:20px;max-width:46em">I prioritised by impact on trust in the matching. The critical and important design tickets went into the revised hi-fi v3.</p>
 
       <h3 class="kicker case-sub">Second test round: hi-fi v3</h3>
@@ -395,7 +395,7 @@
         <div class="grid-auto" style="--min:420px">
           <div class="panel reveal"><h3 class="display-3">Data storage</h3><p class="body-2">Without storage, users would have to fill in the questionnaire again on every visit. With an account and a server, the barrier for associations and data protection would be too high. I chose local storage on the device: no account, no server, requests go straight to the shelter. I gain convenience and trust and give up use across devices.</p></div>
           <div class="panel panel--b reveal"><h3 class="display-3">Real partner, real limits</h3><p class="body-2">At Ein Herz für Streuner the association set the rules:</p>
-            <ul class="list body-2">
+            <ul class="list body-2" role="list">
               <li>The self-disclosure runs through PetOffice, with no interface for prefilling. Instead of faking an integration, I rebuilt the request into a handover.</li>
               <li>The association maintains animal attributes only on its website. The matching has to work with that data.</li>
               <li>Internal placement information must not be published. The case study only shows what is public.</li>
