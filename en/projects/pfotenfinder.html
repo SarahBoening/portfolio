@@ -31,8 +31,8 @@
       </nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language">
-          <a href="../../projekte/pfotenfinder.html" lang="de" hreflang="de"><span aria-hidden="true">DE</span><span class="visually-hidden">Deutsch</span></a>
-          <a aria-current="true"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>
+          <a href="../../projekte/pfotenfinder.html" hreflang="de"><span aria-hidden="true">DE</span><span class="visually-hidden" lang="de">Deutsch</span></a>
+          <a href="pfotenfinder.html" aria-current="page"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>
         </div>
         <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode">
           <svg class="icon icon--20 icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -75,8 +75,8 @@
       <div class="project reveal">
         <div class="case-hero">
           <div class="blob" aria-hidden="true" style="top:-120px;right:-100px;width:420px;height:380px;background:var(--bg);opacity:.45"></div>
-          <img class="shot-desktop" src="../../assets/img/pfotenfinder-desktop.webp" width="1600" height="1138" alt="Pfotenfinder desktop design for the shelter Tierheim Musterstadt: title “Zuhause gesucht, zueinander gefunden.” (home wanted, found each other) over a photo of an animal snuggled against feet in wool socks, followed by a three-step “how it works” box and buttons to find a dog or a cat">
-          <img class="shot-mobile" src="../../assets/img/pfotenfinder-mobile.webp" width="402" height="874" alt="Pfotenfinder mobile design of the home page: title “Zuhause gesucht, zueinander gefunden.” (home wanted, found each other), three steps and buttons to find a dog, find a cat or “not sure yet, help me”">
+          <img class="shot-desktop" src="../../assets/img/pfotenfinder-desktop.webp" width="1600" height="1138" alt="">
+          <img class="shot-mobile" src="../../assets/img/pfotenfinder-mobile.webp" width="402" height="874" alt="">
         </div>
       </div>
     </section>
@@ -236,7 +236,7 @@
       <div class="grid-auto" style="--min:320px">
         <div class="shell reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body)">Module, not portal</h3><p class="body-2">The opportunity isn't another placement platform that demands extra upkeep from associations and bothers searchers with ads. Pfotenfinder goes to the associations, to where the trust already is. In the business model canvas I set it up as an affordable subscription: associations are funded by donations, so the model has to stay lean. I found no comparable offer for the German market.</p></div></div>
         <div class="shell shell--b reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body)">Ethics as a design criterion</h3><p class="body-2">Existing matching tools put pressure on people with language: “your new best friend” next to numbers of killed animals. If you then don't find a match, you feel guilty. My guardrails: factual statements, no suggestive promises, and a result without a match is not the person's failure.</p></div></div>
-        <div class="shell shell--c shell--accent reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body);color:var(--accent)">Responsible design</h3><ul class="list"><li>Alt texts that describe the animal</li><li>Matching without forced swiping, also usable by keyboard</li><li>Plain language for terms like adoption fee, home check or giardia</li></ul></div></div>
+        <div class="shell shell--c shell--accent reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body);color:var(--accent)">Responsible design</h3><ul class="list" role="list"><li>Alt texts that describe the animal</li><li>Matching without forced swiping, also usable by keyboard</li><li>Plain language for terms like adoption fee, home check or giardia</li></ul></div></div>
       </div>
     </section>
 
@@ -261,11 +261,11 @@
         <h3 class="kicker case-sub" style="margin-top:0">Visual design</h3>
         <div class="gallery">
           <figure class="shell gallery__wide reveal">
-            <img src="../../assets/img/pfotenfinder-moodboard.webp" width="1600" height="901" loading="lazy" alt="Pfotenfinder moodboard: warm cream and brown tones, handwritten headlines, photos of dogs and cats, early UI sketches">
+            <img src="../../assets/img/pfotenfinder-moodboard.webp" width="1600" height="901" loading="lazy" alt="Moodboard: warm cream and brown tones, handwritten headlines, photos of dogs and cats, early UI sketches">
             <figcaption>Moodboard: warm, trustworthy, personal, but adaptable</figcaption>
           </figure>
           <figure class="gallery__phone reveal">
-            <img src="../../assets/img/pfotenfinder-mobile.webp" width="402" height="874" loading="lazy" alt="Pfotenfinder mobile design of the home page: title “Zuhause gesucht, zueinander gefunden.” (home wanted, found each other), three steps and buttons to find a dog, find a cat or “not sure yet, help me”">
+            <img src="../../assets/img/pfotenfinder-mobile.webp" width="402" height="874" loading="lazy" alt="">
             <figcaption style="text-align:center">Home page, mobile</figcaption>
           </figure>
         </div>
@@ -312,12 +312,12 @@
       </div>
 
       <h3 class="kicker case-sub">From findings to backlog</h3>
-      <ul class="facts reveal" aria-label="Tickets from the test sessions">
-        <li><strong>23</strong><span>tickets in total</span></li>
-        <li><strong>6</strong><span>critical: block the flow or undermine trust</span></li>
-        <li><strong>11</strong><span>important: friction that worsens answers or understanding</span></li>
-        <li><strong>6</strong><span>nice-to-have</span></li>
-      </ul>
+      <dl class="facts reveal">
+        <div><dt>tickets in total</dt><dd>23</dd></div>
+        <div><dt>critical: block the flow or undermine trust</dt><dd>6</dd></div>
+        <div><dt>important: friction that worsens answers or understanding</dt><dd>11</dd></div>
+        <div><dt>nice-to-have</dt><dd>6</dd></div>
+      </dl>
       <p class="body-2" style="margin-top:20px;max-width:46em">I prioritised by impact on trust in the matching. The critical and important design tickets went into the revised hi-fi v3.</p>
 
       <h3 class="kicker case-sub">Second test round: hi-fi v3</h3>
@@ -395,7 +395,7 @@
         <div class="grid-auto" style="--min:420px">
           <div class="panel reveal"><h3 class="display-3">Data storage</h3><p class="body-2">Without storage, users would have to fill in the questionnaire again on every visit. With an account and a server, the barrier for associations and data protection would be too high. I chose local storage on the device: no account, no server, requests go straight to the shelter. I gain convenience and trust and give up use across devices.</p></div>
           <div class="panel panel--b reveal"><h3 class="display-3">Real partner, real limits</h3><p class="body-2">At Ein Herz für Streuner the association set the rules:</p>
-            <ul class="list body-2">
+            <ul class="list body-2" role="list">
               <li>The self-disclosure runs through PetOffice, with no interface for prefilling. Instead of faking an integration, I rebuilt the request into a handover.</li>
               <li>The association maintains animal attributes only on its website. The matching has to work with that data.</li>
               <li>Internal placement information must not be published. The case study only shows what is public.</li>
@@ -420,23 +420,23 @@
       <h3 class="kicker screens-title" style="font-family:var(--font-body);margin-top:0">The happy path in five screens</h3>
       <ol class="screens reveal" tabindex="0" aria-label="Happy path screens, scrolls horizontally">
         <li><figure>
-          <img src="../../assets/img/pfotenfinder-screen-alltag.webp" width="402" height="874" loading="lazy" alt="Questionnaire step 1 of 3, “Tell us about your everyday life”: dropdowns for living situation, age and time away from home on weekdays, checkboxes for who else lives in the household, Cancel and Next buttons">
+          <img src="../../assets/img/pfotenfinder-screen-alltag.webp" width="402" height="874" loading="lazy" alt="">
           <figcaption><strong>Everyday life first</strong>Three short steps with visible progress, before the first animal photo. Answers stay on the device until a request is sent.</figcaption>
         </figure></li>
         <li><figure>
-          <img src="../../assets/img/pfotenfinder-screen-erfahrung.webp" width="402" height="874" loading="lazy" alt="Questionnaire step 2 of 3, “Your experience”: questions about previous dogs and rescue animals, multiple choice on experience such as anxious dogs or livestock guardian dogs with a short explanation of the terms, question about dog school">
+          <img src="../../assets/img/pfotenfinder-screen-erfahrung.webp" width="402" height="874" loading="lazy" alt="">
           <figcaption><strong>Jargon explained</strong>What an anxious dog or a livestock guardian dog is sits right next to the question, so nobody misjudges themselves out of not knowing.</figcaption>
         </figure></li>
         <li><figure>
-          <img src="../../assets/img/pfotenfinder-screen-ergebnis.webp" width="402" height="874" loading="lazy" alt="Results list “4 animals match you”, sorted by match: Bello 92 %, Fiffi 88 %, Struppi 81 %, Idefix 74 %, each with one reason for and one thing to consider">
+          <img src="../../assets/img/pfotenfinder-screen-ergebnis.webp" width="402" height="874" loading="lazy" alt="">
           <figcaption><strong>Reasons, not photos</strong>Every match shows what fits and what to watch out for, plus the distance to the shelter. Fit comes before falling in love.</figcaption>
         </figure></li>
         <li><figure>
-          <img src="../../assets/img/pfotenfinder-screen-detail.webp" width="402" height="874" loading="lazy" alt="Bello's detail page: photo gallery, “92 % match” with a note that the score is calculated from your own answers, key facts, origin and source of the information, a “What fits” section and a “Request Bello” button">
+          <img src="../../assets/img/pfotenfinder-screen-detail.webp" width="402" height="874" loading="lazy" alt="">
           <figcaption><strong>A match you can follow</strong>How the score is calculated and who provided the information is shown right there. This addresses the riskiest assumption: trust in the pre-selection.</figcaption>
         </figure></li>
         <li><figure>
-          <img src="../../assets/img/pfotenfinder-screen-anfrage.webp" width="402" height="874" loading="lazy" alt="Confirmation “Thanks – your request for Bello has arrived”: note that the shelter will get in touch within about 5 days, three next steps and a “See more matches” button">
+          <img src="../../assets/img/pfotenfinder-screen-anfrage.webp" width="402" height="874" loading="lazy" alt="">
           <figcaption><strong>No radio silence</strong>The answers go along as the self-disclosure. Afterwards it's clear when the shelter will get back and what happens next.</figcaption>
         </figure></li>
       </ol>

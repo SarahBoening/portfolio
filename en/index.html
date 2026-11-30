@@ -33,9 +33,8 @@
         </nav>
         <div class="header-tools">
           <div class="lang-switch" role="group" aria-label="Language">
-            <a href="../index.html" lang="de" hreflang="de"><span aria-hidden="true">DE</span><span
-                class="visually-hidden">Deutsch</span></a>
-            <a aria-current="true"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>
+            <a href="../index.html" hreflang="de"><span aria-hidden="true">DE</span><span class="visually-hidden" lang="de">Deutsch</span></a>
+            <a href="index.html" aria-current="page"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>
           </div>
           <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode">
             <svg class="icon icon--20 icon-moon" viewBox="0 0 24 24" aria-hidden="true">
@@ -82,28 +81,28 @@
                 </svg></span></a>
             <a class="btn btn--soft" href="#work">See projects</a>
           </div>
-          <p class="hero__note"><svg width="44" height="30" viewBox="0 0 44 30" fill="none" stroke="currentColor"
-              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M40 26C30 27 14 24 8 8" />
-              <path d="M3 13l5-6 6 4" />
-            </svg> fluent in Figma and Python</p>
-          <ul class="facts" aria-label="Quick facts">
-            <li><strong>5.5 years</strong><span>Software &amp; data science</span></li>
-            <li><strong>1.5 years</strong><span>UX research</span></li>
-            <li><strong>M.Sc.</strong><span>Media Computer Science, with distinction</span></li>
-          </ul>
+          <dl class="facts">
+            <div><dt>Software &amp; data science</dt><dd>5.5 years</dd></div>
+            <div><dt>UX research</dt><dd>1.5 years</dd></div>
+            <div><dt>Media Computer Science, with distinction</dt><dd>M.Sc.</dd></div>
+          </dl>
         </div>
         <div class="hero__visual">
           <div class="shell portrait">
             <div class="core">
               <span class="portrait__blob" aria-hidden="true"></span>
               <img class="portrait__img" src="../assets/img/sarah-pixel.svg" width="320" height="440"
-                alt="Pixel-art illustration of Sarah Böning with glasses, long blonde hair and a blue T-shirt" fetchpriority="high">
+                alt="Sarah Böning: bringing together research, code &amp; data and product design, fluent in Figma and Python" fetchpriority="high">
             </div>
           </div>
           <span class="tag tag--research" aria-hidden="true">Research</span>
           <span class="tag tag--code" aria-hidden="true">Code &amp; data</span>
           <span class="tag tag--design" aria-hidden="true">Product design</span>
+          <p class="hero__note" aria-hidden="true"><svg width="44" height="30" viewBox="0 0 44 30" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M40 26C30 27 14 24 8 8" />
+              <path d="M3 13l5-6 6 4" />
+            </svg> fluent in Figma and Python</p>
         </div>
       </section>
 
@@ -130,13 +129,11 @@
               <p style="font-size:19px;font-weight:600">Matching shelter animals with the right homes</p>
               <p class="body-2">Many adoptions don't fail for lack of good will, but for questioning the fit too late.
                 Pfotenfinder flips the search: first figure out what fits your everyday life, then fall in love.</p>
-              <dl class="stats stats--insight">
-                <div>
-                  <dt>Key insight</dt>
-                  <dd>There's no fit check before people fall in love with an animal.</dd>
-                </div>
-              </dl>
-              <a class="btn btn--ink btn--icon stretched-link" href="projects/pfotenfinder.html">Read case study<span
+              <div class="key-insight">
+                <h4 class="key-insight__label">Key insight</h4>
+                <p class="key-insight__text">There's no fit check before people fall in love with an animal.</p>
+              </div>
+              <a class="btn btn--ink btn--icon" href="projects/pfotenfinder.html">Read case study<span
                   class="visually-hidden">: Pfotenfinder</span> <span
                   class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7 17L17 7M9 7h8v8" />
@@ -145,14 +142,14 @@
             <div class="project__media">
               <img class="shot-desktop" src="../assets/img/pfotenfinder-desktop.webp" width="1600" height="1138"
                 loading="lazy"
-                alt="Pfotenfinder desktop design for the shelter Tierheim Musterstadt: title “Zuhause gesucht, zueinander gefunden.” (home wanted, found each other) over a photo of an animal snuggled against feet in wool socks, followed by a three-step “how it works” box and buttons to find a dog or a cat">
+                alt="">
               <img class="shot-mobile" src="../assets/img/pfotenfinder-mobile.webp" width="402" height="874"
                 loading="lazy"
-                alt="Pfotenfinder mobile design of the home page: title “Zuhause gesucht, zueinander gefunden.” (home wanted, found each other), three steps and buttons to find a dog, find a cat or “not sure yet, help me”">
+                alt="">
             </div>
           </div>
         </article>
-        <!-- TODO: add the second case study (the two best stay on the home page) as another <article class="project reveal"> here, with a stretched-link as above -->
+        <!-- TODO: add the second case study (the two best stay on the home page) as another <article class="project reveal"> here -->
 
         <p style="margin-top:48px"><a class="btn btn--soft btn--icon" href="projects.html">View all projects <span
               class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">

@@ -31,8 +31,8 @@
       </nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Sprache">
-          <a aria-current="true"><span aria-hidden="true">DE</span><span class="visually-hidden">Deutsch</span></a>
-          <a href="../en/projects/pfotenfinder.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>
+          <a href="pfotenfinder.html" aria-current="page"><span aria-hidden="true">DE</span><span class="visually-hidden">Deutsch</span></a>
+          <a href="../en/projects/pfotenfinder.html" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden" lang="en">English</span></a>
         </div>
         <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Dunkles Design">
           <svg class="icon icon--20 icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -75,8 +75,8 @@
       <div class="project reveal">
         <div class="case-hero">
           <div class="blob" aria-hidden="true" style="top:-120px;right:-100px;width:420px;height:380px;background:var(--bg);opacity:.45"></div>
-          <img class="shot-desktop" src="../assets/img/pfotenfinder-desktop.webp" width="1600" height="1138" alt="Pfotenfinder Desktop-Entwurf für das Tierheim Musterstadt: Titel „Zuhause gesucht, zueinander gefunden.“ über einem Foto, auf dem sich ein Tier an Füße in Wollsocken kuschelt, darunter „So funktioniert’s“ in drei Schritten und die Buttons Hund finden und Katze finden">
-          <img class="shot-mobile" src="../assets/img/pfotenfinder-mobile.webp" width="402" height="874" alt="Pfotenfinder Mobil-Entwurf der Startseite: Titel „Zuhause gesucht, zueinander gefunden.“, drei Schritte und die Buttons Hund finden, Katze finden sowie „Weiß ich noch nicht – hilf mir“">
+          <img class="shot-desktop" src="../assets/img/pfotenfinder-desktop.webp" width="1600" height="1138" alt="">
+          <img class="shot-mobile" src="../assets/img/pfotenfinder-mobile.webp" width="402" height="874" alt="">
         </div>
       </div>
     </section>
@@ -236,7 +236,7 @@
       <div class="grid-auto" style="--min:320px">
         <div class="shell reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body)">Modul statt Portal</h3><p class="body-2">Die Chance liegt nicht in einer weiteren Vermittlungsplattform, die Vereinen zusätzliche Pflege abverlangt und Suchende mit Werbung stört. Pfotenfinder kommt zu den Vereinen, dorthin, wo das Vertrauen liegt. Im Business Model Canvas habe ich das als günstiges Abo angelegt: Vereine sind spendenfinanziert, das Modell bleibt bewusst schlank. Ein vergleichbares Angebot für den deutschen Markt habe ich nicht gefunden.</p></div></div>
         <div class="shell shell--b reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body)">Ethik als Designkriterium</h3><p class="body-2">Bestehende Matching-Tools setzen mit Sprache unter Druck: „dein neuer bester Freund“ neben Zahlen zu getöteten Tieren. Findet man dann kein Match, fühlt man sich schuldig. Meine Leitplanken: sachliche Fakten, keine suggestiven Versprechen, und ein Ergebnis ohne Treffer ist kein Scheitern der Person.</p></div></div>
-        <div class="shell shell--c shell--accent reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body);color:var(--accent)">Responsible Design</h3><ul class="list"><li>Alt-Texte, die das Tier beschreiben</li><li>Matching ohne Swipe-Zwang, auch per Tastatur bedienbar</li><li>Einfache Sprache für Fachbegriffe wie Schutzgebühr, Vorkontrolle oder Giardien</li></ul></div></div>
+        <div class="shell shell--c shell--accent reveal"><div class="core"><h3 class="kicker" style="font-family:var(--font-body);color:var(--accent)">Responsible Design</h3><ul class="list" role="list"><li>Alt-Texte, die das Tier beschreiben</li><li>Matching ohne Swipe-Zwang, auch per Tastatur bedienbar</li><li>Einfache Sprache für Fachbegriffe wie Schutzgebühr, Vorkontrolle oder Giardien</li></ul></div></div>
       </div>
     </section>
 
@@ -265,7 +265,7 @@
             <figcaption>Moodboard: warm, vertraulich, persönlich, aber anpassbar</figcaption>
           </figure>
           <figure class="gallery__phone reveal">
-            <img src="../assets/img/pfotenfinder-mobile.webp" width="402" height="874" loading="lazy" alt="Pfotenfinder Mobil-Entwurf der Startseite: Titel „Zuhause gesucht, zueinander gefunden.“, drei Schritte und die Buttons Hund finden, Katze finden sowie „Weiß ich noch nicht – hilf mir“">
+            <img src="../assets/img/pfotenfinder-mobile.webp" width="402" height="874" loading="lazy" alt="">
             <figcaption style="text-align:center">Startseite, mobil</figcaption>
           </figure>
         </div>
@@ -312,12 +312,12 @@
       </div>
 
       <h3 class="kicker case-sub">Vom Befund zum Backlog</h3>
-      <ul class="facts reveal" aria-label="Tickets aus den Test-Sessions">
-        <li><strong>23</strong><span>Tickets insgesamt</span></li>
-        <li><strong>6</strong><span>kritisch: blockieren den Flow oder untergraben das Vertrauen</span></li>
-        <li><strong>11</strong><span>wichtig: Reibung, die Antworten oder Verständnis verschlechtert</span></li>
-        <li><strong>6</strong><span>Nice-to-have</span></li>
-      </ul>
+      <dl class="facts reveal">
+        <div><dt>Tickets insgesamt</dt><dd>23</dd></div>
+        <div><dt>kritisch: blockieren den Flow oder untergraben das Vertrauen</dt><dd>6</dd></div>
+        <div><dt>wichtig: Reibung, die Antworten oder Verständnis verschlechtert</dt><dd>11</dd></div>
+        <div><dt>Nice-to-have</dt><dd>6</dd></div>
+      </dl>
       <p class="body-2" style="margin-top:20px;max-width:46em">Priorisiert habe ich nach der Wirkung auf das Vertrauen ins Matching. Die kritischen und wichtigen Design-Tickets flossen in die überarbeitete HiFi v3.</p>
 
       <h3 class="kicker case-sub">Zweite Testrunde: HiFi v3</h3>
@@ -395,7 +395,7 @@
         <div class="grid-auto" style="--min:420px">
           <div class="panel reveal"><h3 class="display-3">Datenspeicherung</h3><p class="body-2">Ohne Speicherung müssten Nutzer:innen den Fragebogen bei jedem Besuch neu ausfüllen. Mit Konto und Server wäre die Hürde für Vereine und Datenschutz zu hoch. Ich habe mich für lokale Speicherung auf dem Gerät entschieden: kein Konto, kein Server, Anfragen gehen direkt ans Tierheim. Ich gewinne Komfort und Vertrauen und verzichte auf geräteübergreifende Nutzung.</p></div>
           <div class="panel panel--b reveal"><h3 class="display-3">Echter Partner, echte Grenzen</h3><p class="body-2">Bei Ein Herz für Streuner hat der Verein die Spielregeln gesetzt:</p>
-            <ul class="list body-2">
+            <ul class="list body-2" role="list">
               <li>Die Selbstauskunft läuft über PetOffice, ohne Schnittstelle zum Vorausfüllen. Statt eine Integration vorzutäuschen, habe ich die Anfrage zur Übergabe umgebaut.</li>
               <li>Tiermerkmale pflegt der Verein nur auf seiner Website. Das Matching muss mit diesen Daten auskommen.</li>
               <li>Interne Vermittlungsinfos dürfen nicht veröffentlicht werden. Die Case Study zeigt nur, was öffentlich ist.</li>
@@ -420,23 +420,23 @@
       <h3 class="kicker screens-title" style="font-family:var(--font-body);margin-top:0">Der Happy Path in fünf Screens</h3>
       <ol class="screens reveal" tabindex="0" aria-label="Screens des Happy Path, horizontal scrollbar">
         <li><figure>
-          <img src="../assets/img/pfotenfinder-screen-alltag.webp" width="402" height="874" loading="lazy" alt="Fragebogen Schritt 1 von 3, „Erzähl uns von deinem Alltag“: Auswahlfelder zu Wohnsituation, Alter und Abwesenheit an Werktagen, Checkboxen dazu, wer noch im Haushalt lebt, Buttons Abbrechen und Weiter">
+          <img src="../assets/img/pfotenfinder-screen-alltag.webp" width="402" height="874" loading="lazy" alt="">
           <figcaption><strong>Alltag zuerst</strong>Drei kurze Schritte mit sichtbarem Fortschritt, vor dem ersten Tierfoto. Die Angaben bleiben auf dem Gerät, bis eine Anfrage rausgeht.</figcaption>
         </figure></li>
         <li><figure>
-          <img src="../assets/img/pfotenfinder-screen-erfahrung.webp" width="402" height="874" loading="lazy" alt="Fragebogen Schritt 2 von 3, „Deine Erfahrung“: Fragen nach bisherigem Hund und Tierschutztier, Mehrfachauswahl zu Erfahrungen wie Angsthund oder Herdenschutzhund mit kurzer Erklärung der Begriffe, Frage zur Hundeschule">
+          <img src="../assets/img/pfotenfinder-screen-erfahrung.webp" width="402" height="874" loading="lazy" alt="">
           <figcaption><strong>Fachbegriffe erklärt</strong>Was ein Angsthund oder Herdenschutzhund ist, steht direkt an der Frage. So schätzt sich niemand aus Unwissen falsch ein.</figcaption>
         </figure></li>
         <li><figure>
-          <img src="../assets/img/pfotenfinder-screen-ergebnis.webp" width="402" height="874" loading="lazy" alt="Ergebnisliste „4 Tiere passen zu dir“, sortiert nach Match: Bello passt zu 92 %, Fiffi zu 88 %, Struppi zu 81 %, Idefix zu 74 %, jeweils mit einem Grund dafür und einem Hinweis, der dagegen sprechen könnte">
+          <img src="../assets/img/pfotenfinder-screen-ergebnis.webp" width="402" height="874" loading="lazy" alt="">
           <figcaption><strong>Gründe statt Fotos</strong>Jedes Match zeigt, was passt und worauf man achten sollte, dazu die Entfernung zum Tierheim. Die Eignung steht vor dem Verlieben.</figcaption>
         </figure></li>
         <li><figure>
-          <img src="../assets/img/pfotenfinder-screen-detail.webp" width="402" height="874" loading="lazy" alt="Detailseite von Bello: Fotogalerie, „passt zu 92 % zu dir“ mit Hinweis, dass der Wert aus den eigenen Angaben berechnet wird, Eckdaten, Herkunft und Quelle der Angaben, Abschnitt „Das passt“ und Button „Bello anfragen“">
+          <img src="../assets/img/pfotenfinder-screen-detail.webp" width="402" height="874" loading="lazy" alt="">
           <figcaption><strong>Nachvollziehbares Match</strong>Woraus der Wert berechnet ist und von wem die Angaben stammen, steht direkt dabei. Das zahlt auf die riskanteste Annahme ein: Vertrauen in die Vorauswahl.</figcaption>
         </figure></li>
         <li><figure>
-          <img src="../assets/img/pfotenfinder-screen-anfrage.webp" width="402" height="874" loading="lazy" alt="Bestätigung „Danke – deine Anfrage für Bello ist angekommen“: Hinweis, dass sich das Tierheim innerhalb von etwa 5 Tagen meldet, drei nächste Schritte und Button „Weitere Matches ansehen“">
+          <img src="../assets/img/pfotenfinder-screen-anfrage.webp" width="402" height="874" loading="lazy" alt="">
           <figcaption><strong>Keine Funkstille</strong>Die Antworten gehen als Selbstauskunft mit. Danach ist klar, wann sich das Tierheim meldet und was als Nächstes passiert.</figcaption>
         </figure></li>
       </ol>
