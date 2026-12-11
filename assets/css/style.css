@@ -448,6 +448,11 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .journey li:nth-child(2) { margin-top: 56px; }
 .journey li:nth-child(3) { margin-top: 112px; }
 
+/* Beleg-Block unter dem Werdegang: diese Seite als Arbeitsprobe */
+.proof { margin-top: 56px; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; }
+.proof .stack { flex: 1 1 420px; max-width: 44em; }
+.chips--on-ink li { background: rgba(127, 127, 127, 0.18); color: var(--on-ink); }
+
 /* Projekt-Karte */
 .project { padding: 10px; border-radius: var(--r-lg); background: var(--shell); box-shadow: 0 0 0 1px var(--shell-ring); }
 .project__inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); overflow: hidden; background: var(--surface); border-radius: calc(var(--r-lg) - 10px); box-shadow: var(--inset), var(--shadow-float); }
