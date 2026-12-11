@@ -1261,6 +1261,7 @@ button {
 
 .site-footer__links {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.25rem;
   font-size: var(--text-small);
 }

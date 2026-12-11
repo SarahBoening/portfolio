@@ -4,8 +4,8 @@ import { readFile, readdir, access } from 'node:fs/promises'
 import path from 'node:path'
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..')
-// Externe Ziele sind nur als Link erlaubt (kein Laden von Inhalten): LinkedIn, Strato-Datenschutz, Quelle des Rechtstexts
-const externalLinks = ['https://www.linkedin.com/', 'https://www.strato.de/datenschutz/', 'https://www.e-recht24.de']
+// Externe Ziele sind nur als Link erlaubt (kein Laden von Inhalten): LinkedIn, Strato-Datenschutz, Quelle des Rechtstexts, SiteLock-Prüfseite
+const externalLinks = ['https://www.linkedin.com/', 'https://www.strato.de/datenschutz/', 'https://www.e-recht24.de', 'https://secure.sitelock.com/public/verify/sarahboening.de']
 const pages = ['index.html', 'projekte/index.html', 'pfotenfinder/index.html', 'impressum/index.html', 'datenschutz/index.html']
 const errors = []
 const fail = (message) => errors.push(message)
