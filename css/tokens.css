@@ -1,0 +1,105 @@
+/* Design Tokens: einzige Quelle für Farben, Schriften, Typo-Skala, Radien und Abstände.
+   Abgeleitet aus dem Lebenslauf (Palette, Quicksand) und dem Brand-System. */
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../assets/fonts/quicksand/Quicksand-Variable.woff2") format("woff2"),
+    url("../assets/fonts/quicksand/Quicksand-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caveat";
+  src: url("../assets/fonts/caveat/Caveat-Variable.woff2") format("woff2"),
+    url("../assets/fonts/caveat/Caveat-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --color-canvas: #FFFCFC;
+  --color-surface: #FBFEFF;
+  --color-surface-alt: #D8E5E9;
+  --color-text: #1D2230;
+  --color-text-muted: #454F53;
+  --color-divider: #CEDADE;
+  --color-control-border: #606B6F;
+  --color-accent: #2F5F78;
+  --color-accent-hover: #1A4B64;
+  --color-on-accent: #FFFFFF;
+  --color-accent-text: #164860;
+  --color-focus-ring: #1D2230;
+  /* Lebenslauf-Grau, nur für Blob und dekorative Formen (kein Text, keine Rahmen) */
+  --color-blob: #7B868A;
+
+  --font-primary: "Quicksand", sans-serif;
+  --font-secondary: "Caveat", sans-serif;
+
+  --text-display: clamp(3.75rem, 2rem + 7vw, 7rem);
+  --text-h1: clamp(2.75rem, 1.75rem + 4vw, 4.5rem);
+  --text-h2: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-label: 0.8125rem;
+
+  --radius-1: 8px;
+  --radius-2: 16px;
+  --radius-3: 28px;
+  --radius-pill: 999px;
+
+  --space-section: clamp(4.5rem, 10vw, 8.5rem);
+  --space-gutter: clamp(1.25rem, 4vw, 3rem);
+  --space-stack: clamp(1rem, 2vw, 1.5rem);
+
+  /* Abgeleitete Layout- und Motion-Werte (keine neuen Stilentscheidungen) */
+  --content-max: 72rem;
+  --header-height: 72px;
+  --card-padding: calc(var(--space-stack) * 1.333);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-feedback: 180ms;
+  --duration-toggle: 220ms;
+}
+
+/* Dunkles Theme: Standard nach Systemeinstellung, manuell über data-theme umschaltbar */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #1D2230;
+  --color-surface: #0C0F17;
+  --color-surface-alt: #242835;
+  --color-text: #FFFCFC;
+  --color-text-muted: #9A9EA8;
+  --color-divider: #3E424D;
+  --color-control-border: #808696;
+  --color-accent: #9CC3D5;
+  --color-accent-hover: #B2DAEC;
+  --color-on-accent: #000000;
+  --color-accent-text: #85ABBD;
+  --color-focus-ring: #FFFCFC;
+  --color-blob: #4A5566;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-canvas: #1D2230;
+    --color-surface: #0C0F17;
+    --color-surface-alt: #242835;
+    --color-text: #FFFCFC;
+    --color-text-muted: #9A9EA8;
+    --color-divider: #3E424D;
+    --color-control-border: #808696;
+    --color-accent: #9CC3D5;
+    --color-accent-hover: #B2DAEC;
+    --color-on-accent: #000000;
+    --color-accent-text: #85ABBD;
+    --color-focus-ring: #FFFCFC;
+    --color-blob: #4A5566;
+  }
+}

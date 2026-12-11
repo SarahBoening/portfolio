@@ -1,43 +1,31 @@
-# portfolio
+# Portfolio Sarah Böning
 
-Portfolio-Website von Sarah Böning: reines HTML, CSS und ein wenig JavaScript, ohne Build-Schritt.
-Ein Push auf `main` lädt alles per SFTP zu Strato (siehe `.github/workflows/deploy_strato.yml`).
+Statische, zweisprachige Website (DE/EN) ohne Cookies, ohne Tracking, ohne externe Requests.
 
-## Aufbau
+## Struktur
 
-```
-index.html                    Startseite (DE), zeigt die zwei besten Case Studies
-projekte.html                 Projektübersicht (DE), listet alle Case Studies
-projekte/pfotenfinder.html    Case Study (DE)
-lebenslauf.html               Lebenslauf (DE)
-impressum.html                Impressum (DE, rechtlich maßgeblich)
-datenschutz.html              Datenschutz (DE, rechtlich maßgeblich)
-en/                           dieselben Seiten auf Englisch
-  index.html, projects.html, projects/pfotenfinder.html, cv.html, legal-notice.html, privacy.html
-assets/css/style.css          alle Styles, Design-Tokens ganz oben
-assets/js/theme-init.js       setzt Hell/Dunkel vor dem ersten Zeichnen
-assets/js/main.js             Hell/Dunkel-Knopf, mobiles Menü, Einblenden beim Scrollen
-assets/fonts/                 Quicksand (Text), Fredoka (Überschriften), Kalam (nur Case Study Pfotenfinder), selbst gehostet (SIL OFL, Lizenzen liegen bei)
-assets/img/                   Bilder und Favicon
-```
+- `index.html`: Startseite (Hero, Kurzprofil, neueste Case Study, Werdegang, AI, Lebenslauf, Über mich, Kontakt)
+- `projekte/`: Übersicht aller Case Studies (neueste oben) und weiterer Projekte
+- `pfotenfinder/`, `impressum/`, `datenschutz/`: Unterseiten
+- `css/tokens.css`: Design Tokens (Farben, Schriften, Typo-Skala, Radien, Abstände, Hell/Dunkel)
+- `css/main.css`: Seitenstile, lesen nur Tokens
+- `js/`: Sprache (`i18n.js`), Theme, Navigation, E-Mail-Verschleierung, einmalige Scroll-Reveals, animierte Illustrationen (`illustrations.js`: Hero winkt, „Über mich“ krault)
+- `i18n/en.json`: englische Texte; Deutsch steht direkt im HTML (`data-i18n`-Schlüssel)
+- `assets/`: selbst gehostete Schriften (OFL), Lucide-Icons (ISC), generierte Illustrationen
 
-Jede deutsche Seite hat ein englisches Gegenstück; der DE/EN-Schalter im Header verlinkt sie gegenseitig.
-Wenn du Header oder Footer änderst, bitte in allen zwölf Seiten.
+## Befehle
 
-## Gestaltung
+- `npm run assets`: WebP, WOFF2 und Icons aus den Quelldateien erzeugen; zerlegt außerdem `avatar-hero.png` und `avatar-about.png` in animierbare Ebenen (`scripts/illustration-layers.mjs`, dort stehen die Koordinaten von Arm, Hand und Augen)
+- `npm run check`: Übersetzungen, Gedankenstriche, externe Verweise, Pfade, Speicher-APIs und Schriften prüfen
+- `npm run serve`: lokale Vorschau auf http://localhost:4173/
+- `npm run dist`: Upload-Ordner `dist/` mit genau den Dateien für den Webserver erzeugen
+- `node scripts/browser-check.mjs`: Browser-Prüfung (Edge/Chrome; alternativ `BROWSER_URL=http://127.0.0.1:9333` für einen laufenden Headless-Browser)
 
-- Farben, Abstände, Radien und die Bewegungskurve stehen als CSS-Variablen in `:root` in `style.css`.
-  Der Dunkelmodus überschreibt dieselben Variablen.
-- Karten mit Doppelrand: `.shell` (Schale) + `.core` (Kern). Varianten `.shell--b`, `.shell--c` für andere Radien.
-- Buttons: `.btn` + `.btn--primary | --ink | --soft | --light | --outline-ink`, mit Icon-Insel `.btn--icon` + `<span class="btn__icon">`.
-- Elemente mit `.reveal` blenden beim Scrollen ein (nicht bei „Bewegung reduzieren“).
+## Veröffentlichen
 
-## Datenschutz
+Ein Push auf `main` startet `.github/workflows/deploy_strato.yml`: erst `npm run check`, dann `dist/` bauen, dann per SFTP nach `/portfolio/` auf Strato hochladen. Der Upload löscht keine alten Dateien auf dem Server; was entfällt, dort von Hand entfernen. Generierte Assets (WebP, WOFF2, Ebenen) werden lokal mit `npm run assets` erzeugt und mit committet.
 
-- Keine Cookies, kein Tracking, keine externen Schriften, Skripte oder Bilder.
-- Nur wenn jemand den Hell/Dunkel-Knopf drückt, speichert der Browser die Wahl lokal (`localStorage`, Schlüssel `theme`).
-- Das SiteLock-Siegel ist ein reiner Textlink; das Siegelbild würde sonst bei jedem Aufruf von einem fremden Server geladen.
+## Vor dem Veröffentlichen
 
-## Offen (im Code als `TODO` markiert)
-
-- [ ] Nächste Case Study‚
+- Impressum: ladungsfähige Anschrift eintragen (markiertes Feld)
+- Datenschutz: Hosting-Anbieter und Auftragsverarbeitung eintragen (markiertes Feld)

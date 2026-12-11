@@ -1,8 +1,26 @@
+# Veröffentlicht die Website bei jedem Push auf main per SFTP auf Strato.
+# Ablauf: Qualitätsprüfung (scripts/check.mjs), dann Upload-Ordner bauen (scripts/dist.mjs), dann nur dist/ hochladen.
+# Schlägt die Prüfung fehl, wird nichts veröffentlicht.
+# Zugangsdaten kommen aus den Repository-Secrets STRATO_HOST, STRATO_USERNAME und STRATO_PASSWORD.
+#
+# Hinweis: Der Upload überschreibt Dateien, löscht aber keine. Dateien, die es in der Seite nicht mehr gibt,
+# bleiben auf dem Server liegen und müssen dort von Hand entfernt werden (z. B. per FileZilla).
+# Die Option delete_remote_files der Action ist bewusst nicht gesetzt: Sie löscht den ganzen Zielordner per SSH,
+# und bei sftp_only: true wird er danach nicht neu angelegt.
+
 name: Deploy to Strato
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-strato
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -11,6 +29,17 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v4
 
+      - name: Node einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Website prüfen
+        run: node scripts/check.mjs
+
+      - name: Upload-Ordner zusammenstellen
+        run: node scripts/dist.mjs
+
       - name: Upload per SFTP zu Strato
         uses: wlixcc/SFTP-Deploy-Action@v1.2.6
         with:
@@ -18,7 +47,6 @@ jobs:
           server: ${{ secrets.STRATO_HOST }}
           password: ${{ secrets.STRATO_PASSWORD }}
           port: 22
-          ssh_private_key: ''
-          local_path: './*'
+          local_path: './dist/*'
           remote_path: '/portfolio/'
           sftp_only: true
