@@ -11,6 +11,9 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v4
 
+      - name: Nicht-Website-Dateien entfernen (README.md, CLAUDE.md usw.)
+        run: find . -name "*.md" -not -path "./.git/*" -delete
+
       - name: Upload per SFTP zu Strato
         uses: wlixcc/SFTP-Deploy-Action@v1.2.6
         with:
