@@ -4,6 +4,8 @@ import { readFile, readdir, access } from 'node:fs/promises'
 import path from 'node:path'
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..')
+// Externe Ziele sind nur als Link erlaubt (kein Laden von Inhalten): LinkedIn, Strato-Datenschutz, Quelle des Rechtstexts
+const externalLinks = ['https://www.linkedin.com/', 'https://www.strato.de/datenschutz/', 'https://www.e-recht24.de']
 const pages = ['index.html', 'projekte/index.html', 'pfotenfinder/index.html', 'impressum/index.html', 'datenschutz/index.html']
 const errors = []
 const fail = (message) => errors.push(message)
@@ -22,20 +24,21 @@ for (const page of pages) {
     for (const pair of spec.split(';')) usedKeys.add(pair.split(':')[1].trim())
 
   if (/[–—]/.test(html)) fail(`${page}: enthält einen Gedankenstrich`)
-  if (/sarah\.boening@web\.de/.test(html)) fail(`${page}: E-Mail-Adresse steht als Klartext im HTML`)
+  if (/sarah\.boening@web\.de|sarahboening@mail\.online-impressum\.de/.test(html)) fail(`${page}: E-Mail-Adresse steht als Klartext im HTML`)
   if (/\sstyle="(?![^"]*--i:)[^"]*"/.test(html)) fail(`${page}: Inline-Style außerhalb des Animationsindex`)
   // Regeln aus dem Screenreader-Test
   for (const [tag] of html.matchAll(/<(?:ul|ol)\b[^>]*>/g)) if (!/\brole="list"/.test(tag)) fail(`${page}: Liste ohne role="list": ${tag}`)
   if (/data-lang="[^"]+"[^>]*aria-pressed|aria-pressed[^>]*data-lang=/.test(html)) fail(`${page}: Sprachumschalter als Button statt Link`)
   for (const [img] of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(img)) fail(`${page}: Bild ohne alt-Attribut`)
 
+  for (const [, src] of html.matchAll(/\ssrc="(https?:[^"]+)"/g)) fail(`${page}: externe Quelle ${src}`)
   const refs = [
     ...[...html.matchAll(/\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]),
     ...[...html.matchAll(/srcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(/\s+/)[0])),
   ]
   for (const ref of refs) {
     if (/^https?:/.test(ref)) {
-      if (!ref.startsWith('https://www.linkedin.com/')) fail(`${page}: externer Verweis ${ref}`)
+      if (!externalLinks.some((allowed) => ref.startsWith(allowed))) fail(`${page}: externer Verweis ${ref}`)
       continue
     }
     if (ref.startsWith('#') || ref.startsWith('mailto:')) continue

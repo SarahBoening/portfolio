@@ -1319,13 +1319,56 @@ button {
   margin-top: 0.35rem;
 }
 
-.fill-in {
-  display: block;
+.postal-address {
+  margin-top: 0.25rem;
+  font-style: normal;
+}
+
+/* Rechtstext mit h3/h4-Unterebenen (Datenschutzerklärung) */
+.legal h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-primary);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.legal h4 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-primary);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.legal h2 + h3,
+.legal h3 + h4 {
+  margin-top: 0;
+}
+
+.legal address + p,
+.legal p + address {
+  margin-top: 0.75rem;
+}
+
+.legal p,
+.legal li {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Art. 21 DSGVO muss getrennt hervorgehoben sein: Fläche statt Versalien */
+.legal-notice {
+  margin-top: 1.75rem;
   padding: var(--card-padding);
   border-radius: var(--radius-2);
-  border: 2px dashed var(--color-control-border);
   background-color: var(--color-surface-alt);
-  font-weight: 600;
+}
+
+.legal-notice h3 {
+  margin-top: 0;
 }
 
 .case-steps {

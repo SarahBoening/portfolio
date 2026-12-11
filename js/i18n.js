@@ -44,6 +44,11 @@ function applyStrings(dictionary) {
   }
 }
 
+// Lange Rechtstexte stehen als ganzer Block je Sprache im HTML (data-lang-block), nicht in en.json.
+function updateBlocks(lang) {
+  for (const block of document.querySelectorAll('[data-lang-block]')) block.hidden = block.dataset.langBlock !== lang
+}
+
 function updateLinks(lang) {
   for (const link of document.querySelectorAll('a[data-internal]')) {
     const base = link.dataset.href ?? link.getAttribute('href')
@@ -78,6 +83,7 @@ export async function setLanguage(lang, { updateUrl = true } = {}) {
   }
   applyStrings(dictionary)
   document.documentElement.lang = lang
+  updateBlocks(lang)
   updateToggles(lang)
   updateLinks(lang)
   if (updateUrl) {

@@ -163,7 +163,6 @@
 
   "imp.metaTitle": "Legal notice · Sarah Böning",
   "imp.provider": "Information according to § 5 DDG (German Digital Services Act)",
-  "imp.address": "Enter address for service here: street and house number, postcode and city",
   "imp.contact": "Contact",
   "imp.email": "Email:",
   "imp.responsible": "Responsible for content according to § 18 (2) MStV",
@@ -175,20 +174,6 @@
 
   "ds.metaTitle": "Privacy policy · Sarah Böning",
   "ds.intro": "In short: this website sets no cookies, uses no tracking and loads nothing from third-party servers. Here is what still happens technically.",
-  "ds.controller": "1. Controller",
-  "ds.controllerText": "Sarah Böning, address see legal notice.",
-  "ds.hosting": "2. Hosting and server log files",
-  "ds.hostingFill": "Enter hosting provider here: name, address and reference to the data processing agreement",
-  "ds.hostingText": "When you visit the website, the server processes technically necessary data: IP address, date and time, requested page, amount of data transferred, and browser and operating system. This is needed to deliver the website securely and reliably. The legal basis is Art. 6 (1) (f) GDPR. The hosting provider stores the log files only as long as necessary for this purpose.",
-  "ds.cookies": "3. No cookies, no tracking",
-  "ds.cookiesText": "This website sets no cookies, stores nothing in your browser and uses no analytics or marketing services. Fonts and icons are hosted on this server, and no third-party content is loaded. The selected language only appears in the address bar, and the colour scheme only applies until you reload the page.",
-  "ds.mail": "4. Contact by email",
-  "ds.mailText": "If you write to me, I process your details to answer your request. The legal basis is Art. 6 (1) (b) GDPR if it concerns a possible collaboration, otherwise Art. 6 (1) (f) GDPR. I delete the message once it has been dealt with and no statutory retention obligations apply.",
-  "ds.linkedin": "5. Link to LinkedIn",
-  "ds.linkedinText": "The link to my LinkedIn profile is a simple link. Only when you click it do you leave this website, and LinkedIn then processes data according to its own privacy policy.",
-  "ds.rights": "6. Your rights",
-  "ds.rightsText": "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21). You can also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR).",
-  "ds.date": "Last updated: December 2026",
 
   "proj.metaTitle": "Projects · Sarah Böning",
   "proj.metaDescription": "Projects and case studies by Sarah Böning: product design, research, code and volunteering.",

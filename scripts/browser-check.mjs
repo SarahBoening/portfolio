@@ -264,6 +264,25 @@ for (const [label, viewport] of [
   record('no web storage used', storage === 0)
   await page.close()
 }
+
+// Rechtstext: je Sprache ein ganzer Block, der andere ist ausgeblendet
+{
+  const { page } = await open(base + 'datenschutz/?lang=en', { width: 1440, height: 900 }, { reduced: true })
+  await new Promise((r) => setTimeout(r, 300))
+  const blocks = () =>
+    page.evaluate(() => ({
+      de: document.querySelector('[data-lang-block="de"]').hidden,
+      en: document.querySelector('[data-lang-block="en"]').hidden,
+      mail: [...document.querySelectorAll('[data-lang-block] a[data-mail]')].every((a) => a.href.startsWith('mailto:')),
+    }))
+  const en = await blocks()
+  record('privacy ?lang=en shows only the English legal text', en.de === true && en.en === false && en.mail, JSON.stringify(en))
+  await page.click('.site-header__inner [data-lang="de"]')
+  await new Promise((r) => setTimeout(r, 200))
+  const de = await blocks()
+  record('privacy switch to German shows only the German legal text', de.de === false && de.en === true, JSON.stringify(de))
+  await page.close()
+}
 {
   const { page } = await open(base, { width: 390, height: 844, isMobile: true, hasTouch: true }, { reduced: true, scheme: 'dark' })
   await page.click('[data-menu-toggle]')

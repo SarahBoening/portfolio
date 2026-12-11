@@ -27,5 +27,5 @@ Ein Push auf `main` startet `.github/workflows/deploy_strato.yml`: erst `npm run
 
 ## Vor dem Veröffentlichen
 
-- Impressum: ladungsfähige Anschrift eintragen (markiertes Feld)
-- Datenschutz: Hosting-Anbieter und Auftragsverarbeitung eintragen (markiertes Feld)
+- `/portfolio/` auf dem Server einmal leeren (der Upload löscht nichts)
+- `robots.txt` prüfen: sperrt im Moment alle Suchmaschinen

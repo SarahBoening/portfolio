@@ -26,7 +26,7 @@ A push to `main` triggers `.github/workflows/deploy_strato.yml`: `scripts/check.
 
 ## Language
 
-German lives in the HTML with `data-i18n="key"` / `data-i18n-attr="attr:key"`; English comes from `i18n/en.json` (`js/i18n.js`). The language lives only in the URL (`?lang=en`); internal links carry `data-internal`. Every key must exist and be used, the check enforces both.
+German lives in the HTML with `data-i18n="key"` / `data-i18n-attr="attr:key"`; English comes from `i18n/en.json` (`js/i18n.js`). The language lives only in the URL (`?lang=en`); internal links carry `data-internal`. Every key must exist and be used, the check enforces both. Long legal text (the privacy page, generated with e-recht24) is not in `en.json`: each language is a whole block `[data-lang-block="de|en"]`, and `js/i18n.js` hides the other one. Replace a block as a whole when the generator text changes; keep it free of dashes and capitals-only paragraphs (Art. 21 sits in `.legal-notice`).
 
 ## Animated illustrations
 
@@ -34,7 +34,7 @@ Hero (waving) and Über mich (petting the dog) are AI illustrations split into s
 
 ## Privacy constraints (deliberate, don't break)
 
-No cookies, no tracking, no web storage, no external requests (fonts and icons self-hosted). The theme choice lasts only until reload. The email address is assembled in JS (`data-user`/`data-domain`), never plain text in HTML. No phone number, home address or birth date outside the Impressum.
+No cookies, no tracking, no web storage, no external requests (fonts and icons self-hosted). External links are allowed only for the targets listed in `scripts/check.mjs` (`externalLinks`). The theme choice lasts only until reload. The email address is assembled in JS (`data-user`/`data-domain`), never plain text in HTML. No phone number, home address or birth date outside the Impressum.
 
 ## Accessibility rules from the screen-reader test (keep them)
 
@@ -50,4 +50,4 @@ The check enforces the uppercase, marker, list-role, language-link and alt rules
 
 ## Before going live
 
-Impressum address and the hosting section of the privacy page are marked fill-in boxes (`.fill-in`). `robots.txt` currently blocks all crawlers (kept from the old site).
+Empty `/portfolio/` on the server once before the first deploy (the upload never deletes). `robots.txt` currently blocks all crawlers (kept from the old site).
