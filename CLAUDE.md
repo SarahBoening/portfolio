@@ -8,7 +8,7 @@ Bilingual (DE/EN) portfolio site for Sarah Böning: plain HTML, one CSS file, an
 
 ## Deployment
 
-A push to `main` triggers `.github/workflows/deploy_strato.yml`, which uploads `./*` over SFTP to `/portfolio/` on Strato (credentials come from GitHub secrets). Pushing to `main` is therefore publishing to production, and `./*` includes non-site files such as `README.md` and `CLAUDE.md`.
+A push to `main` triggers `.github/workflows/deploy_strato.yml`, which uploads `./*` over SFTP to `/portfolio/` on Strato (credentials come from GitHub secrets). Pushing to `main` is therefore publishing to production. Before the upload, the workflow deletes all `*.md` files from the checkout, so `README.md` and `CLAUDE.md` do not reach the server; other non-site files in `./*` still do.
 
 ## Page structure: every page exists twice
 
