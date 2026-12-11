@@ -28,4 +28,3 @@ Ein Push auf `main` startet `.github/workflows/deploy_strato.yml`: erst `npm run
 ## Vor dem Veröffentlichen
 
 - `/portfolio/` auf dem Server einmal leeren (der Upload löscht nichts)
-- `robots.txt` prüfen: sperrt im Moment alle Suchmaschinen

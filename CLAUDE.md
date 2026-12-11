@@ -50,4 +50,4 @@ The check enforces the uppercase, marker, list-role, language-link and alt rules
 
 ## Before going live
 
-Empty `/portfolio/` on the server once before the first deploy (the upload never deletes). `robots.txt` currently blocks all crawlers (kept from the old site).
+Empty `/portfolio/` on the server once before the first deploy (the upload never deletes). `robots.txt` blocks all crawlers on purpose (owner decision, keep it).
