@@ -65,6 +65,32 @@
     });
   }
 
+  /* ---------- Prototyp-Video: spielt stumm, solange es sichtbar ist ----------
+     Nicht bei „Bewegung reduzieren“; Steuerung bleibt immer sichtbar. */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var autoVideos = document.querySelectorAll("video[data-autoplay]");
+  if (autoVideos.length && "IntersectionObserver" in window && !reduceMotion.matches) {
+    var videoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (entry.isIntersecting) {
+          if (!video.dataset.userPaused) video.play().catch(function () { /* Autoplay blockiert: egal */ });
+        } else if (!video.paused) {
+          video.dataset.autoPaused = "1";
+          video.pause();
+        }
+      });
+    }, { threshold: 0.5 });
+    autoVideos.forEach(function (video) {
+      video.addEventListener("pause", function () {
+        if (video.dataset.autoPaused) { delete video.dataset.autoPaused; return; }
+        video.dataset.userPaused = "1";
+      });
+      video.addEventListener("play", function () { delete video.dataset.userPaused; });
+      videoObserver.observe(video);
+    });
+  }
+
   /* ---------- Einblenden beim Scrollen ---------- */
   var revealItems = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
