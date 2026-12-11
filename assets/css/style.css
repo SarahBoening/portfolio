@@ -432,7 +432,7 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .hero__visual { flex: 1 1 380px; min-width: 0; position: relative; min-height: 560px; display: grid; place-items: center; }
 .portrait { width: min(420px, 92%); transform: rotate(-2deg); border-radius: var(--r-lg); }
 .portrait .core { aspect-ratio: 1 / 1.1; border-radius: var(--r-md); place-items: center; justify-content: center; align-items: center; position: relative; overflow: hidden; }
-.portrait__img { position: absolute; inset: 6% 0 4%; width: 100%; height: 90%; object-fit: contain; }
+.portrait__img { position: absolute; inset: 6% 0 4%; width: auto; height: 90%; margin-inline: auto; aspect-ratio: 32 / 44; }
 .portrait__blob { position: absolute; width: 70%; aspect-ratio: 1.1; background: var(--azure); border-radius: var(--blob-shape); }
 .tag {
   position: absolute; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; line-height: 1.2;
@@ -482,13 +482,13 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .bento > :nth-child(2), .bento > :nth-child(3) { grid-column: span 5; }
 .bento > :nth-child(n+4) { grid-column: span 4; }
 .bento .feature { position: relative; overflow: hidden; justify-content: space-between; gap: 40px; }
-.feature__fig { width: 128px; height: auto; }
-.cta__fig { width: 96px; height: auto; margin-bottom: -4px; }
+.feature__fig { width: 128px; height: auto; aspect-ratio: 32 / 44; }
+.cta__fig { width: 96px; height: auto; aspect-ratio: 32 / 44; margin-bottom: -4px; }
 .bento .feature .blob { top: -90px; right: -70px; width: 300px; height: 280px; background: var(--accent); opacity: 0.45; }
 
 /* Über mich */
 .about { position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center; padding: clamp(32px, 6vw, 80px); border-radius: var(--r-xl); background: var(--azure); }
-.about__scene { width: 100%; max-width: 340px; height: auto; margin: 0 auto 32px; }
+.about__scene { width: 100%; max-width: 340px; height: auto; aspect-ratio: 68 / 51; margin: 0 auto 32px; }
 .facts-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 22px; }
 .facts-list li { display: flex; flex-direction: column; gap: 4px; }
 
@@ -636,6 +636,31 @@ figcaption { padding: 14px 16px 6px; font-size: 15px; color: var(--muted); }
 /* 7. Bewegung ------------------------------------------------------------ */
 .lift { transition: transform 0.8s var(--ease); }
 .lift:hover { transform: translateY(-6px); }
+/* Pixel-Figuren: Sprite-Sheets (Frames nebeneinander). Das <img> zeigt per object-fit/object-position
+   immer genau einen Frame. Ohne Animation (auch bei reduzierter Bewegung) bleibt Frame 1 stehen. */
+.sprite { object-fit: cover; object-position: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Avatar: blinzelt ein paar Mal nach dem Laden, Hüpfer beim Hover */
+  .portrait__img { animation: sprite-blink 4.5s steps(1, end) 1.2s 4; }
+  .portrait:hover .portrait__img { animation: sprite-hop 0.5s steps(3, end), sprite-blink2 0.6s steps(1, end); }
+  /* Kontakt: winkt beim Einscrollen und beim Hover */
+  .cta.is-visible .cta__fig { animation: sprite-2f 0.5s steps(1, end) 0.4s 4; }
+  .cta__inner:hover .cta__fig { animation: sprite-2f-b 0.5s steps(1, end) 3; }
+  /* Garten: die Hunde wedeln */
+  .about.is-visible .about__scene { animation: sprite-2f 0.3s steps(1, end) 0.6s 8; }
+  .about__scene:hover { animation: sprite-2f-b 0.3s steps(1, end) 8; }
+  /* Methoden: kratzt sich am Kopf, dann wird aus dem Fragezeichen eine Glühbirne (bleibt stehen) */
+  .is-visible .feature__fig { animation: sprite-think 2.4s steps(1, end) 0.6s both; }
+  .feature:hover .feature__fig { animation: sprite-think-b 2.4s steps(1, end) both; }
+}
+@keyframes sprite-blink { 0%, 90% { object-position: 0 0; } 92%, 96% { object-position: 100% 0; } 98%, 100% { object-position: 0 0; } }
+@keyframes sprite-blink2 { 0%, 30% { object-position: 0 0; } 40%, 70% { object-position: 100% 0; } 80%, 100% { object-position: 0 0; } }
+@keyframes sprite-hop { 0%, 100% { translate: 0 0; } 33% { translate: 0 -4%; } 66% { translate: 0 -2%; } }
+@keyframes sprite-2f { 0%, 49% { object-position: 0 0; } 50%, 100% { object-position: 100% 0; } }
+@keyframes sprite-2f-b { 0%, 49% { object-position: 0 0; } 50%, 100% { object-position: 100% 0; } }
+@keyframes sprite-think { 0% { object-position: 0 0; } 15% { object-position: 50% 0; } 30% { object-position: 0 0; } 45% { object-position: 50% 0; } 60% { object-position: 0 0; } 75%, 100% { object-position: 100% 0; } }
+@keyframes sprite-think-b { 0% { object-position: 0 0; } 15% { object-position: 50% 0; } 30% { object-position: 0 0; } 45% { object-position: 50% 0; } 60% { object-position: 0 0; } 75%, 100% { object-position: 100% 0; } }
+
 /* Kleine Laptops (z. B. 1366 × 768): weniger Luft über dem Einstieg, damit Headline und Buttons im ersten Screen liegen */
 @media (min-width: 861px) and (max-height: 820px) {
   .hero { padding-block: 56px clamp(72px, 8vw, 112px); gap: 40px; }
