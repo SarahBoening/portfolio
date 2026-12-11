@@ -92,7 +92,9 @@
 
 /* Handschrift nur als Akzent für einzelne Wörter (Kalam, wie in der Pfotenfinder-App) */
 .hand { font-family: "Kalam", "Segoe Print", cursive; font-weight: 700; letter-spacing: 0; }
-.hand--tilt { display: inline-block; transform: rotate(-2deg); color: var(--accent); }
+/* inline statt inline-block, damit der Akzent im Satz weiterläuft und nicht als eigener Block umbricht */
+.hand--tilt { color: var(--accent); }
+.display-1 .hand { font-size: 0.94em; }
 
 /* Case-Study Pfotenfinder (<body class="case">): Farben aus dem Moodboard,
    Braun #854836 als Akzent (6,5:1 auf --bg), Creme #FAF2E6 als Fläche */
@@ -358,7 +360,7 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .brand { font-family: var(--font-site); font-weight: 600; font-size: 20px; color: var(--text); text-decoration: none; white-space: nowrap; }
 .brand:hover { color: var(--accent); }
 .nav { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 600; }
-.nav a { color: var(--text); text-decoration: none; transition: color 0.5s var(--ease); }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; color: var(--text); text-decoration: none; transition: color 0.5s var(--ease); }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
 .header-tools { display: flex; align-items: center; gap: 6px; }
 .lang-switch { display: flex; padding: 3px; border-radius: 999px; background: var(--soft); }
@@ -567,6 +569,7 @@ figcaption { padding: 14px 16px 6px; font-size: 15px; color: var(--muted); }
 }
 
 /* Case Study: Einstieg, Sprungnavigation, Kennzahlen, Zitate, Wireframes, Platzhalter */
+.case-top { padding-block: clamp(48px, 6vw, 88px) clamp(72px, 8vw, 112px); }
 .case-intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: clamp(40px, 5vw, 72px); align-items: center; }
 .case-intro .case-meta { margin-top: 4px; }
 .case-intro .case-hero { padding: clamp(24px, 4vw, 48px); }
@@ -633,6 +636,15 @@ figcaption { padding: 14px 16px 6px; font-size: 15px; color: var(--muted); }
 /* 7. Bewegung ------------------------------------------------------------ */
 .lift { transition: transform 0.8s var(--ease); }
 .lift:hover { transform: translateY(-6px); }
+/* Kleine Laptops (z. B. 1366 × 768): weniger Luft über dem Einstieg, damit Headline und Buttons im ersten Screen liegen */
+@media (min-width: 861px) and (max-height: 820px) {
+  .hero { padding-block: 56px clamp(72px, 8vw, 112px); gap: 40px; }
+  .hero__text { gap: 22px; }
+  .hero__visual { min-height: 480px; }
+  .portrait { width: min(360px, 88%); }
+  .case-top { padding-top: 48px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal { opacity: 0; transform: translateY(56px); filter: blur(6px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease); }
   .js .reveal.is-visible { opacity: 1; transform: none; filter: none; }
