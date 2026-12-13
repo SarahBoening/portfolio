@@ -17,7 +17,7 @@ en/                           dieselben Seiten auf Englisch
 assets/css/style.css          alle Styles, Design-Tokens ganz oben
 assets/js/theme-init.js       setzt Hell/Dunkel vor dem ersten Zeichnen
 assets/js/main.js             Hell/Dunkel-Knopf, mobiles Menü, Einblenden beim Scrollen
-assets/fonts/                 Quicksand (Text), Fredoka (Überschriften), Kalam (nur Case Study Pfotenfinder), selbst gehostet (SIL OFL, Lizenzen liegen bei)
+assets/fonts/                 Atkinson Hyperlegible Next (Text und Überschriften), IBM Plex Mono (Labels, Meta-Zeilen), Kalam (Handschrift-Akzent), selbst gehostet (SIL OFL, Lizenzen liegen bei)
 assets/img/                   Bilder und Favicon
 ```
 

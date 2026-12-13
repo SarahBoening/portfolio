@@ -11,8 +11,7 @@
   <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/theme-init.js"></script>
   <script src="../assets/js/main.js" defer></script>
@@ -67,7 +66,7 @@
       <!-- Hero -->
       <section class="container hero relative" aria-labelledby="hero-title">
         <div class="hero__text">
-          <p class="eyebrow eyebrow--dot">Product Designer · UX &amp; UI · Design Technologist</p>
+          <p class="eyebrow">Product Designer · UX &amp; UI · Design Technologist</p>
           <h1 id="hero-title" class="display-1">Product design <span class="hand hand--tilt">that works in code, too.</span></h1>
           <p class="lead">Hi, I'm Sarah, based near Erfurt/Jena, Germany (remote-friendly). I design products that are backed by research, accessible and buildable.</p>
           <div class="btn-row">
@@ -87,17 +86,9 @@
           <div class="shell portrait">
             <div class="core">
               <img class="portrait__img sprite" src="../assets/img/sarah-pixel-sheet.svg" width="320" height="440"
-                alt="Sarah Böning: bringing together research, code &amp; data and product design, fluent in Figma and Python" fetchpriority="high">
+                alt="Sarah Böning as a pixel-art figure" fetchpriority="high">
             </div>
           </div>
-          <span class="tag tag--research" aria-hidden="true">Research</span>
-          <span class="tag tag--code" aria-hidden="true">Code &amp; data</span>
-          <span class="tag tag--design" aria-hidden="true">Product design</span>
-          <p class="hero__note" aria-hidden="true"><svg width="44" height="30" viewBox="0 0 44 30" fill="none" stroke="currentColor"
-              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M40 26C30 27 14 24 8 8" />
-              <path d="M3 13l5-6 6 4" />
-            </svg> fluent in Figma and Python</p>
         </div>
       </section>
 
@@ -108,8 +99,7 @@
             <p class="eyebrow">Selected work</p>
             <h2 id="work-title" class="display-2">Case studies</h2>
           </div>
-          <p class="muted" style="max-width:24em">With the why behind every decision. The screens are just the end of
-            the story.</p>
+          <p class="muted" style="max-width:24em">Each case study explains the decisions I made and why.</p>
         </div>
 
         <article class="project reveal">
@@ -158,13 +148,9 @@
           <div class="section-head reveal">
             <p class="eyebrow">My path</p>
             <h2 id="journey-title" class="display-2">From research to code to design.</h2>
-            <p class="lead">Looks like a zigzag, but there's a common thread: I've always wanted to understand how
-              people work with computers and programs. Now I design this.</p>
+            <p class="lead">All three stages were about how people work with software: first I researched it, then I built it, now I design it.</p>
           </div>
           <div class="journey">
-            <svg class="journey__thread" viewBox="0 0 1100 200" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M30 30C220 10 300 110 550 90S880 160 1070 140" />
-            </svg>
             <ol>
               <li class="shell reveal lift">
                 <div class="core">
@@ -174,8 +160,7 @@
                   </div>
                   <p class="meta">2018 to 2023 · Bauhaus-Universität Weimar &amp; German Aerospace Center e.V.</p>
                   <h3 class="display-3">Research &amp; data</h3>
-                  <p class="body-2">Trained LLMs on source code, led a research project, conducted user research. This
-                    is where I learned to test assumptions instead of believing them.</p>
+                  <p class="body-2">Trained LLMs on source code, led a research project, conducted user research. That's where I learned to check assumptions against data.</p>
                 </div>
               </li>
               <li class="shell shell--b reveal lift">
@@ -187,7 +172,7 @@
                   <p class="meta">2023 to 2026 · Enginsight GmbH, IT security</p>
                   <h3 class="display-3">Software engineering</h3>
                   <p class="body-2">Built, ran and documented backend services self-directed, worked closely with UX
-                    design and mentored junior colleagues. So I know what a ticket titled “quick fix” really costs.</p>
+                    design and mentored junior colleagues. So I know both sides of the design-to-development handoff.</p>
                 </div>
               </li>
               <li class="shell shell--c shell--accent reveal lift">
@@ -198,15 +183,14 @@
                   </div>
                   <p class="meta">Since 2026 · Digitale Leute School</p>
                   <h3 class="display-3">Product design</h3>
-                  <p class="body-2">UX research, lo-fi to hi-fi, accessibility and AI-assisted design. Everything I
-                    learned before, finally in one place, with users at the centre.</p>
+                  <p class="body-2">UX research, lo-fi to hi-fi, accessibility and AI-assisted design. Plus my first own case study: Pfotenfinder.</p>
                 </div>
               </li>
             </ol>
           </div>
           <div class="proof panel panel--ink reveal">
             <div class="stack" style="gap:16px">
-              <h3 class="display-3 display-3--lg">The proof: this site.</h3>
+              <h3 class="display-3 display-3--lg">Built by me: this site.</h3>
               <p class="body-2">No site builder, no framework. HTML, CSS and a little JavaScript, prompted by hand: bilingual, light and dark mode, no tracking and no external requests. Tested with a screen reader, deployed automatically via GitHub Actions.</p>
               <ul class="chips chips--on-ink" role="list" aria-label="Tech"><li>HTML &amp; CSS</li><li>Vanilla JS</li><li>Screen reader tested</li><li>GitHub Actions</li></ul>
             </div>
@@ -228,15 +212,14 @@
               <img class="feature__fig relative sprite" src="../assets/img/sarah-denken-sheet.svg" width="128" height="176" alt="" loading="lazy">
               <div class="relative stack" style="gap:16px">
                 <h3 class="display-3 display-3--lg">AI-assisted work</h3>
-                <p class="body-lg" style="color:var(--on-ink-2);max-width:30em">Claude (Code &amp; Design), ChatGPT, NotebookLM and Perplexity are part of my everyday work. I know when they save time and when it's better to think for yourself.</p>
+                <p class="body-lg" style="color:var(--on-ink-2);max-width:30em">Claude (Code &amp; Design), ChatGPT, NotebookLM and Perplexity are part of my everyday work. I use them deliberately and check what they produce.</p>
               </div>
             </div>
           </div>
           <div class="shell reveal lift">
             <div class="core">
               <h3 class="display-3">UX research &amp; testing</h3>
-              <p class="body-2">Qualitative, quantitative, user workshops, affinity mapping, personas, how-might-we, and
-                so much more</p>
+              <p class="body-2">Qualitative, quantitative, user workshops, affinity mapping, personas, how-might-we.</p>
             </div>
           </div>
           <div class="shell shell--b reveal lift">
@@ -254,8 +237,7 @@
           <div class="shell shell--b reveal lift">
             <div class="core">
               <h3 class="display-3">Collaboration</h3>
-              <p class="body-2">Stakeholder communication, leading projects in small teams, documentation people
-                actually read and that boosts efficiency</p>
+              <p class="body-2">Stakeholder communication, leading projects in small teams, clear documentation</p>
             </div>
           </div>
           <div class="shell shell--accent reveal lift">
@@ -276,11 +258,10 @@
         aria-labelledby="about-title">
         <div class="about reveal">
           <div class="stack relative" style="gap:22px">
-            <p class="eyebrow" style="color:var(--text);background:var(--soft)">About me</p>
-            <h2 id="about-title" class="display-2 display-2--sm">Dogs, gardening, fantasy. And good questions.</h2>
+            <p class="eyebrow" style="color:var(--text)">About me</p>
+            <h2 id="about-title" class="display-2 display-2--sm">Dogs, gardening, fantasy.</h2>
             <p class="body-lg" style="line-height:1.7">Since 2025, I've volunteered at Ein Herz für Streuner e.V. with
-              automations, translations and contracts. No surprise, then, that my first case study matches animals with
-              homes.<br>Otherwise, you'll probably find me hiking with my dogs, tinkering in my allotment garden, delving into a good fantasy book or playing video games.</p>
+              automations, translations and contracts. That's also where the topic of my first case study comes from.<br>Otherwise, you'll probably find me hiking with my dogs, tinkering in my allotment garden, delving into a good fantasy book or playing video games.</p>
           </div>
           <div class="shell relative">
             <div class="core">
@@ -305,10 +286,9 @@
           <div class="cta__inner">
             <img class="cta__fig relative sprite" src="../assets/img/sarah-winken-sheet.svg" width="96" height="132" alt="" loading="lazy">
             <p class="eyebrow eyebrow--on-ink relative">Contact</p>
-            <h2 id="contact-title" class="display-1 relative display-1--sm">Fancy a chat?
+            <h2 id="contact-title" class="display-1 relative display-1--sm">Get in touch.
             </h2>
-            <p class="relative">Whether it's a role, a project or just a question: I'd love to hear from you, and I will
-              reply personally.</p>
+            <p class="relative">Whether it's a role, a project or a question, email is the quickest way to reach me.</p>
             <div class="btn-row relative" style="justify-content:center">
               <a class="btn btn--light btn--icon" href="mailto:info@sarahboening.de">Send an email <span
                   class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
