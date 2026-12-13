@@ -733,7 +733,21 @@ figcaption { padding: 14px 16px 6px; font-size: 15px; color: var(--muted); }
 }
 
 /* Das Wort "Code" im Hero in der Mono-Variante */
-.code-word { font-family: var(--font-mono); font-variation-settings: "MONO" 1; font-weight: 700; font-size: 0.86em; letter-spacing: -0.02em; }
+/* … und zwar so, als stünde es in einer IDE: dunkler Editor, Syntax-Farbe, blinkender Cursor */
+.code-word {
+  display: inline-block; padding: 0.06em 0.22em 0.1em; margin-inline: 0.04em; vertical-align: 0.06em;
+  font-family: var(--font-mono); font-variation-settings: "MONO" 1; font-weight: 700; font-size: 0.78em; line-height: 1.1; letter-spacing: 0;
+  background: #1e2230; color: #c3e88d; clip-path: var(--pix-sm);
+}
+.code-word::before { content: "<"; content: "<" / ""; color: #89ddff; }
+.code-word::after { content: "/>"; content: "/>" / ""; color: #89ddff; }
+.code-word .caret { display: inline-block; width: 0.08em; height: 0.95em; margin-left: 0.06em; vertical-align: -0.1em; background: #ffcb6b; }
+@media (prefers-reduced-motion: no-preference) {
+  .code-word .caret { animation: caret 1.1s steps(1, end) infinite; }
+}
+@keyframes caret { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+:root[data-theme="dark"] .code-word { background: #0f121a; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .code-word { background: #0f121a; } }
 
 /* Easter Egg (Konami-Code): Pixel-Hunde laufen unten über die Seite */
 .dog-run {
