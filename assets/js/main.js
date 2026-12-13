@@ -91,6 +91,24 @@
     });
   }
 
+  /* ---------- Easter Egg: Konami-Code (↑ ↑ ↓ ↓ ← → ← → B A) lässt die Pixel-Hunde laufen ---------- */
+  var konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  var konamiPos = 0;
+  document.addEventListener("keydown", function (e) {
+    var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    konamiPos = key === konami[konamiPos] ? konamiPos + 1 : (key === konami[0] ? 1 : 0);
+    if (konamiPos < konami.length) return;
+    konamiPos = 0;
+    if (document.querySelector(".dog-run")) return;
+    ["dog-run", "dog-run dog-run--b"].forEach(function (cls) {
+      var dog = document.createElement("div");
+      dog.className = cls;
+      dog.setAttribute("aria-hidden", "true");
+      document.body.appendChild(dog);
+      setTimeout(function () { dog.remove(); }, 7000);
+    });
+  });
+
   /* ---------- Sichtbarkeit merken: startet die Sprite-Animationen, sobald ein Abschnitt im Bild ist ---------- */
   var revealItems = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
