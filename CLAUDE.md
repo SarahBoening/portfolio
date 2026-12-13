@@ -12,18 +12,19 @@ A push to `main` triggers `.github/workflows/deploy_strato.yml`, which uploads `
 
 ## Page structure: every page exists twice
 
-The 6 German pages at the root and in `projekte/` each have an English twin under `en/`, and the DE/EN switch in each header links the pair:
+The 7 German pages at the root and in `projekte/` each have an English twin under `en/`, and the DE/EN switch in each header links the pair:
 
 | DE | EN |
 |---|---|
 | `index.html` | `en/index.html` |
 | `projekte.html` | `en/projects.html` |
 | `projekte/pfotenfinder.html` | `en/projects/pfotenfinder.html` |
+| `projekte/portfolio.html` | `en/projects/portfolio.html` |
 | `lebenslauf.html` | `en/cv.html` |
 | `impressum.html` | `en/legal-notice.html` |
 | `datenschutz.html` | `en/privacy.html` |
 
-- Content changes must be mirrored in both languages. Header and footer are duplicated by hand in all twelve files, so a change to either goes into all twelve (there are no includes or templates).
+- Content changes must be mirrored in both languages. Header and footer are duplicated by hand in all fourteen files, so a change to either goes into all fourteen (there are no includes or templates).
 - Asset paths are relative and depend on depth: `assets/...` at the root, `../assets/...` in `projekte/` and `en/`, and `../../assets/...` in `en/projects/`. Check this when copying markup between pages.
 - `impressum.html` and `datenschutz.html` (and their EN twins) are legally relevant. The privacy page is a draft with open `TODO` comments about STRATO details.
 
@@ -48,4 +49,4 @@ No cookies, tracking, or external requests: fonts are self-hosted, and no third-
 
 ## Open items
 
-The `TODO` markers in the HTML are the work list: the "Über mich" personal sentence, the next case study (also replaces the "In Arbeit" placeholder card on the overview page, DE + EN), the Pfotenfinder case study's open items (results of the HiFi-v3 usability round, WCAG contrast values of the core colour pairs), and the STRATO details in the privacy pages.
+The `TODO` markers in the HTML are the work list: the "Über mich" personal sentence, the Pfotenfinder case study's open items (results of the HiFi-v3 usability round, WCAG contrast values of the core colour pairs), and the STRATO details in the privacy pages.

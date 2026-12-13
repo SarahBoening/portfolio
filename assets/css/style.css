@@ -613,6 +613,16 @@ figcaption { padding: 14px 16px 6px; font-size: 15px; color: var(--muted); }
 .case-intro .case-hero--phone { padding-bottom: 0; align-items: end; }
 .case-hero .shot-phone { position: relative; display: block; width: min(300px, 70%); height: auto; filter: drop-shadow(0 30px 40px rgba(29, 34, 48, 0.25)); }
 .case-intro .case-hero .shot-mobile { width: clamp(90px, 11vw, 150px); }
+/* Case Study Portfolio: Desktop-Screenshots nebeneinander, Code-Auszug, Sprite-Sheet */
+.shots { list-style: none; padding: 0; margin: 0 0 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 28px; }
+.shots figure, .shot { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.shots img, .shot img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--hair), 0 24px 40px -28px rgba(29, 34, 48, 0.45); }
+.shots figcaption, .shot figcaption { padding: 0; font-size: 15px; }
+.shots figcaption strong, .shot figcaption strong { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--text); }
+.shot { max-width: 960px; }
+.shot--narrow { max-width: 660px; }
+.code-excerpt { margin: 0; padding: 24px 28px; overflow-x: auto; border-radius: var(--r-sm); background: var(--ink); color: var(--on-ink); font-family: var(--font-mono); font-variation-settings: "MONO" 1; font-size: 14px; line-height: 1.6; white-space: pre; }
+.sprite-sheet { display: block; width: 100%; max-width: 560px; height: auto; image-rendering: pixelated; }
 
 /* Lebenslauf */
 .cv-layout { display: flex; flex-wrap: wrap; gap: clamp(40px, 5vw, 72px); align-items: flex-start; }
