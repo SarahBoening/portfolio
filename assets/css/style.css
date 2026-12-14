@@ -693,13 +693,13 @@ html:has(.case-toc) { scroll-padding-top: calc(var(--header-h, 60px) + var(--toc
 .legal p, .legal ul { margin-bottom: 12px; color: var(--text-2); }
 .legal address { font-style: normal; line-height: 1.7; }
 
-/* Bild-Overlay (Lightbox, main.js): natives <dialog> über die ganze Fläche,
+/* Bild-Overlay (Lightbox, main.js): natives <dialog> über die ganze Fläche mit deckendem Hintergrund,
    der Dialog selbst ist der Hintergrund (Klick darauf schließt), oben rechts ein sichtbarer Schließen-Button */
 .is-zoomable { cursor: zoom-in; }
 .lightbox {
   width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0;
   padding: 16px var(--gutter) 24px; border: 0; color: var(--text);
-  background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px);
+  background: var(--bg); /* deckend statt Blur: kein Glas-Look */
 }
 .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
 .lightbox::backdrop { background: transparent; }
