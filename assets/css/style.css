@@ -773,7 +773,8 @@ html:has(.case-toc) { scroll-padding-top: calc(var(--header-h, 60px) + var(--toc
 }
 
 /* Pixel-Ecken für weitere Flächen (ohne Schatten, damit es ruhig bleibt) */
-.panel, .stat, .hmw, .about, .cta__inner, .case-hero, .segments li, .compare li, .hypo li, .persona__avatar { clip-path: var(--pix); }
+.panel, .stat, .hmw, .about, .cta__inner, .case-hero, .segments li, .compare li, .hypo li, .persona__avatar,
+.insight, .flow li, .quotes figure, .dark-card, .case-video__frame, .section--dark { clip-path: var(--pix); }
 .chips li, .badge, .case-toc a, .lang-switch, .lang-switch a, .icon-btn { clip-path: var(--pix-sm); }
 .chips li { box-shadow: none; background: var(--surface-tint); }
 .chips--on-ink li { background: rgba(127, 127, 127, 0.24); color: var(--on-ink); }
