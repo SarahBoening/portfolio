@@ -373,8 +373,9 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .nav { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 600; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; color: var(--text); text-decoration: none; transition: color 0.5s var(--ease); }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
-/* Kontakt als kleiner Pixel-Button: Aktion, kein weiterer Seitenlink */
-.nav .nav__cta { min-height: 40px; margin-left: 6px; padding: 0 18px; font-size: 15px; color: var(--on-ink); transition: transform 0.2s steps(2, end); }
+/* Kontakt als kleiner Pixel-Button: Aktion, kein weiterer Seitenlink.
+   40px + 4px Schatten = 44px wie Sprachwahl/Icon-Buttons; margin-bottom hebt ihn so, dass Ober- und Unterkante bündig sind. */
+.nav .nav__cta { min-height: 40px; margin: 0 0 4px 6px; padding: 0 18px; font-size: 15px; color: var(--on-ink); transition: transform 0.2s steps(2, end); }
 .nav .nav__cta:hover { color: var(--on-ink); }
 .header-tools { display: flex; align-items: center; gap: 6px; }
 .lang-switch { display: flex; padding: 3px; border-radius: var(--r-sm); background: var(--soft); }
