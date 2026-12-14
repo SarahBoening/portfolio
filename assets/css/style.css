@@ -575,7 +575,7 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .gallery figure { margin: 0; }
 .gallery__wide { flex: 2 1 560px; min-width: 0; }
 .gallery__wide--full { flex-basis: 100%; }
-.gallery__phone { flex: 0 1 280px; margin-inline: auto; }
+.gallery .gallery__phone { flex: 0 1 280px; margin-inline: auto; } /* .gallery davor, sonst gewinnt .gallery figure { margin: 0 } */
 .gallery img { border-radius: var(--r-md); }
 .gallery__phone img { border-radius: var(--r-md); width: min(260px, 100%); margin-inline: auto; }
 figcaption { padding: 14px 16px 6px; font-size: 15px; color: var(--muted); }
