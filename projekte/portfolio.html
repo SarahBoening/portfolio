@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Study: diese Website · Sarah Böning</title>
+  <meta name="description" content="Case Study über sarahboening.de: wie ich mein Portfolio mit Claude Code gebaut, nach Reviews und Screenreader-Test überarbeitet und gegen den generischen KI-Look gestaltet habe.">
+  <meta name="theme-color" content="#fffcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/recursive-casual.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/theme-init.js"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<div class="page" id="top">
+  <header class="site-header">
+    <div class="header-island">
+      <a class="brand" href="../index.html">Sarah Böning</a>
+      <nav class="nav" aria-label="Hauptnavigation">
+          <a href="../projekte.html" aria-current="page">Projekte</a>
+          <a href="../lebenslauf.html">Lebenslauf</a>
+          <a class="btn btn--ink nav__cta" href="../index.html#kontakt">Kontakt</a>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Sprache">
+          <a href="portfolio.html" aria-current="page"><span aria-hidden="true">DE</span><span class="visually-hidden">Deutsch</span></a>
+          <a href="../en/projects/portfolio.html" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden" lang="en">English</span></a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Dunkles Design">
+          <svg class="icon icon--20 icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon icon--20 icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Hauptnavigation">
+      <a href="../projekte.html" aria-current="page">Projekte</a>
+    <a href="../lebenslauf.html">Lebenslauf</a>
+    <a href="../index.html#kontakt">Kontakt</a>
+  </nav>
+
+  <main id="inhalt">
+
+    <!-- Einstieg: Titel und Screenshot nebeneinander, Abschnitte als Sprungnavigation -->
+    <section class="container relative case-top" aria-labelledby="cs-title">
+      <div class="case-intro">
+        <div class="stack" style="gap:28px">
+          <a class="btn btn--soft btn--back" href="../projekte.html"><span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span> Alle Projekte</a>
+          <p class="eyebrow">Case Study · Eigenes Projekt</p>
+          <h1 id="cs-title" class="display-1">Diese Website</h1>
+          <p class="lead lead--lg">Mein Portfolio als Produkt: gestaltet, gebaut und viermal überarbeitet, mit KI als Werkzeug und Hiring Managern als Zielgruppe.</p>
+          <dl class="case-meta">
+            <div><dt class="kicker">Meine Rolle</dt><dd>Konzept, UX, Visual Design und Code</dd></div>
+            <div><dt class="kicker">Zeitraum</dt><dd>August bis Dezember 2026</dd></div>
+            <div><dt class="kicker">Team</dt><dd>Ich und Claude Code</dd></div>
+            <div><dt class="kicker">Werkzeuge</dt><dd>HTML, CSS, JS, Figma, Git, GitHub Actions</dd></div>
+          </dl>
+        </div>
+        <div class="project">
+          <div class="case-hero">
+            <img class="shot-desktop" src="../assets/img/portfolio-startseite-hell.webp" width="1366" height="860" alt="Startseite von sarahboening.de im hellen Design: Headline „Product Design, das auch im Code funktioniert“, das Wort Code wie in einem Code-Editor, daneben der Pixel-Art-Avatar.">
+            <img class="shot-mobile" src="../assets/img/portfolio-mobil-dunkel.webp" width="390" height="660" alt="Dieselbe Startseite auf dem Handy im dunklen Design.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sprungnavigation: bleibt beim Scrollen unter dem Header stehen, markiert den aktuellen Abschnitt -->
+    <nav class="case-toc" aria-label="Abschnitte">
+      <div class="container case-toc__inner">
+        <p class="kicker">Springe zu</p>
+        <ul role="list">
+          <li><a href="#s1">Ausgangslage</a></li>
+          <li><a href="#s2">Rahmen</a></li>
+          <li><a href="#s3">Feedback</a></li>
+          <li><a href="#s4">Umsetzung</a></li>
+          <li><a href="#s5">Iteration</a></li>
+          <li><a href="#s6">Arbeit mit KI</a></li>
+          <li><a href="#s7">Barrierefreiheit</a></li>
+          <li><a href="#s8">Ergebnis</a></li>
+          <li><a href="#s9">Fazit</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Kurzfassung und Kennzahlen -->
+    <section class="section section--tint" aria-labelledby="s0">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Kurzfassung</p>
+          <h2 id="s0" class="display-2">Zeigen statt behaupten.</h2>
+          <p class="lead">Ein Portfolio hat für Einsteigerinnen eine Aufgabe: in rund 10 Sekunden zeigen, wer ich bin und warum man mich einladen sollte. Ich habe diese Website selbst konzipiert, gestaltet und mit Claude Code gebaut. Zwei Reviews und ein Screenreader-Test haben gezeigt, wo die erste Version ihr Versprechen nicht einlöste. Hier steht, was ich daraufhin geändert, verworfen und wieder zurückgeholt habe.</p>
+        </div>
+        <div class="stats">
+          <div class="stat reveal"><p class="stat__number">14</p><p>Seiten, je 7 auf Deutsch und Englisch, hell und dunkel</p></div>
+          <div class="stat reveal"><p class="stat__number">0</p><p>Cookies, Tracker und externe Anfragen</p></div>
+          <div class="stat reveal"><p class="stat__number">60</p><p>Commits und 6 Pull Requests bis Mitte Dezember, öffentlich auf GitHub</p></div>
+          <div class="stat reveal"><p class="stat__number">4</p><p>Stil-Iterationen und ein verworfenes Mockup</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Ausgangslage -->
+    <section class="section container" aria-labelledby="s1">
+      <div class="split">
+        <div class="stack reveal">
+          <p class="eyebrow">01 · Ausgangslage</p>
+          <h2 id="s1" class="display-2">Mein Vorteil stand da, aber niemand konnte ihn sehen.</h2>
+          <p class="body-2 body-lg">Auf eine Design-Stelle kommen laut unserer Trainerin Daria Tarawneh 600 bis 2.000 Bewerbungen. Hiring Manager scannen Portfolios zwischen zwei Meetings, oft auf einem kleinen Laptop mit Trackpad.</p>
+          <p class="body-2 body-lg">Ich bringe etwas mit, das viele Mitbewerberinnen nicht haben: einen Informatik-Master und Jahre als Entwicklerin und Data Scientist. Mein Portfolio hat diesen Vorteil zwar behauptet, aber nirgends gezeigt.</p>
+        </div>
+        <div class="panel reveal">
+          <h3 class="display-3">Meine Anforderungen aus dem eigenen Brief</h3>
+          <ul class="list body-2" role="list">
+            <li>In 3–5 Sekunden klar machen, wer ich bin, mit Kontakt-Button im ersten Screen</li>
+            <li>Der Weg von der Wissenschaft über Entwicklung und Data Science zum Product Design</li>
+            <li>Barrierefrei, Deutsch und Englisch, hell und dunkel, mobil und Desktop</li>
+            <li>Datenschutz ohne Kompromiss: keine Cookies, kein Datensammeln, „kein Stalking ermöglichen“</li>
+            <li>Wartbarer, sauberer Code</li>
+          </ul>
+        </div>
+      </div>
+      <div class="insight reveal" style="margin-top:56px">
+        <p class="kicker" style="color:var(--accent)">Die Spannung</p>
+        <p>Ich wollte KI nutzen, ohne dass die Seite danach aussieht.</p>
+      </div>
+    </section>
+
+    <!-- 02 Rahmen -->
+    <section class="section section--tint" aria-labelledby="s2">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">02 · Rahmen</p>
+          <h2 id="s2" class="display-2">Vier Regeln, bevor ich gestaltet habe</h2>
+          <p class="lead">Jede Regel hat einen Preis. Ich habe ihn bewusst bezahlt.</p>
+        </div>
+        <ul class="compare">
+          <li class="reveal">
+            <div><span class="kicker">Entscheidung</span><p><strong>Reines HTML, CSS und JS, kein Framework, kein Build</strong></p></div>
+            <div><span class="kicker">Warum</span><p>Läuft auf einfachem Hosting, jede Zeile ist nachvollziehbar.</p></div>
+            <div><span class="kicker">Preis</span><p>Header und Footer stehen vierzehnmal von Hand im Code.</p></div>
+          </li>
+          <li class="reveal">
+            <div><span class="kicker">Entscheidung</span><p><strong>Schriften selbst gehostet, keine Embeds</strong></p></div>
+            <div><span class="kicker">Warum</span><p>Keine Daten an Dritte, kein Cookie-Banner nötig.</p></div>
+            <div><span class="kicker">Preis</span><p>Prototypen nur als selbst gehostetes Video, kein Figma-Embed.</p></div>
+          </li>
+          <li class="reveal">
+            <div><span class="kicker">Entscheidung</span><p><strong>SiteLock-Siegel als Textlink</strong></p></div>
+            <div><span class="kicker">Warum</span><p>Das Siegelbild käme von einem fremden Server.</p></div>
+            <div><span class="kicker">Preis</span><p>Sieht weniger „offiziell“ aus.</p></div>
+          </li>
+          <li class="reveal">
+            <div><span class="kicker">Entscheidung</span><p><strong>Veröffentlichen per GitHub Action bei Push auf main</strong></p></div>
+            <div><span class="kicker">Warum</span><p>Jede Änderung geht über Branch und Pull Request.</p></div>
+            <div><span class="kicker">Preis</span><p>Live geht nur, was ich bewusst zusammenführe.</p></div>
+          </li>
+        </ul>
+        <p class="body-2 reveal" style="margin-top:32px;max-width:46em">Diese Regeln stehen in einer Datei <code>CLAUDE.md</code> im Repository. Sie ist die Arbeitsanweisung für die KI und wächst mit jedem Learning mit (mehr dazu in Abschnitt 06).</p>
+      </div>
+    </section>
+
+    <!-- 03 Feedback -->
+    <section class="section container" aria-labelledby="s3">
+      <div class="section-head reveal">
+        <p class="eyebrow">03 · Feedback</p>
+        <h2 id="s3" class="display-2">Drei Runden haben die Schwächen sichtbar gemacht.</h2>
+        <p class="lead">Die erste Version im Oktober basierte auf den Farben meines Lebenslaufs: helles Azurblau, Blaugrau, Off-White statt Reinweiß. Eine Handschrift sollte Persönlichkeit in den cleanen Stil bringen, dazu kam ein Pixel-Art-Avatar von mir im 32 × 44-Raster.</p>
+      </div>
+      <figure class="shot reveal" style="margin-bottom:40px">
+        <img src="../assets/img/portfolio-startseite-review.webp" width="1366" height="860" loading="lazy" alt="Startseite vor dem Review: runde Schrift, Navigation als schwebende Glas-Pille, Hintergrund-Blobs, schwebende Badges „Forschung“, „Code &amp; Daten“ und „Product Design“ um den Avatar und eine handschriftliche Notiz.">
+        <figcaption><strong>Stand beim Review</strong>30. November 2026</figcaption>
+      </figure>
+      <div class="grid-auto" style="--min:280px">
+        <div class="panel reveal"><p class="meta">November</p><h3 class="display-3">Bootcamp-Mentor:innen</h3><p class="body-2">Case Studies weiter nach oben, ein Kern-Insight statt Prozess-Zahlen im Projekt-Teaser.</p></div>
+        <div class="panel panel--b reveal"><p class="meta">30. November</p><h3 class="display-3">Test mit Screenreader</h3><p class="body-2">Meine Schwester ist Consultant für digitale Barrierefreiheit und hat die Seite in ihrer Freizeit mit NVDA getestet. Die Befunde betrafen unter anderem klickbare Projektkarten, Versalien, Alt-Texte und den Sprachschalter.</p></div>
+        <div class="panel panel--c reveal"><p class="meta">Dezember</p><h3 class="display-3">Portfolio-Review mit Daria</h3><p class="body-2">Daria war lange Hiring Managerin. Ihr Feedback habe ich deshalb am stärksten gewichtet.</p></div>
+      </div>
+      <h3 class="kicker case-sub">Was Daria gesehen hat</h3>
+      <ul class="compare">
+        <li class="reveal">
+          <div><span class="kicker">Was ich gezeigt habe</span><p>Entwickler-Hintergrund in Hero, Werdegang und Über mich</p></div>
+          <div><span class="kicker">Was Daria gesehen hat</span><p>Dreimal dieselbe Geschichte</p></div>
+          <div><span class="kicker">Was es bedeutet</span><p><strong>Wiederholung verdrängt die Persönlichkeit.</strong></p></div>
+        </li>
+        <li class="reveal">
+          <div><span class="kicker">Was ich gezeigt habe</span><p>„Designerin mit technischem Fundament“</p></div>
+          <div><span class="kicker">Was Daria gesehen hat</span><p>Kein GitHub, kein Beleg</p></div>
+          <div><span class="kicker">Was es bedeutet</span><p><strong>Ein Versprechen ohne Beweis zählt nicht.</strong></p></div>
+        </li>
+        <li class="reveal">
+          <div><span class="kicker">Was ich gezeigt habe</span><p>Handschrift für Überschriften</p></div>
+          <div><span class="kicker">Was Daria gesehen hat</span><p>Erinnert an Comic Sans und frühe 2000er</p></div>
+          <div><span class="kicker">Was es bedeutet</span><p><strong>Ein Stilmittel, das nicht gewollt wirkt, wirkt wie ein Fehler.</strong></p></div>
+        </li>
+        <li class="reveal">
+          <div><span class="kicker">Was ich gezeigt habe</span><p>Pixel-Art-Avatar</p></div>
+          <div><span class="kicker">Was Daria gesehen hat</span><p>„Super cute, damit kann man viel spielen“</p></div>
+          <div><span class="kicker">Was es bedeutet</span><p><strong>Das ist mein Ding, und es ist noch zu klein.</strong></p></div>
+        </li>
+      </ul>
+      <div class="hmw reveal" style="margin-top:56px">
+        <p class="eyebrow relative" style="color:var(--text)">Darias wichtigste Frage</p>
+        <h3 class="display-2 relative display-2--sm">„Was kannst du als Entwicklerin, was eine Designerin mit mehr Designerfahrung nicht kann?“</h3>
+        <p class="body-2 relative">Ihre Empfehlung: das Portfolio selbst als Case Study zeigen. Diese Seite ist die Antwort darauf.</p>
+      </div>
+    </section>
+
+    <!-- 04 Umsetzung -->
+    <section class="section section--tint" aria-labelledby="s4">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">04 · Umsetzung</p>
+          <h2 id="s4" class="display-2">Vier Phasen, jede auf einem eigenen Branch</h2>
+          <p class="lead">Ich habe das Feedback in eine Aufgabenliste übersetzt, nach Gewicht sortiert und Schritt für Schritt umgesetzt, statt alles auf einmal umzubauen.</p>
+        </div>
+        <ol class="flow" aria-label="Die vier Phasen">
+          <li class="reveal"><small>Phase 1</small><strong>Case Study Pfotenfinder</strong><span>Auf rund 1.500 Wörter gekürzt, Wireframes und Flows nach vorn, Prototyp als stummes Video.</span></li>
+          <li class="reveal"><small>Phase 2</small><strong>Stil</strong><span>Handschrift nur als Akzent, Farben harmonisiert, einheitliche Radien. Pfotenfinder bekommt eigene Farben aus dem Moodboard.</span></li>
+          <li class="reveal"><small>Phase 3</small><strong>Startseite</strong><span>Dev-Hintergrund nur einmal, dafür ein Beleg mit Link zum Code. „Über mich“ zeigt Hunde, Garten und Ehrenamt.</span></li>
+          <li class="reveal"><small>Phase 4</small><strong>Test unter echten Bedingungen</strong><span>1366 × 768 und 390 px Breite, hell und dunkel, Deutsch und Englisch.</span></li>
+        </ol>
+        <h3 class="kicker case-sub" style="margin-top:0">Was der Laptop-Test gefunden hat</h3>
+        <ul class="shots" role="list">
+          <li class="reveal"><figure><img src="../assets/img/portfolio-laptop-vorher.webp" width="1366" height="768" loading="lazy" alt="Startseite bei 1366 × 768 Pixeln vor dem Test: Die Buttons im Hero sind am unteren Bildrand abgeschnitten."><figcaption><strong>Vorher</strong>Die Buttons lagen bei 802 px, also unter dem ersten Screen.</figcaption></figure></li>
+          <li class="reveal"><figure><img src="../assets/img/portfolio-laptop-nachher.webp" width="1366" height="768" loading="lazy" alt="Startseite bei 1366 × 768 Pixeln nach dem Test: Headline, Text, Buttons und Kennzahlen passen in den ersten Screen."><figcaption><strong>Nachher</strong>Die Buttons liegen jetzt bei rund 650 px, gut sichtbar.</figcaption></figure></li>
+        </ul>
+        <ul class="list body-2 reveal" role="list" style="max-width:46em">
+          <li>Der englische Navigationslink „CV“ war nur 20 × 25 px groß. Jetzt ist jeder Link mindestens 44 px hoch.</li>
+          <li>Der Handschrift-Akzent in der Headline ragte über die Textbreite hinaus. Jetzt läuft er im Satz weiter.</li>
+        </ul>
+        <div class="split" style="margin-top:72px">
+          <div class="stack reveal">
+            <h3 class="display-3">Die Pixel-Figuren bewegen sich</h3>
+            <p class="body-2">Als Entwicklerin habe ich Darias zweite Idee aufgegriffen und die Figuren animiert: Der Avatar blinzelt, die Kontaktfigur winkt, die Hunde wedeln, und die Denkerin kratzt sich am Kopf, bis eine Glühbirne angeht.</p>
+            <p class="body-2">Jede Animation ist ein Sprite-Sheet aus wenigen Frames, kurz und begrenzt. Wer im System „Bewegung reduzieren“ eingestellt hat, sieht nur das Standbild.</p>
+          </div>
+          <figure class="shot reveal">
+            <img class="sprite-sheet" src="../assets/img/sarah-denken-sheet.svg" width="960" height="440" loading="lazy" alt="Sprite-Sheet mit drei Frames der Pixel-Figur: Sarah kratzt sich am Kopf, über ihr erscheint ein Fragezeichen, dann eine leuchtende Glühbirne.">
+            <figcaption>Sprite-Sheet „Geistesblitz“, 3 Frames im 32 × 44-Raster</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Iteration -->
+    <section class="section container" aria-labelledby="s5">
+      <div class="section-head reveal">
+        <p class="eyebrow">05 · Iteration</p>
+        <h2 id="s5" class="display-2">Erst zu generisch, dann zu steril</h2>
+        <p class="lead">Nach dem Merge sah ich die Seite mit Darias Begriff im Kopf an: AI Slop. Mein Prompt an Claude Code war kurz.</p>
+      </div>
+      <div class="quotes" style="margin-top:0;margin-bottom:40px">
+        <figure class="reveal"><blockquote>„Redesigne alles, damit es weniger nach AI Slop aussieht.“</blockquote><figcaption>Mein Prompt</figcaption></figure>
+      </div>
+      <p class="body-2 reveal" style="max-width:46em">Bevor wir etwas geändert haben, habe ich die Seite auf generische Muster analysiert: Glas-Navigation, Pillen-Chips, schwebende Badges um den Avatar, Hintergrund-Blobs, Einblenden mit Unschärfe, drei gleiche nummerierte Karten, runde Schriften und Satzpointen wie „nicht X, sondern Y“. Daraus entstanden drei Richtungen:</p>
+      <ol class="hypo">
+        <li class="reveal"><p><strong>A: Feldnotizen</strong><small>Editorial, Serifenschrift, Randnotizen. Als Mockup gebaut: „Passt nicht zu mir.“</small></p><span class="badge badge--refuted">verworfen</span></li>
+        <li class="reveal"><p><strong>B: Pixel-System</strong><small>Konsequent Retro, die ganze Seite als Pixel-Game.</small></p><span class="badge badge--open">nicht weiterverfolgt</span></li>
+        <li class="reveal"><p><strong>C: Nur entschlacken</strong><small>Stil und Farben bleiben, generische Muster fliegen raus.</small></p><span class="badge">gewählt</span></li>
+      </ol>
+      <figure class="shot reveal" style="margin-top:40px">
+        <img src="../assets/img/portfolio-mockup-stil-a.webp" width="1366" height="860" loading="lazy" alt="Mockup der verworfenen Richtung A: Serifen-Headline, Kennzahlen als Randnotizen mit Fußnoten, der Pixel-Avatar klein als „Abb. 1“, Projekte als Inhaltsverzeichnis.">
+        <figcaption><strong>Richtung A als Mockup</strong>Technisch sauber, aber nicht ich.</figcaption>
+      </figure>
+      <p class="body-2 reveal" style="margin-top:40px;max-width:46em">Umgesetzt habe ich Richtung C: Atkinson Hyperlegible Next statt runder Schriften, eine Schrift, die für Lesbarkeit entwickelt wurde. Dazu keine Pillen, Schatten oder Blobs mehr, und die Floskeln auf Deutsch und Englisch sachlich umgeschrieben.</p>
+      <div class="panel panel--azure reveal" style="margin-top:56px">
+        <h3 class="display-3">Dann der Fehler in die andere Richtung</h3>
+        <p class="body-2">Das Ergebnis war weniger generisch, aber für mich zu eckig und steril: „Mir fehlt etwas Verspieltes.“ Ich hatte mit den Mustern auch die Persönlichkeit entfernt.</p>
+      </div>
+      <ul class="shots" role="list" style="margin-top:40px">
+        <li class="reveal"><figure><img src="../assets/img/portfolio-startseite-entschlackt.webp" width="1366" height="860" loading="lazy" alt="Entschlackte Startseite: schlichte Leiste als Header, Headline in Atkinson Hyperlegible Next mit Handschrift-Akzent, Avatar in einem einfachen Rahmen, flache Buttons."><figcaption><strong>Entschlackt</strong>Weniger KI-Look, aber auch weniger ich</figcaption></figure></li>
+        <li class="reveal"><figure><img src="../assets/img/portfolio-startseite-hell.webp" width="1366" height="860" loading="lazy" alt="Heutige Startseite: Headline in Recursive Casual, das Wort Code im Editor-Look, Buttons und Avatar-Rahmen mit Pixel-Ecken und hartem Pixelschatten."><figcaption><strong>Verspielt</strong>Pixel-Art als System statt nur als Bild</figcaption></figure></li>
+      </ul>
+      <p class="body-2 reveal" style="max-width:46em">Für die zweite Runde habe ich sechs Bausteine als Mockup durchgespielt und vier ausgewählt:</p>
+      <ol class="hypo" style="margin-top:24px">
+        <li class="reveal"><p><strong>Recursive Casual für Überschriften</strong><small>Verspielt, aber eine echte Schriftfamilie mit Mono-Achse für Labels.</small></p><span class="badge">ja</span></li>
+        <li class="reveal"><p><strong>Pixel-Ecken und harter Pixelschatten</strong><small>Zieht die Pixel-Art vom Avatar ins ganze System.</small></p><span class="badge">ja</span></li>
+        <li class="reveal"><p><strong>Pixel-Pfoten und gepunktete Pixel-Linien</strong></p><span class="badge">ja</span></li>
+        <li class="reveal"><p><strong>Konami-Code als Easter Egg</strong><small>Die zwei Hunde laufen über die Seite.</small></p><span class="badge">ja</span></li>
+        <li class="reveal"><p><strong>Handschrift-Notiz am Avatar</strong><small>Handschrift war genau Darias Kritikpunkt.</small></p><span class="badge badge--open">nein</span></li>
+        <li class="reveal"><p><strong>Gelber Textmarker</strong></p><span class="badge badge--open">nein</span></li>
+      </ol>
+      <div class="split" style="margin-top:72px">
+        <figure class="shot shot--narrow reveal">
+          <img src="../assets/img/portfolio-code-ide.webp" width="660" height="520" loading="lazy" alt="Die Hero-Headline hell und dunkel: Das Wort Code steht als „&lt;Code/&gt;“ in Syntaxfarben auf dunklem Editor-Hintergrund, mit blinkendem Cursor.">
+        </figure>
+        <div class="stack reveal">
+          <h3 class="display-3">Ein Detail, das zeigt, wofür ich stehe</h3>
+          <p class="body-2">Das Wort „Code“ im Hero sieht aus wie in einer Entwicklungsumgebung, mit Syntaxfarben und blinkendem Cursor.</p>
+          <p class="body-2"><strong>Was ich nicht gemacht habe:</strong> Eine Lauf-Animation im Werdegang hätte gut zur Pixel-Art gepasst. Ich habe sie bewusst weggelassen: Die Figuren sind dort zu klein, die Bewegung wäre kaum zu erkennen, und neben Blinzeln, Winken und Wedeln wäre es eine Animation zu viel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Arbeit mit KI -->
+    <section class="section section--tint" aria-labelledby="s6">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">06 · Arbeit mit KI</p>
+          <h2 id="s6" class="display-2">Claude Code schreibt viel Code. Die Entscheidungen treffe ich.</h2>
+        </div>
+        <div class="grid-auto" style="--min:280px">
+          <div class="panel reveal"><h3 class="display-3">Regeln statt Wunschzettel</h3><p class="body-2">Die <code>CLAUDE.md</code> hält fest, was nicht verhandelbar ist. Jedes Learning aus einem Test wird dort zur Regel, damit es bei der nächsten Änderung nicht verloren geht.</p></div>
+          <div class="panel panel--b reveal"><h3 class="display-3">Erst Vorschläge, dann Umsetzung</h3><p class="body-2">Für die Pfotenfinder-Case-Study habe ich mir zuerst neun Kritikpunkte geben lassen, etwa „verlieben“ fünfmal im Text, und dann entschieden, was umgesetzt wird.</p></div>
+          <div class="panel panel--c reveal"><h3 class="display-3">Nein sagen</h3><p class="body-2">Das Editorial-Mockup war technisch sauber und trotzdem falsch für mich. Ein KI-Vorschlag ist ein Entwurf, keine Entscheidung.</p></div>
+        </div>
+        <h3 class="kicker case-sub">Auszug aus der CLAUDE.md</h3>
+        <pre class="code-excerpt reveal" tabindex="0" aria-label="Auszug aus der CLAUDE.md" lang="en">No cookies, tracking, or external requests: fonts are self-hosted,
+and no third-party scripts, images, or embeds.
+
+Accessibility rules from the screen-reader test, keep them:
+no text-transform: uppercase; key/value facts are &lt;dl&gt; ...</pre>
+        <div class="split" style="margin-top:72px;align-items:start">
+          <div class="stack reveal">
+            <h3 class="display-3">Ein echter Prompt aus dem Prozess</h3>
+            <div class="quotes" style="margin-top:0">
+              <figure><blockquote>„Ich habe den neuen Branch gepusht. Das Rework ist gut, es sieht alles weniger nach KI aus. Allerdings passt es nicht mehr so gut zu mir. Es ist nicht mehr so verspielt, eher eckig und steril. Mir fehlt etwas Verspieltes. Was können wir da noch anpassen?“</blockquote><figcaption>Nach dem Entschlacken</figcaption></figure>
+            </div>
+            <p class="body-2">Der Prompt benennt erst, was funktioniert, dann das Problem, und fragt nach Optionen, statt eine Lösung vorzugeben. Die Antwort war das Mockup mit den sechs Bausteinen aus Abschnitt 05.</p>
+          </div>
+          <figure class="shot reveal">
+            <img src="../assets/img/portfolio-prozess-chat.webp" width="630" height="588" loading="lazy" alt="Ausschnitt aus dem Chat mit Claude: Ich bitte um ein kleines Mockup von Stil A, Claude liefert es zusammen mit Vorher- und Nachher-Bildern der Entschlackung, und ich antworte: „Nein, der Stil passt nicht zu mir.“">
+            <figcaption><strong>So sah das Nein aus</strong>Stil A als Mockup angeschaut, mit der entschlackten Version verglichen, verworfen.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Barrierefreiheit -->
+    <section class="section container" aria-labelledby="s7">
+      <div class="split" style="align-items:start">
+        <div class="stack reveal">
+          <p class="eyebrow">07 · Barrierefreiheit</p>
+          <h2 id="s7" class="display-2">Vom Testprotokoll ins System</h2>
+          <p class="lead">Die Punkte aus dem Screenreader-Test habe ich nicht nur behoben, sondern als Regeln übernommen.</p>
+        </div>
+        <ul class="list body-2 reveal" role="list">
+          <li>Nur der Button „Case Study lesen“ ist ein Link, nicht die ganze Karte. Der Projektname steckt als unsichtbarer Text im Button.</li>
+          <li>Keine Versalien per CSS, weil manche Screenreader sie buchstabieren.</li>
+          <li>Kurzfakten als Definitionslisten, damit Begriff und Wert zusammen vorgelesen werden.</li>
+          <li>Der Fokusring ist ein Token, das auf dunklen Flächen hell wird (Kontrast mindestens 14:1).</li>
+          <li>Akzentfarbe Blau #2f5d8a mit rund 6,4:1 auf dem Hintergrund #f8f6f2, WCAG AA erfüllt.</li>
+          <li>Klickflächen mindestens 44 px hoch.</li>
+          <li>Alle Animationen respektieren „Bewegung reduzieren“.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 08 Ergebnis -->
+    <section class="section section--dark" aria-labelledby="s8">
+      <div class="container relative">
+        <div class="section-head reveal">
+          <p class="eyebrow">08 · Ergebnis</p>
+          <h2 id="s8" class="display-2">Die Seite löst ein, was sie verspricht.</h2>
+        </div>
+        <div class="grid-auto" style="--min:300px">
+          <div class="dark-card reveal"><h3 class="display-3">Entwicklerseite belegt</h3><p>Öffentliches Repository, dokumentierte Commits und diese Case Study.</p></div>
+          <div class="dark-card reveal"><h3 class="display-3">Hintergrund einmal erzählt</h3><p>Im Werdegang. „Über mich“ zeigt Hunde, Garten, Fantasy und Ehrenamt.</p></div>
+          <div class="dark-card reveal"><h3 class="display-3">Persönlichkeit mit Absicht</h3><p>Statt Handschrift tragen Pixel-Art, Recursive Casual und kleine Details den Stil.</p></div>
+          <div class="dark-card reveal"><h3 class="display-3">Case Study scannbar</h3><p>Pfotenfinder mit rund 1.500 Wörtern, Wireframes, Flows und Video weiter vorn.</p></div>
+          <div class="dark-card reveal"><h3 class="display-3">Kein generischer Look</h3><p>Typische KI-Muster entfernt, eigene Bausteine ergänzt.</p></div>
+        </div>
+        <figure class="shot reveal" style="margin-top:56px">
+          <img src="../assets/img/portfolio-startseite-dunkel.webp" width="1366" height="860" loading="lazy" alt="Heutige Startseite im dunklen Design mit hellblauer Headline, Code-Chip und Pixel-Avatar.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 09 Learnings -->
+    <section class="section container" aria-labelledby="s9">
+      <div class="section-head reveal">
+        <p class="eyebrow">09 · Learnings</p>
+        <h2 id="s9" class="display-2">Was ich mitnehme.</h2>
+        <p class="lead">Nächstes Mal würde ich einen 10-Sekunden-Test mit echten Personen vor dem ersten Launch machen, nicht erst nach dem Review.</p>
+      </div>
+      <div class="grid-auto" style="--min:300px">
+        <div class="panel reveal"><h3 class="display-3">Ein Versprechen braucht einen Beleg</h3><p class="body-2">„Ich kann coden“ überzeugt erst mit Link zum Code, an derselben Stelle.</p></div>
+        <div class="panel panel--b reveal"><h3 class="display-3">Generisch und persönlich sind zwei Achsen</h3><p class="body-2">Ich habe zuerst beides zusammen reduziert. Erst danach habe ich gezielt Persönlichkeit zurückgeholt.</p></div>
+        <div class="panel panel--c reveal"><h3 class="display-3">Tests finden, was Reviews übersehen</h3><p class="body-2">Der zu kleine „CV“-Link und die Buttons unter dem ersten Screen fielen erst bei 1366 × 768 auf.</p></div>
+        <div class="panel reveal"><h3 class="display-3">Feedback gewichten</h3><p class="body-2">Bei Widersprüchen bin ich der Person mit der meisten Hiring-Erfahrung gefolgt, statt alles halb umzusetzen.</p></div>
+        <div class="panel panel--ink reveal"><h3 class="display-3">Als Nächstes</h3><p class="body-2">Eine dritte Case Study und die Kontrastwerte aller Farbpaare dokumentieren.</p></div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:clamp(96px,10vw,128px)" aria-labelledby="cs-cta">
+      <div class="cta cta--row reveal">
+        <div class="cta__inner">
+          <h2 id="cs-cta" class="display-2 relative display-2--sm" style="max-width:14em">Neugierig auf den Code? Er ist öffentlich.</h2>
+          <div class="btn-row relative">
+            <a class="btn btn--light btn--icon" href="https://github.com/SarahBoening/portfolio" rel="noopener noreferrer">Code auf GitHub ansehen <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+            <a class="btn btn--outline-ink" href="mailto:info@sarahboening.de">Kontakt aufnehmen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Sarah Böning</p>
+    <nav aria-label="Rechtliches">
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="https://www.sitelock.com/verify.php?site=sarahboening.de" rel="noopener noreferrer" target="_blank">SiteLock-geprüft</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

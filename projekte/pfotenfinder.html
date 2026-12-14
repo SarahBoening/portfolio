@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/recursive-casual.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/kalam-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/theme-init.js"></script>
   <script src="../assets/js/main.js" defer></script>
@@ -24,10 +24,8 @@
       <a class="brand" href="../index.html">Sarah Böning</a>
       <nav class="nav" aria-label="Hauptnavigation">
           <a href="../projekte.html" aria-current="page">Projekte</a>
-          <a href="../index.html#weg">Werdegang</a>
-          <a href="../index.html#skills">Skills</a>
-          <a href="../index.html#ueber">Über mich</a>
           <a href="../lebenslauf.html">Lebenslauf</a>
+          <a class="btn btn--ink nav__cta" href="../index.html#kontakt">Kontakt</a>
       </nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Sprache">
@@ -46,17 +44,13 @@
   </header>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Hauptnavigation">
       <a href="../projekte.html" aria-current="page">Projekte</a>
-    <a href="../index.html#weg">Werdegang</a>
-    <a href="../index.html#skills">Skills</a>
-    <a href="../index.html#ueber">Über mich</a>
     <a href="../lebenslauf.html">Lebenslauf</a>
     <a href="../index.html#kontakt">Kontakt</a>
   </nav>
 
   <main id="inhalt">
-    <div class="blob" aria-hidden="true" style="top:-200px;left:-220px;width:700px;height:660px;opacity:.7"></div>
 
-    <!-- Einstieg: Titel und Bild nebeneinander, Methoden als Sprungnavigation -->
+    <!-- Einstieg: Titel und Bild nebeneinander -->
     <section class="container relative case-top" aria-labelledby="cs-title">
       <div class="case-intro">
         <div class="stack" style="gap:28px">
@@ -72,12 +66,15 @@
         <!-- Pfotenfinder im Einsatz: eingebettet in die Vermittlungsseite des Vereins (Figma, Vereinsversion) -->
         <div class="project">
           <div class="case-hero case-hero--phone">
-            <div class="blob" aria-hidden="true" style="top:-120px;right:-100px;width:420px;height:380px;background:var(--bg);opacity:.45"></div>
             <img class="shot-phone" src="../assets/img/pfotenfinder-in-use-ehfs.webp" width="426" height="872" alt="Smartphone mit der Hunde-Vermittlungsseite von Ein Herz für Streuner e.V.: Unter der Überschrift „Hunde suchen ein Zuhause“ sitzt das Pfotenfinder-Modul mit der Frage „Unsicher, welcher Hund zu Ihnen passt?“ und dem Button „Passende Hunde finden“.">
           </div>
         </div>
       </div>
-      <nav class="case-toc" aria-label="Abschnitte und Methoden">
+    </section>
+
+    <!-- Sprungnavigation: bleibt beim Scrollen unter dem Header stehen, markiert den aktuellen Abschnitt -->
+    <nav class="case-toc" aria-label="Abschnitte und Methoden">
+      <div class="container case-toc__inner">
         <p class="kicker">Springe zu</p>
         <ul role="list">
           <li><a href="#s1">Problem</a></li>
@@ -89,16 +86,18 @@
           <li><a href="#s7">Usability-Test</a></li>
           <li><a href="#s8">Iteration</a></li>
           <li><a href="#s10">Impact</a></li>
+          <li><a href="#s-arbeit">KI &amp; Dev</a></li>
+          <li><a href="#s11">Fazit</a></li>
         </ul>
-      </nav>
-    </section>
+      </div>
+    </nav>
 
     <!-- 01 Problem -->
     <section class="section section--tint" aria-labelledby="s1">
       <div class="container split">
         <div class="stack reveal">
           <p class="eyebrow">01 · Das Problem</p>
-          <h2 id="s1" class="display-2">Guter Wille reicht nicht.</h2>
+          <h2 id="s1" class="display-2">Jede Fehlvermittlung trifft Tier und Verein.</h2>
           <p class="body-2 body-lg">Wer ein Tier aus dem Tierschutz sucht, verliebt sich zuerst in ein Foto und prüft erst danach, ob es zum eigenen Alltag passt. Die Tierprofile helfen dabei kaum: kurz, floskelhaft, oft veraltet.</p>
           <p class="body-2 body-lg">Für die Vereine kostet jede Fehlvermittlung doppelt: Das Tier verliert wieder sein Zuhause, und der Platz fehlt für das nächste. Nur 18 % der Tierheime in Deutschland können überhaupt noch Tiere aufnehmen (Deutscher Tierschutzbund, 2024).</p>
         </div>
@@ -143,7 +142,7 @@
         </figure></li>
         <li><figure>
           <img src="../assets/img/pfotenfinder-screen-ergebnis.webp" width="402" height="874" loading="lazy" alt="">
-          <figcaption><span class="badge">Moment of Value</span><strong>Gründe statt Fotos</strong>Jedes Match zeigt, was passt und worauf man achten sollte.</figcaption>
+          <figcaption><span class="meta">Wichtigster Moment</span><strong>Gründe statt Fotos</strong>Jedes Match zeigt, was passt und worauf man achten sollte.</figcaption>
         </figure></li>
         <li><figure>
           <img src="../assets/img/pfotenfinder-screen-detail.webp" width="402" height="874" loading="lazy" alt="">
@@ -151,7 +150,7 @@
         </figure></li>
         <li><figure>
           <img src="../assets/img/pfotenfinder-screen-anfrage.webp" width="402" height="874" loading="lazy" alt="">
-          <figcaption><span class="badge badge--partial">Critical Moment</span><strong>Keine Funkstille</strong>Die Anfrage geht an erfahrene Vermittler:innen, und klar ist, wie es weitergeht.</figcaption>
+          <figcaption><span class="meta">Kritischer Moment</span><strong>Keine Funkstille</strong>Die Anfrage geht an erfahrene Vermittler:innen, und klar ist, wie es weitergeht.</figcaption>
         </figure></li>
       </ol>
       <div class="btn-row" style="margin-top:40px">
@@ -165,7 +164,7 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">03 · Research</p>
-          <h2 id="s3" class="display-2">Erst verlieben, dann nachdenken.</h2>
+          <h2 id="s3" class="display-2">Fotos entscheiden, die Eignung wird zu spät geprüft.</h2>
           <p class="lead">4 Interviews, 102 Umfrage-Antworten und 12 Quellen im Desk Research. Meine Annahmen habe ich vorher als Hypothesen festgehalten, mit festen Schwellen für Bestätigung und Widerlegung.</p>
         </div>
         <h3 class="kicker case-sub" style="margin-top:0">Meine Annahmen vorab</h3>
@@ -188,11 +187,11 @@
         </div>
         <div class="panel panel--azure reveal" style="margin-top:20px">
           <h3 class="display-3">Die Widerlegung von H4 hat die Richtung verändert.</h3>
-          <p class="body-2">93,75 % fanden ihre Quellen glaubwürdig. Es fehlt also kein besseres Angebot, sondern der richtige Zeitpunkt für die Prüfung. Statt eines weiteren Portals rückte ein Modul auf der Vereinswebsite in den Fokus.</p>
+          <p class="body-2">93,75 % fanden ihre Quellen glaubwürdig. Das Angebot reicht also, nur die Prüfung kommt zu spät. Statt eines weiteren Portals rückte ein Modul auf der Vereinswebsite in den Fokus.</p>
         </div>
         <div class="insight reveal">
           <p class="kicker" style="color:var(--accent)">Kern-Insight</p>
-          <p>Es fehlt ein Eignungscheck, bevor man sich in ein Tier verliebt.</p>
+          <p>Es fehlt ein Eignungscheck, bevor das Foto entscheidet.</p>
         </div>
       </div>
     </section>
@@ -205,7 +204,7 @@
       </div>
       <div class="project reveal" style="margin-bottom:20px">
         <div class="project__inner" style="display:flex;flex-wrap:wrap;padding:clamp(28px,5vw,56px);gap:20px 48px;align-items:center">
-          <span class="persona__avatar" aria-hidden="true">JS</span>
+          <figure class="persona__figure"><img class="persona__avatar" src="../assets/img/pfotenfinder-persona.webp" width="320" height="320" alt="" loading="lazy"><figcaption class="meta">KI-generiert</figcaption></figure>
           <div class="stack" style="gap:12px;flex:1 1 320px">
             <h3 class="display-2 display-2--sm">Jana-Sophie Meyer</h3>
             <p class="body-lg" style="font-weight:600;color:var(--accent)">etwa 28 · will einen Hund retten · sucht allein, ohne Netzwerk</p>
@@ -214,8 +213,7 @@
         </div>
       </div>
       <div class="hmw reveal">
-        <div class="blob" aria-hidden="true" style="bottom:-150px;left:-100px;width:380px;height:340px;background:var(--bg);opacity:.4"></div>
-        <p class="eyebrow relative" style="color:var(--text);background:var(--soft)">How might we</p>
+        <p class="eyebrow relative" style="color:var(--text)">How might we</p>
         <h3 class="display-2 relative display-2--sm">Wie können wir Jana-Sophie den Abgleich zwischen ihren Lebensumständen und den Bedürfnissen eines Tieres so früh wie möglich ermöglichen?</h3>
       </div>
     </section>
@@ -224,7 +222,7 @@
     <section class="container" style="padding-bottom:var(--section)" aria-labelledby="s5">
       <div class="section-head reveal">
         <p class="eyebrow">05 · Konzept</p>
-        <h2 id="s5" class="display-2">Kein weiteres Portal. Ein Matching, wo Vertrauen schon ist.</h2>
+        <h2 id="s5" class="display-2">Matching-Modul statt weiteres Portal</h2>
         <p class="lead">Aus acht Ideen habe ich drei ausgearbeitet und nach Wichtigkeit, Aufwand und Wirkung bewertet.</p>
       </div>
       <div class="grid-auto" style="--min:300px">
@@ -236,9 +234,9 @@
       <ol class="flow" aria-label="Ablauf des MVP">
         <li class="reveal"><small>Schritt 1</small><strong>Bedarf entsteht</strong><span>Matching öffnen</span></li>
         <li class="reveal"><small>Schritt 2</small><strong>Eignung prüfen</strong><span>Fragen zum Alltag beantworten</span></li>
-        <li class="reveal"><small>Schritt 3 · Moment of Value</small><strong>Optionen finden</strong><span>Passende Tiere samt Begründung sehen</span></li>
+        <li class="reveal"><small>Schritt 3 · wichtigster Moment</small><strong>Optionen finden</strong><span>Passende Tiere samt Begründung sehen</span></li>
         <li class="reveal"><small>Schritt 4</small><strong>Auswahl treffen</strong><span>Profile ansehen, Tier auswählen</span></li>
-        <li class="reveal"><small>Schritt 5 · Critical Moment</small><strong>Anfrage stellen</strong><span>Anfrage an den Verein senden</span></li>
+        <li class="reveal"><small>Schritt 5 · kritischer Moment</small><strong>Anfrage stellen</strong><span>Anfrage an den Verein senden</span></li>
       </ol>
       <p class="body-2 reveal" style="max-width:46em">Meine Leitplanke: sachliche Fakten statt Druck. Ein Ergebnis ohne Treffer ist kein Scheitern der Person.</p>
     </section>
@@ -248,8 +246,8 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">06 · Wireframing &amp; Design</p>
-          <h2 id="s6" class="display-2">Warm, vertraulich, persönlich. Und anpassbar.</h2>
-          <p class="lead">Das Tierheim um die Ecke, nicht die Kampagne. Drei Stufen, jede mit einer eigenen Frage.</p>
+          <h2 id="s6" class="display-2">Vom LoFi zum Designsystem</h2>
+          <p class="lead">Pfotenfinder soll wirken wie das Tierheim um die Ecke: warm, vertraulich, persönlich. Drei Stufen, jede mit einer eigenen Frage.</p>
         </div>
         <ol class="wire" role="list">
           <li class="reveal"><figure><img src="../assets/img/pfotenfinder-lofi-ergebnis.webp" width="750" height="1624" loading="lazy" alt=""><figcaption><strong>LoFi</strong>Trägt der Happy Path?</figcaption></figure></li>
@@ -257,9 +255,11 @@
           <li class="reveal"><figure><img src="../assets/img/pfotenfinder-screen-ergebnis.webp" width="402" height="874" loading="lazy" alt=""><figcaption><strong>HiFi</strong>Wirkt es verlässlich?</figcaption></figure></li>
         </ol>
         <div class="gallery">
-          <figure class="shell gallery__wide gallery__wide--full reveal">
-            <img src="../assets/img/pfotenfinder-moodboard-kompakt.webp" width="2400" height="1352" loading="lazy" alt="Moodboard Pfotenfinder. Farbpalette: Rot #B3301F, Grün #1B7A0C, Hellgrau #F7F7F7, Creme #FAF2E6, Grau #C3C2C1, Gelborange #F5B553, Braun #854836 und Schwarz. Schrift: Kalam handschriftlich für die persönliche Note, eine ruhige, moderne Sans für Fließtext und vertrauensvolle Informationen. Stimmung: nahbar, freundlich, warm, vertrauensvoll und anpassbar an andere Vereine. Dazu Fotos von Hund und Katze, erste Entwürfe für Tierkarten mit Verträglichkeits-Hinweisen, Buttons und Icons, das Pfotenfinder-Logo und Referenzen aus Profil-Apps sowie Vereins- und Vermittlungsseiten.">
-            <figcaption>Moodboard: warm, vertrauensvoll, persönlich, aber anpassbar · <a href="../assets/img/pfotenfinder-moodboard-kompakt.webp">In voller Größe öffnen</a></figcaption>
+          <!-- Pixel-Schatten nur ums Bild: der drop-shadow-Filter von .shell würde sonst auch die Bildunterschrift doppeln.
+               data-lightbox: Link und Bild öffnen das Moodboard groß im Overlay (main.js), ohne JS öffnet der Link die Datei. -->
+          <figure class="gallery__wide gallery__wide--full reveal">
+            <div class="shell"><img src="../assets/img/pfotenfinder-moodboard-kompakt.webp" width="2400" height="1352" loading="lazy" alt="Moodboard Pfotenfinder. Farbpalette: Rot #B3301F, Grün #1B7A0C, Hellgrau #F7F7F7, Creme #FAF2E6, Grau #C3C2C1, Gelborange #F5B553, Braun #854836 und Schwarz. Schrift: Kalam handschriftlich für die persönliche Note, eine ruhige, moderne Sans für Fließtext und vertrauensvolle Informationen. Stimmung: nahbar, freundlich, warm, vertrauensvoll und anpassbar an andere Vereine. Dazu Fotos von Hund und Katze, erste Entwürfe für Tierkarten mit Verträglichkeits-Hinweisen, Buttons und Icons, das Pfotenfinder-Logo und Referenzen aus Profil-Apps sowie Vereins- und Vermittlungsseiten."></div>
+            <figcaption>Moodboard · <a href="../assets/img/pfotenfinder-moodboard-kompakt.webp" data-lightbox aria-haspopup="dialog">Vergrößern</a></figcaption>
           </figure>
           <figure class="gallery__phone reveal">
             <img src="../assets/img/pfotenfinder-mobile.webp" width="402" height="874" loading="lazy" alt="">
@@ -275,8 +275,8 @@
     <section class="section container" aria-labelledby="s7">
       <div class="section-head reveal">
         <p class="eyebrow">07 · Usability-Test</p>
-        <h2 id="s7" class="display-2">Akzeptiert, aber nur, wenn der Score nachvollziehbar ist.</h2>
-        <p class="lead">Moderierter Test des MidFi-Prototyps mit 2 Personen, Thinking Aloud und drei Aufgaben. Die Frage: Akzeptieren Menschen eine Vorauswahl, wenn sie sich verlieben wollen?</p>
+        <h2 id="s7" class="display-2">Die Vorauswahl wird akzeptiert, wenn der Score nachvollziehbar ist.</h2>
+        <p class="lead">Moderierter Test des MidFi-Prototyps mit 2 Personen, Thinking Aloud und drei Aufgaben. Die Frage: Akzeptieren Menschen eine Vorauswahl, obwohl sie eigentlich nach Gefühl entscheiden?</p>
       </div>
       <ol class="hypo" style="margin-top:0">
         <li class="reveal"><p>Der Fragebogen wird als passend empfunden.<small>Beide füllen ihn selbstständig aus. Fachbegriffe verunsichern.</small></p><span class="badge">bestätigt, mit Vorbehalt</span></li>
@@ -323,7 +323,7 @@
             <div><span class="kicker">Trade-off</span><p>Mehr Daten, die ein Verein aktuell halten muss.</p></div>
           </li>
         </ul>
-        <p class="body-2 reveal" style="margin-top:32px;max-width:46em">Vorher hatte ich meine eigene MidFi v2 auditiert: Sie sah fertig aus, hatte aber kein System darunter. Und weil Vereine keine Server betreiben wollen, bleiben alle Angaben ohne Konto lokal auf dem Gerät.</p>
+        <p class="body-2 reveal" style="margin-top:32px;max-width:46em">Vorher hatte ich meine eigene MidFi v2 auditiert: Sie sah fertig aus, hatte aber kein System darunter.</p>
       </div>
     </section>
 
@@ -332,7 +332,7 @@
       <div class="split">
         <div class="stack reveal">
           <p class="eyebrow">09 · Vereinsversion</p>
-          <h2 id="s9" class="display-2">Ein echter Verein, echte Grenzen.</h2>
+          <h2 id="s9" class="display-2">Umsetzung für Ein Herz für Streuner e.V.</h2>
           <p class="lead">Für Ein Herz für Streuner e.V. habe ich Pfotenfinder auf Vereinsfarben, echte Tiere und echte Abläufe umgestellt. Das zeigt, dass „Modul statt Portal“ in der Praxis trägt.</p>
           <p class="body-2">Die Selbstauskunft läuft beim Verein über PetOffice, ohne Schnittstelle. Statt eine Integration vorzutäuschen, endet Pfotenfinder mit einer ehrlichen Übergabe: „Bereit für Murphy?“ zeigt die eigenen Angaben zum Nachschlagen und führt dann zur Selbstauskunft beim Verein.</p>
         </div>
@@ -342,39 +342,75 @@
 
     <!-- 10 Impact -->
     <section class="section section--dark" aria-labelledby="s10">
-      <div class="blob" aria-hidden="true" style="top:-160px;left:-120px;width:520px;height:480px;background:var(--accent);opacity:.3"></div>
       <div class="container relative">
         <div class="section-head reveal">
           <p class="eyebrow">10 · Impact</p>
           <h2 id="s10" class="display-2">Eine Vermittlung zählt erst, wenn sie hält.</h2>
         </div>
         <div class="stats">
-          <div class="stat reveal"><h3 class="kicker">North Star</h3><p class="stat__number">6 Monate</p><p>Anteil der vermittelten Tiere, die nach einem halben Jahr noch im neuen Zuhause leben. Zum Vergleich: In den USA kommen 9,2 % in dieser Zeit zurück (Powell et al., 2021).</p></div>
+          <div class="stat reveal"><h3 class="kicker">Leitkennzahl</h3><p class="stat__number">6 Monate</p><p>Anteil der vermittelten Tiere, die nach einem halben Jahr noch im neuen Zuhause leben. Zum Vergleich: In den USA kommen 9,2 % in dieser Zeit zurück (Powell et al., 2021).</p></div>
           <div class="stat reveal"><h3 class="kicker">Abschlussrate Fragebogen</h3><p class="stat__number">≥ 70 %</p><p>der Sessions schließen alle Schritte ab. Sonst bleibt Pfotenfinder nur eine weitere Fotogalerie.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 11 Learnings -->
+    <!-- 11 Arbeitsweise -->
+    <section class="section section--tint" aria-labelledby="s-arbeit">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">11 · KI &amp; Dev-Hintergrund</p>
+          <h2 id="s-arbeit" class="display-2">Erst selbst machen, dann von KI challengen lassen.</h2>
+          <p class="lead">Jeden Schritt habe ich zuerst selbst erarbeitet und KI danach zum Gegenprüfen genutzt. Dazu kommt mein Hintergrund: ein Master in Informatik und Jahre als Entwicklerin und Data Scientist. Das hat vor allem Entscheidungen zur Machbarkeit geprägt.</p>
+        </div>
+        <div class="split" style="align-items:start">
+          <div class="stack reveal">
+            <h3 class="display-3">Mit KI</h3>
+            <div class="shell shell--b">
+              <div class="core">
+                <dl class="tools">
+                  <div><dt class="kicker">Claude</dt><dd>Sparring im ganzen Prozess, Review von Interviewleitfaden und Hypothesen, Auswertung der Ergebnisse</dd></div>
+                  <div><dt class="kicker">Claude mit Figma MCP</dt><dd>Design und Design Review direkt in der Figma-Datei</dd></div>
+                  <div><dt class="kicker">Perplexity und Google Scholar AI</dt><dd>Paper finden und Literatur zusammenfassen</dd></div>
+                  <div><dt class="kicker">NotebookLM</dt><dd>Interviews transkribieren</dd></div>
+                  <div><dt class="kicker">Figma Make</dt><dd>Entwürfe challengen</dd></div>
+                  <div><dt class="kicker">Claude Design und ChatGPT</dt><dd>Präsentationen, Logo, Personabild</dd></div>
+                </dl>
+              </div>
+            </div>
+            <p class="body-2">Nicht übernommen: Figma Make setzte den Score groß ins Tierfoto. Bei mir steht er über den Gründen, weil es im Matching um die Gründe geht. Das erste Logo sah der Marke Tractive zu ähnlich, ich habe es überarbeitet.</p>
+          </div>
+          <div class="stack reveal">
+            <h3 class="display-3">Als Entwicklerin</h3>
+            <ul class="list body-2" role="list">
+              <li><strong>Iterativ:</strong> In kurzen Schleifen, wie ich es aus agiler Softwareentwicklung kenne: LoFi, MidFi, Test, 23 Tickets, HiFi v3.</li>
+              <li><strong>Kein Konto, Angaben bleiben lokal:</strong> wegen des Datenschutzes, und weil für einen einmaligen Fragebogen kaum jemand ein Konto anlegt. Ungenutzte Konten kosten den Verein nur Speicher, und ohne Konto bleibt die Anfrage näher am Verein.</li>
+              <li><strong>PetOffice geprüft:</strong> Doku gelesen und über eine Vereinskollegin mit dem Entwickler gesprochen, bevor ich die Übergabe geplant habe.</li>
+              <li><strong>Einfach und modular,</strong> damit möglichst viele Vereine Pfotenfinder einbinden können.</li>
+              <li><strong>Bewusst noch nicht gebaut:</strong> Matching-Algorithmus und Seite als funktionierenden Prototyp. Bis zur Abschlusspräsentation lag mein Fokus auf Research, Design und Tests.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Learnings -->
     <section class="section container" aria-labelledby="s11">
       <div class="section-head reveal">
-        <p class="eyebrow">11 · Learnings</p>
+        <p class="eyebrow">12 · Learnings</p>
         <h2 id="s11" class="display-2">Was ich mitnehme.</h2>
         <p class="lead">Mein wertvollster Moment war eine widerlegte Hypothese. Hätte ich an H4 festgehalten, hätte ich ein weiteres Portal gebaut, genau das, was weder Suchende noch Vereine brauchen.</p>
       </div>
       <div class="grid-auto" style="--min:240px">
-        <div class="panel reveal"><h3 class="display-3">Emotion ist eine Bedingung, kein Gegner</h3><p class="body-2">Die Blind-Date-Idee hätte auf dem Papier funktioniert. Das Matching nutzt das Foto, aber an der richtigen Stelle.</p></div>
-        <div class="panel panel--b reveal"><h3 class="display-3">Echte Grenzen machen bessere Entscheidungen</h3><p class="body-2">Ohne Schnittstelle und nur mit öffentlichen Daten wurde aus einem Konzept etwas, das ein Verein wirklich einbauen kann.</p></div>
+        <div class="panel reveal"><h3 class="display-3">Emotion gehört zur Entscheidung</h3><p class="body-2">Die Blind-Date-Idee hätte auf dem Papier funktioniert. Das Matching nutzt das Foto, aber an der richtigen Stelle.</p></div>
         <div class="panel panel--c reveal"><h3 class="display-3">Testaufbau und Wörter vorher prüfen</h3><p class="body-2">Eine falsche Prototyp-Version und das Wort „Passung“ haben den Test ausgebremst. Heute prüfe ich beides vorab.</p></div>
-        <div class="panel panel--ink reveal"><h3 class="display-3">Als Nächstes</h3><p class="body-2">Zuerst die HiFi-Runde mit 5 Personen, dann ein Pilot mit Ein Herz für Streuner, der die Rückgabequote als Ausgangswert erhebt.</p></div>
+        <div class="panel panel--ink reveal"><h3 class="display-3">Als Nächstes</h3><p class="body-2">Zuerst die HiFi-Runde mit 5 Personen. Danach setze ich Pfotenfinder selbst mit Coding Agents um: Architektur, Matching-Algorithmus, automatisches Einlesen der Tiere von der Vereinswebsite und die Einbindung bei Ein Herz für Streuner. Ein Pilot dort erhebt die Rückgabequote als Ausgangswert.</p></div>
       </div>
     </section>
 
     <section class="container" style="padding-bottom:clamp(96px,10vw,128px)" aria-labelledby="cs-cta">
       <div class="cta cta--row reveal">
         <div class="cta__inner">
-          <div class="blob" aria-hidden="true" style="top:-100px;right:20%;width:300px;height:270px;background:var(--accent);opacity:.4"></div>
-          <h2 id="cs-cta" class="display-2 relative display-2--sm" style="max-width:14em">Neugierig, wie ich in deinem Team arbeiten würde?</h2>
+          <h2 id="cs-cta" class="display-2 relative display-2--sm" style="max-width:14em">Fragen zu Pfotenfinder? Schreib mir.</h2>
           <div class="btn-row relative">
             <a class="btn btn--light btn--icon" href="mailto:info@sarahboening.de">Kontakt aufnehmen <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span></a>
             <a class="btn btn--outline-ink" href="../projekte.html">Alle Projekte</a>
