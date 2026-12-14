@@ -572,10 +572,37 @@ figcaption { padding: 14px 16px 6px; font-size: 15px; color: var(--muted); }
 .case-intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: clamp(40px, 5vw, 72px); align-items: center; }
 .case-intro .case-meta { margin-top: 4px; }
 .case-intro .case-hero { padding: clamp(24px, 4vw, 48px); }
-.case-toc { margin-top: clamp(40px, 5vw, 64px); padding-top: 24px; border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.case-toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.case-toc a { display: inline-block; padding: 10px 18px; border-radius: var(--r-sm); background: var(--surface-tint); color: var(--text); font-size: 15px; font-weight: 700; text-decoration: none; transition: background 0.3s var(--ease); }
-.case-toc a:hover { background: var(--azure); }
+/* Sprungnavigation: eine Zeile, bleibt unter dem Header kleben. Gleiche Höhe in Ruhe und beim Kleben, damit nichts springt. */
+.case-top { padding-bottom: clamp(32px, 4vw, 48px); }
+.case-toc { position: sticky; top: var(--header-h, 60px); z-index: 15; margin-bottom: clamp(40px, 5vw, 64px); background: var(--bg) repeating-linear-gradient(90deg, var(--px-dots) 0 4px, transparent 4px 8px) top / 100% 2px no-repeat; }
+.case-toc.is-stuck { background: var(--bg) repeating-linear-gradient(90deg, var(--px-dots) 0 4px, transparent 4px 8px) bottom / 100% 2px no-repeat; }
+.case-toc__inner { display: flex; align-items: center; gap: 16px; padding-block: 12px; }
+.case-toc .kicker { flex: none; margin: 0; }
+.case-toc ul { list-style: none; padding: 4px 0; margin: 0; display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--px-dots) transparent; overscroll-behavior-x: contain; }
+.case-toc li { flex: none; }
+/* Passt die Zeile nicht, blendet die abgeschnittene Seite aus: zeigt, dass es weitergeht */
+.case-toc ul.more-end { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+.case-toc ul.more-start { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
+.case-toc ul.more-start.more-end { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+.case-toc a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px; border-radius: var(--r-sm); background: var(--surface-tint); color: var(--text); font-size: 14px; font-weight: 700; white-space: nowrap; text-decoration: none; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+.case-toc a:hover { background: var(--azure); color: var(--text); }
+/* Aktueller Abschnitt: invertiert, mit Pixel-Pfote (wie vor den Kurzfakten) */
+.case-toc a[aria-current="true"] { background: var(--text); color: var(--bg); }
+.case-toc a[aria-current="true"]::before { content: ""; width: 8px; height: 8px; flex: none; background: var(--accent); }
+/* Die Pixel-Ecken (clip-path) schneiden einen äußeren Fokusring ab, darum nach innen */
+.case-toc a:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 0; }
+.case-toc a[aria-current="true"]:focus-visible { outline-color: var(--bg); outline-offset: -5px; }
+html:has(.case-toc) { scroll-padding-top: calc(var(--header-h, 60px) + var(--toc-h, 66px) + 24px); }
+/* Sprungziel ist die h2; die Nummer-Zeile darüber soll mit ins Bild */
+.eyebrow + h2[id] { scroll-margin-top: 48px; }
+@media (max-width: 1239px) {
+  .case-toc .kicker { display: none; }
+}
+@media (max-width: 767px) {
+  .case-toc__inner { padding-block: 8px; }
+  /* Zeile läuft bis an den Bildschirmrand, der angeschnittene Chip zeigt: hier geht es weiter */
+  .case-toc ul { scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+}
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
 .stat { padding: clamp(28px, 3vw, 40px); border-radius: var(--r-a); background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
 .stat .kicker { font-family: var(--font-body); }
@@ -729,9 +756,9 @@ figcaption { padding: 14px 16px 6px; font-size: 15px; color: var(--muted); }
 
 /* Pixel-Linien statt Haarlinien */
 .site-header { border-bottom: 0; background: var(--bg) repeating-linear-gradient(90deg, var(--px-dots) 0 4px, transparent 4px 8px) bottom / 100% 2px no-repeat; }
-.key-insight, .case-meta, .case-toc { border-image: repeating-linear-gradient(90deg, var(--px-dots) 0 4px, transparent 4px 8px) 1; }
+.key-insight, .case-meta { border-image: repeating-linear-gradient(90deg, var(--px-dots) 0 4px, transparent 4px 8px) 1; }
 .key-insight { border-block-width: 2px; }
-.case-meta, .case-toc { border-top-width: 2px; }
+.case-meta { border-top-width: 2px; }
 .list > li::before, .legal ul > li::before { border-radius: 0; }
 
 /* Pixel-Pfote vor den Kurzfakten im Hero */

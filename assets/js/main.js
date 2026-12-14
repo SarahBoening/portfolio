@@ -91,6 +91,82 @@
     });
   }
 
+  /* ---------- Sprungnavigation in den Case Studies ----------
+     Bleibt per CSS unter dem Header stehen. Hier nur: Höhen für scroll-padding messen,
+     den aktuellen Abschnitt mit aria-current markieren und seinen Chip in der Zeile sichtbar halten. */
+  var toc = document.querySelector(".case-toc");
+  if (toc) {
+    var header = document.querySelector(".site-header");
+    var tocList = toc.querySelector("ul");
+    var tocLinks = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+    var linkById = {};
+    tocLinks.forEach(function (a) { linkById[a.getAttribute("href").slice(1)] = a; });
+    // Alle Abschnitte in Reihenfolge; Abschnitte ohne eigenen Chip zählen zum vorherigen
+    var sections = Array.prototype.slice.call(document.querySelectorAll("main section[aria-labelledby]"))
+      .filter(function (sec) { return !sec.classList.contains("case-top"); });
+    var currentLink = null;
+    var headerH = 0;
+    var tocH = 0;
+
+    var measure = function () {
+      headerH = header ? header.offsetHeight : 0;
+      tocH = toc.offsetHeight;
+      root.style.setProperty("--header-h", headerH + "px");
+      root.style.setProperty("--toc-h", tocH + "px");
+    };
+
+    var setCurrent = function (link) {
+      if (link === currentLink) return;
+      if (currentLink) currentLink.removeAttribute("aria-current");
+      currentLink = link;
+      if (!link) return;
+      link.setAttribute("aria-current", "true");
+      // Nur die Chip-Zeile seitlich verschieben, nie die Seite
+      var li = link.parentElement;
+      var left = li.offsetLeft - tocList.offsetLeft;
+      var pad = parseFloat(getComputedStyle(tocList).paddingLeft) || 0;
+      if (left - pad < tocList.scrollLeft || left + li.offsetWidth > tocList.scrollLeft + tocList.clientWidth - pad) {
+        tocList.scrollTo({ left: Math.max(0, left - pad - 24), behavior: reduceMotion.matches ? "auto" : "smooth" });
+      }
+    };
+
+    var update = function () {
+      var line = headerH + tocH + window.innerHeight * 0.25;
+      var found = null;
+      sections.forEach(function (sec) {
+        if (sec.getBoundingClientRect().top <= line) {
+          var id = sec.getAttribute("aria-labelledby");
+          if (linkById[id]) found = linkById[id];
+        }
+      });
+      setCurrent(found);
+      toc.classList.toggle("is-stuck", toc.getBoundingClientRect().top <= headerH + 1 && window.scrollY > 0);
+    };
+
+    // Ausblendung an den Rändern, solange die Chip-Zeile seitlich weitergeht
+    var updateEdges = function () {
+      var max = tocList.scrollWidth - tocList.clientWidth;
+      tocList.classList.toggle("more-start", max > 1 && tocList.scrollLeft > 1);
+      tocList.classList.toggle("more-end", max > 1 && tocList.scrollLeft < max - 1);
+    };
+    tocList.addEventListener("scroll", updateEdges, { passive: true });
+
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    };
+
+    measure();
+    update();
+    updateEdges();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () { measure(); updateEdges(); onScroll(); });
+    // Nach dem Laden der Schriften ändern sich Breiten und Höhen
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); updateEdges(); update(); });
+  }
+
   /* ---------- Easter Egg: Konami-Code (↑ ↑ ↓ ↓ ← → ← → B A) lässt die Pixel-Hunde laufen ---------- */
   var konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   var konamiPos = 0;

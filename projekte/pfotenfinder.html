@@ -55,7 +55,7 @@
 
   <main id="inhalt">
 
-    <!-- Einstieg: Titel und Bild nebeneinander, Methoden als Sprungnavigation -->
+    <!-- Einstieg: Titel und Bild nebeneinander -->
     <section class="container relative case-top" aria-labelledby="cs-title">
       <div class="case-intro">
         <div class="stack" style="gap:28px">
@@ -75,7 +75,11 @@
           </div>
         </div>
       </div>
-      <nav class="case-toc" aria-label="Abschnitte und Methoden">
+    </section>
+
+    <!-- Sprungnavigation: bleibt beim Scrollen unter dem Header stehen, markiert den aktuellen Abschnitt -->
+    <nav class="case-toc" aria-label="Abschnitte und Methoden">
+      <div class="container case-toc__inner">
         <p class="kicker">Springe zu</p>
         <ul role="list">
           <li><a href="#s1">Problem</a></li>
@@ -87,9 +91,10 @@
           <li><a href="#s7">Usability-Test</a></li>
           <li><a href="#s8">Iteration</a></li>
           <li><a href="#s10">Impact</a></li>
+          <li><a href="#s11">Fazit</a></li>
         </ul>
-      </nav>
-    </section>
+      </div>
+    </nav>
 
     <!-- 01 Problem -->
     <section class="section section--tint" aria-labelledby="s1">
