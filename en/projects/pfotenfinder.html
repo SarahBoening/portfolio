@@ -91,6 +91,8 @@
           <li><a href="#s7">Usability test</a></li>
           <li><a href="#s8">Iteration</a></li>
           <li><a href="#s10">Impact</a></li>
+          <li><a href="#s-ki">AI</a></li>
+          <li><a href="#s-dev">Dev background</a></li>
           <li><a href="#s11">Takeaways</a></li>
         </ul>
       </div>
@@ -326,7 +328,7 @@
             <div><span class="kicker">Trade-off</span><p>More data that an association has to keep up to date.</p></div>
           </li>
         </ul>
-        <p class="body-2 reveal" style="margin-top:32px;max-width:46em">Before that, I had audited my own mid-fi v2: it looked finished but had no system underneath. And because associations don't want to run servers, all answers stay local on the device, without an account.</p>
+        <p class="body-2 reveal" style="margin-top:32px;max-width:46em">Before that, I had audited my own mid-fi v2: it looked finished but had no system underneath.</p>
       </div>
     </section>
 
@@ -357,10 +359,51 @@
       </div>
     </section>
 
-    <!-- 11 Learnings -->
+    <!-- 11 Working with AI -->
+    <section class="section section--tint" aria-labelledby="s-ki">
+      <div class="container split">
+        <div class="stack reveal">
+          <p class="eyebrow">11 · Working with AI</p>
+          <h2 id="s-ki" class="display-2">Do it myself first, then let AI challenge it.</h2>
+          <p class="lead">I worked through every step on my own first and then used AI to cross-check it. That way I learn the methods myself and notice when a suggestion doesn't fit.</p>
+          <p class="body-2">What I didn't adopt: Figma Make put the score as a large percentage on the animal photo. In the matching, the reasons should come first, so in my design the score sits above the reasons and outside the photo. The first logo looked too much like the Tractive brand, so I reworked it.</p>
+        </div>
+        <div class="shell shell--b reveal">
+          <div class="core">
+            <dl class="tools">
+              <div><dt class="kicker">Claude</dt><dd>Sparring partner throughout the process, review of the interview guide and hypotheses, analysis of the results</dd></div>
+              <div><dt class="kicker">Claude with Figma MCP</dt><dd>Design and design review directly in the Figma file</dd></div>
+              <div><dt class="kicker">Perplexity and Google Scholar AI</dt><dd>Finding papers and summarising literature</dd></div>
+              <div><dt class="kicker">NotebookLM</dt><dd>Transcribing interviews</dd></div>
+              <div><dt class="kicker">Figma Make</dt><dd>Challenging drafts</dd></div>
+              <div><dt class="kicker">Claude Design</dt><dd>Presentations and logo</dd></div>
+              <div><dt class="kicker">ChatGPT</dt><dd>Persona image</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Developer background -->
+    <section class="section container" aria-labelledby="s-dev">
+      <div class="section-head reveal">
+        <p class="eyebrow">12 · Developer background</p>
+        <h2 id="s-dev" class="display-2">What I took into account as a developer.</h2>
+        <p class="lead">Before the bootcamp I did a master's in computer science and worked as a developer and data scientist. In this project, that mainly shaped decisions about feasibility.</p>
+      </div>
+      <div class="grid-auto" style="--min:300px">
+        <div class="panel reveal"><h3 class="display-3">Working iteratively</h3><p class="body-2">I know agile ways of working from software development. Pfotenfinder grew in short loops: low-fi, mid-fi, test, 23 tickets, hi-fi v3.</p></div>
+        <div class="panel panel--b reveal"><h3 class="display-3">No account, answers stay local</h3><p class="body-2">For privacy, and because hardly anyone creates an account for a one-off questionnaire. Unused accounts would only cost the association storage, and without an account the enquiry feels closer to the association.</p></div>
+        <div class="panel panel--c reveal"><h3 class="display-3">PetOffice without an interface</h3><p class="body-2">I read the documentation and, through a fellow volunteer, talked to its developer. That is why Pfotenfinder ends with a handover to the association's self-disclosure form.</p></div>
+        <div class="panel reveal"><h3 class="display-3">Simple and modular</h3><p class="body-2">So that as many associations as possible can embed Pfotenfinder with little effort, the branding runs on tokens.</p></div>
+        <div class="panel panel--b reveal"><h3 class="display-3">Deliberately not built yet</h3><p class="body-2">I would have liked to code the matching algorithm and the page as a working prototype straight away. Up to the final presentation I focused on research, design and testing.</p></div>
+      </div>
+    </section>
+
+    <!-- 13 Learnings -->
     <section class="section container" aria-labelledby="s11">
       <div class="section-head reveal">
-        <p class="eyebrow">11 · Learnings</p>
+        <p class="eyebrow">13 · Learnings</p>
         <h2 id="s11" class="display-2">What I take away.</h2>
         <p class="lead">My most valuable moment was a refuted hypothesis. Had I held on to H4, I would have built another portal, exactly what neither searchers nor associations need.</p>
       </div>
@@ -368,7 +411,7 @@
         <div class="panel reveal"><h3 class="display-3">Emotion is part of the decision</h3><p class="body-2">The blind date idea would have worked on paper. The matching uses the photo, but at the right point.</p></div>
         <div class="panel panel--b reveal"><h3 class="display-3">Real limits make better decisions</h3><p class="body-2">With no interface and only public data, a concept became something an association can actually build in.</p></div>
         <div class="panel panel--c reveal"><h3 class="display-3">Check the setup and the words first</h3><p class="body-2">A wrong prototype version and the word “Passung” (fit) slowed the test down. Today I check both beforehand.</p></div>
-        <div class="panel panel--ink reveal"><h3 class="display-3">Next up</h3><p class="body-2">First the hi-fi round with 5 people, then a pilot with Ein Herz für Streuner that establishes the return rate as a baseline.</p></div>
+        <div class="panel panel--ink reveal"><h3 class="display-3">Next up</h3><p class="body-2">First the hi-fi round with 5 people. After that I will build Pfotenfinder myself with coding agents: architecture, matching algorithm, automatic import of the animals from the association's website and the integration at Ein Herz für Streuner. A pilot there establishes the return rate as a baseline.</p></div>
       </div>
     </section>
 
