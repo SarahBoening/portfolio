@@ -213,10 +213,14 @@
     if (state === "over") { if (performance.now() - overAt > 450) { newRound(); setState("run"); jump(); } return; }
     if (state === "run") jump();
   }
-  function release() { held = false; }
+  function release() {
+    held = false;
+    // kurz getippt: Aufwärtsschwung kappen, damit der Sprung klein bleibt
+    if (S && !S.ground && S.vy < -110) S.vy = -110;
+  }
   function jump() {
     if (!S.ground) return;
-    S.vy = -330; S.ground = false; S.holdT = 0;
+    S.vy = -300; S.ground = false; S.holdT = 0;
   }
 
   function onKey(e) {
@@ -286,10 +290,10 @@
     S.blend = Math.min(1, S.blend + dt * 1.2);
     if (S.banner > 0) S.banner -= dt;
 
-    // Sarah: Schwerkraft, halten = höher (bis 0,18 s nach dem Absprung)
+    // Sarah: Schwerkraft, halten = höher (bis 0,28 s nach dem Absprung), loslassen kappt den Sprung
     if (!S.ground) {
       var g = 1250;
-      if (held && S.vy < 0 && S.holdT < 0.18) { g = 380; S.holdT += dt; }
+      if (held && S.vy < 0 && S.holdT < 0.28) { g = 420; S.holdT += dt; }
       S.vy += g * dt; S.y += S.vy * dt;
       if (S.y >= GROUND - 44) { S.y = GROUND - 44; S.vy = 0; S.ground = true; }
     }
@@ -320,9 +324,9 @@
       S.obst.push({ kind: kind, x: W + 10, y: GROUND - img.height + (kind === "puddle" ? 2 : 0), w: img.width, h: img.height });
       var minGap = S.speed * 0.62 + 70;
       S.next = rand(minGap, minGap + 200);
-      // Im Design schweben Post-its, die man von unten anstößt
+      // Im Design schweben Post-its zum Einsammeln, manche nur mit hohem Sprung erreichbar
       if (S.world === 3 && Math.random() < 0.7) {
-        S.items.push({ kind: "postit", x: W + 10 + rand(70, 140), y: 24, hit: false });
+        S.items.push({ kind: "postit", x: W + 10 + rand(70, 140), y: Math.random() < 0.5 ? GROUND - 90 : GROUND - 34, hit: false });
       }
     }
     // Sammelobjekte
@@ -340,7 +344,7 @@
     S.obst.forEach(function (o) { o.x -= dx; });
     S.obst = S.obst.filter(function (o) { return o.x > -40; });
     S.items.forEach(function (o) { o.x -= dx; });
-    S.items = S.items.filter(function (o) { return o.x > -30 && !(o.hit && o.kind !== "postit"); });
+    S.items = S.items.filter(function (o) { return o.x > -30 && !o.hit; });
     S.decos.forEach(function (o) { o.x -= dx * 0.6; });
     S.decos = S.decos.filter(function (o) { return o.x > -40; });
     S.pops.forEach(function (p) { p.y += p.vy * dt; p.vy += 260 * dt; p.x -= dx; p.t -= dt; });
@@ -360,18 +364,15 @@
     }
     S.items.forEach(function (o) {
       if (o.hit) return;
-      if (o.kind === "postit") {
-        // von unten anstoßen: Kopf trifft die Unterkante, während Sarah steigt
-        if (S.vy < 0 && bx < o.x + 12 && bx + bw > o.x && S.y + 2 <= o.y + 12 && S.y + 2 > o.y) {
-          o.hit = true; o.bump = 0.15; S.vy = 40;
-          S.pops.push({ kind: "bulb", x: o.x + 2, y: o.y - 10, vy: -90, t: 0.8 });
-          collect(3);
-        }
-        return;
-      }
       var img = IMG[o.kind];
       if (bx < o.x + img.width && bx + bw > o.x && by < o.y + img.height && by + bh > o.y) {
         o.hit = true;
+        if (o.kind === "postit") {
+          // Post-it eingesammelt: eine Idee (Glühbirne) steigt auf
+          S.pops.push({ kind: "bulb", x: o.x + 2, y: o.y - 10, vy: -90, t: 0.8 });
+          collect(3);
+          return;
+        }
         collect(1);
         if (o.kind === "paw") {
           S.paws++;
@@ -383,7 +384,6 @@
         }
       }
     });
-    S.items.forEach(function (o) { if (o.bump) o.bump = Math.max(0, o.bump - dt); });
 
     var sc = Math.floor(S.dist / 10) + S.items_n * 25;
     if (sc !== S.score) { S.score = sc; updateHud(); }
@@ -488,9 +488,8 @@
     drawBackground();
     S.decos.forEach(function (o) { put(IMG[o.kind], o.x, GROUND - IMG[o.kind].height); });
     S.items.forEach(function (o) {
-      var bob = o.kind === "postit" ? (o.bump ? -3 : 0) : Math.round(Math.sin((S.t * 4) + o.x / 20) * (reduced ? 0 : 1.5));
-      if (o.kind === "postit" && o.hit) { ctx.globalAlpha = 0.45; put(IMG.postit, o.x, o.y + bob); ctx.globalAlpha = 1; }
-      else put(IMG[o.kind], o.x, o.y + bob);
+      var bob = Math.round(Math.sin((S.t * 4) + o.x / 20) * (reduced ? 0 : 1.5));
+      put(IMG[o.kind], o.x, o.y + bob);
     });
     S.obst.forEach(function (o) { put(IMG[o.kind], o.x, o.y); });
     drawDogs();
