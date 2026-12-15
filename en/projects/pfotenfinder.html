@@ -66,7 +66,7 @@
         <!-- Pfotenfinder im Einsatz: eingebettet in die Vermittlungsseite des Vereins (Figma, Vereinsversion) -->
         <div class="project">
           <div class="case-hero case-hero--phone">
-            <img class="shot-phone" src="../../assets/img/pfotenfinder-in-use-ehfs.webp" width="426" height="872" alt="Smartphone showing the dog adoption page of Ein Herz für Streuner e.V.: below the heading “Hunde suchen ein Zuhause” (dogs looking for a home) sits the Pfotenfinder module asking whether you are unsure which dog suits you, with a button to find matching dogs (in German).">
+            <img class="shot-phone" src="../../assets/img/pfotenfinder-in-use-ehfs.webp" width="426" height="872" alt="">
           </div>
         </div>
       </div>
@@ -102,7 +102,7 @@
           <p class="body-2 body-lg">For the associations, every failed placement costs twice: the animal loses its home again, and the space is missing for the next one. Only 18% of animal shelters in Germany can still take in animals at all (German Animal Welfare Federation, 2024).</p>
         </div>
         <div class="stack reveal" style="gap:24px;align-items:stretch">
-          <figure class="problem-photo"><img src="../../assets/img/pfotenfinder-problem-tierheim.webp" width="1200" height="900" loading="lazy" alt="A white dog with a black patch over one eye stands with its front paws on the bars of its kennel, in a long row of empty kennels at an animal shelter."></figure>
+          <figure class="problem-photo"><img src="../../assets/img/pfotenfinder-problem-tierheim.webp" width="1200" height="900" loading="lazy" alt="A dog stands with its front paws on the bars of its kennel, his head is pushed through the bars, in a long row of empty kennels at an animal shelter."></figure>
           <figure class="shell" style="margin:0;transform:rotate(2deg)">
             <div class="core" style="gap:16px;padding:36px">
               <p class="body-2">Amber had to go back after a single day because her new family gave her no peace to settle in. This is what the call for help sounded like:</p>
@@ -258,8 +258,26 @@
           <!-- Pixel-Schatten nur ums Bild: der drop-shadow-Filter von .shell würde sonst auch die Bildunterschrift doppeln.
                data-lightbox: Link und Bild öffnen das Moodboard groß im Overlay (main.js), ohne JS öffnet der Link die Datei. -->
           <figure class="gallery__wide gallery__wide--full reveal">
-            <div class="shell"><img src="../../assets/img/pfotenfinder-moodboard-kompakt.webp" width="2400" height="1352" loading="lazy" alt="Pfotenfinder moodboard. Colour palette: red #B3301F, green #1B7A0C, light grey #F7F7F7, cream #FAF2E6, grey #C3C2C1, yellow orange #F5B553, brown #854836 and black. Type: handwritten Kalam for the personal touch, a calm, modern sans for body text and trustworthy information. Mood: approachable, friendly, warm, trustworthy and adaptable to other shelters. Plus photos of a dog and a cat, first drafts of animal cards with compatibility notes, buttons and icons, the Pfotenfinder logo and references from profile apps and shelter and adoption sites."></div>
-            <figcaption>Moodboard · <a href="../../assets/img/pfotenfinder-moodboard-kompakt.webp" data-lightbox aria-haspopup="dialog">Enlarge</a></figcaption>
+            <div class="shell"><img src="../../assets/img/pfotenfinder-moodboard-kompakt.webp" width="2400" height="1352" loading="lazy" alt="" aria-hidden="true"></div>
+            <!-- Accessibility: the image is hidden from screen readers; the table below describes the mood board section by section (screen readers only). -->
+            <div class="visually-hidden">
+              <table>
+                <caption>Pfotenfinder mood board as text</caption>
+                <thead><tr><th scope="col">Section</th><th scope="col">Content</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Profile inspiration</th><td>Two app screens as inspiration: a pet profile with a dog photo and a person profile with a large portrait and interest tags. Note: “clean, but playful”.</td></tr>
+                  <tr><th scope="row">Colour palette</th><td>Eight colours: overall warm and  light. Green and red are for success and error states.</td></tr>
+                  <tr><th scope="row">Desired feel</th><td>approachable, friendly, warm, trustworthy and adaptable to other shelters.</td></tr>
+                  <tr><th scope="row">First UI drafts</th><td>A “How it works” box with three steps and two animal cards with a placeholder image, a save heart and notes such as “good with cats” or “very active”.</td></tr>
+                  <tr><th scope="row">Logo</th><td>A house with a paw and a heart, next to the word mark “Pfotenfinder” in brown handwriting.</td></tr>
+                  <tr><th scope="row">Existing shelter websites</th><td>Screenshots of adoption sites as reference.</td></tr>
+                  <tr><th scope="row">Buttons and icons</th><td>An orange primary button “Pfoten finden” (find paws), “Next” in grey (inactive) and orange, “Back” in white, plus several icons.</td></tr>
+                  <tr><th scope="row">Imagery</th><td>Two warm animal photos representing the success: a dog looking out of a car window and a cat snuggling up to a dog in the grass.</td></tr>
+                  <tr><th scope="row">Typography</th><td>Handwriting for a personal touch, a calm, modern typeface for trustworthy information and body text.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>Moodboard · <a href="../../assets/img/pfotenfinder-moodboard-kompakt.webp" data-lightbox aria-haspopup="dialog">Enlarge<span class="visually-hidden"> (mood board as image)</span></a></figcaption>
           </figure>
           <figure class="gallery__phone reveal">
             <img src="../../assets/img/pfotenfinder-mobile.webp" width="402" height="874" loading="lazy" alt="">
@@ -267,7 +285,14 @@
           </figure>
         </div>
         <p class="body-2 reveal" style="margin-top:40px;max-width:46em">Behind it is a small design system: 13 semantic colour tokens, a radius scale and Kalam as the brand voice. Because everything runs on tokens, Pfotenfinder can be rolled out in any association's branding.</p>
-        <!-- TODO: add WCAG 2.2 AA contrast values of the core colour pairs, e.g. text/primary on surface/cream -->
+        <p class="body-2 reveal" style="margin-top:24px;max-width:46em">I measured the core colour pairs against WCAG 2.2 AA with the Colour Contrast Analyser:</p>
+        <ul class="list body-2 reveal" role="list" style="max-width:46em">
+          <li><strong>Body text on cream:</strong> 14.2:1 (required 4.5:1)</li>
+          <li><strong>Secondary text on cream:</strong> 5.3:1 (required 4.5:1)</li>
+          <li><strong>Text on the orange primary button:</strong> 7.4:1 (required 4.5:1)</li>
+          <li><strong>Orange button on cream:</strong> 1.9:1. The fill alone does not reach the 3:1 required for controls. The button is set apart by its dark border at 14.2:1, which meets WCAG 1.4.11.</li>
+          <li><strong>Green and red as text on cream:</strong> 4.8:1 and 5.9:1 (required 4.5:1)</li>
+        </ul>
       </div>
     </section>
 
@@ -303,8 +328,8 @@
           <p class="lead">Two participants asked independently: why is Bello only at 92%? That turned the matching into one that shows its reservations openly.</p>
         </div>
         <ul class="wire wire--pair" role="list" style="margin-bottom:20px">
-          <li class="reveal"><figure><img src="../../assets/img/pfotenfinder-midfi-detail.webp" width="804" height="1748" loading="lazy" alt="Mid-fi detail page for Bello: a box “Why Bello fits you” with three check marks; the deduction to 92% is not explained."><figcaption><strong>Before</strong>Mid-fi in the test</figcaption></figure></li>
-          <li class="reveal"><figure><img src="../../assets/img/pfotenfinder-screen-detail.webp" width="804" height="1748" loading="lazy" alt="Hi-fi v3 detail page for Bello: “92% match for you” with an explanatory sentence, the source and date of the information, and below it the separate box “What fits”."><figcaption><strong>After</strong>Hi-fi v3</figcaption></figure></li>
+          <li class="reveal"><figure><img src="../../assets/img/pfotenfinder-midfi-detail.webp" width="804" height="1748" loading="lazy" alt=""><figcaption><strong>Before</strong>Mid-fi in the test</figcaption></figure></li>
+          <li class="reveal"><figure><img src="../../assets/img/pfotenfinder-screen-detail.webp" width="804" height="1748" loading="lazy" alt=""><figcaption><strong>After</strong>Hi-fi v3</figcaption></figure></li>
         </ul>
         <ul class="compare">
           <li class="reveal">
@@ -336,7 +361,7 @@
           <p class="lead">For Ein Herz für Streuner e.V. I switched Pfotenfinder to the association's colours, its real animals and its real processes. It shows that “module, not portal” holds up in practice.</p>
           <p class="body-2">The association's self-disclosure runs through PetOffice, with no interface. Instead of faking an integration, Pfotenfinder ends with an honest handover: “Ready for Murphy?” shows your answers to look up and then leads to the self-disclosure at the association.</p>
         </div>
-        <figure class="wire-single reveal"><img src="../../assets/img/pfotenfinder-verein-uebergabe.webp" width="804" height="1748" loading="lazy" alt="Handover screen of the association version in the association's yellow: “Bereit für Murphy?” (Ready for Murphy?) with your answers to look up, a “Good to know” note and the button to the self-disclosure form (in German)."></figure>
+        <figure class="wire-single reveal"><img src="../../assets/img/pfotenfinder-verein-uebergabe.webp" width="804" height="1748" loading="lazy" alt=""></figure>
       </div>
     </section>
 

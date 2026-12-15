@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/theme-init.js"></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/hero-game.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -53,7 +54,7 @@
     <section class="container hero relative" aria-labelledby="hero-title">
       <div class="hero__text">
         <p class="eyebrow">Product Designerin · UX &amp; UI · Design Technologist</p>
-        <h1 id="hero-title" class="display-1">Product Design, <span class="hand hand--tilt">das auch im <span class="code-word">Code<span class="caret" aria-hidden="true"></span></span> funktioniert.</span></h1>
+        <h1 id="hero-title" class="display-1">Product Design, <span class="hand hand--tilt">das auch im <span class="code-word">Code</span> funktioniert.</span></h1>
         <p class="lead">Hi, ich bin Sarah aus dem Raum Erfurt/Jena (gern remote). Ich gestalte Produkte, die mit Research belegt, barrierefrei und umsetzbar sind.</p>
         <div class="btn-row">
           <a class="btn btn--primary btn--icon" href="#kontakt">Kontakt aufnehmen <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
@@ -68,8 +69,12 @@
       <div class="hero__visual">
         <div class="shell portrait">
           <div class="core">
-            <img class="portrait__img sprite" src="assets/img/sarah-pixel-sheet.svg" width="320" height="440" alt="Sarah Böning als Pixel-Figur" fetchpriority="high">
+            <img class="portrait__img sprite" src="assets/img/sarah-pixel-sheet.svg" width="320" height="440" alt="" fetchpriority="high">
           </div>
+        </div>
+        <div class="hero__play-row">
+          <p class="hero__note hand" aria-hidden="true" hidden>Psst … ich kann auch rennen! <svg width="44" height="30" viewBox="0 0 44 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 26C30 27 14 24 8 8"/><path d="M3 13l5-6 6 4"/></svg></p>
+          <button type="button" class="btn btn--ink btn--icon hero__play" hidden>Spielen<span class="visually-hidden">: Mini-Spiel mit meiner Pixelfigur</span> <span class="btn__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
         </div>
       </div>
     </section>
