@@ -258,8 +258,26 @@
           <!-- Pixel-Schatten nur ums Bild: der drop-shadow-Filter von .shell würde sonst auch die Bildunterschrift doppeln.
                data-lightbox: Link und Bild öffnen das Moodboard groß im Overlay (main.js), ohne JS öffnet der Link die Datei. -->
           <figure class="gallery__wide gallery__wide--full reveal">
-            <div class="shell"><img src="../../assets/img/pfotenfinder-moodboard-kompakt.webp" width="2400" height="1352" loading="lazy" alt=""></div>
-            <figcaption>Moodboard · <a href="../../assets/img/pfotenfinder-moodboard-kompakt.webp" data-lightbox aria-haspopup="dialog">Enlarge</a></figcaption>
+            <div class="shell"><img src="../../assets/img/pfotenfinder-moodboard-kompakt.webp" width="2400" height="1352" loading="lazy" alt="" aria-hidden="true"></div>
+            <!-- Accessibility: the image is hidden from screen readers; the table below describes the mood board section by section (screen readers only). -->
+            <div class="visually-hidden">
+              <table>
+                <caption>Pfotenfinder mood board as text</caption>
+                <thead><tr><th scope="col">Section</th><th scope="col">Content</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Profile inspiration</th><td>Two app screens as inspiration: a pet profile with a dog photo and a person profile with a large portrait and interest tags. Note: “clean, but playful”.</td></tr>
+                  <tr><th scope="row">Colour palette</th><td>Eight colours: overall warm and  light. Green and red are for success and error states.</td></tr>
+                  <tr><th scope="row">Desired feel</th><td>approachable, friendly, warm, trustworthy and adaptable to other shelters.</td></tr>
+                  <tr><th scope="row">First UI drafts</th><td>A “How it works” box with three steps and two animal cards with a placeholder image, a save heart and notes such as “good with cats” or “very active”.</td></tr>
+                  <tr><th scope="row">Logo</th><td>A house with a paw and a heart, next to the word mark “Pfotenfinder” in brown handwriting.</td></tr>
+                  <tr><th scope="row">Existing shelter websites</th><td>Screenshots of adoption sites as reference.</td></tr>
+                  <tr><th scope="row">Buttons and icons</th><td>An orange primary button “Pfoten finden” (find paws), “Next” in grey (inactive) and orange, “Back” in white, plus several icons.</td></tr>
+                  <tr><th scope="row">Imagery</th><td>Two warm animal photos representing the success: a dog looking out of a car window and a cat snuggling up to a dog in the grass.</td></tr>
+                  <tr><th scope="row">Typography</th><td>Handwriting for a personal touch, a calm, modern typeface for trustworthy information and body text.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>Moodboard · <a href="../../assets/img/pfotenfinder-moodboard-kompakt.webp" data-lightbox aria-haspopup="dialog">Enlarge<span class="visually-hidden"> (mood board as image)</span></a></figcaption>
           </figure>
           <figure class="gallery__phone reveal">
             <img src="../../assets/img/pfotenfinder-mobile.webp" width="402" height="874" loading="lazy" alt="">
