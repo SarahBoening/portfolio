@@ -102,7 +102,7 @@
         <div class="stats">
           <div class="stat reveal"><p class="stat__number">14</p><p>Seiten, je 7 auf Deutsch und Englisch, hell und dunkel</p></div>
           <div class="stat reveal"><p class="stat__number">0</p><p>Cookies, Tracker und externe Anfragen</p></div>
-          <div class="stat reveal"><p class="stat__number">60</p><p>Commits und 6 Pull Requests bis Mitte Dezember, öffentlich auf GitHub</p></div>
+          <div class="stat reveal"><p class="stat__number">80+</p><p>Commits und 7 Pull Requests bis Mitte Dezember, öffentlich auf GitHub</p></div>
           <div class="stat reveal"><p class="stat__number">4</p><p>Stil-Iterationen und ein verworfenes Mockup</p></div>
         </div>
       </div>
@@ -291,14 +291,34 @@
       </ol>
       <div class="split" style="margin-top:72px">
         <figure class="shot shot--narrow reveal">
-          <img src="../assets/img/portfolio-code-ide.webp" width="660" height="520" loading="lazy" alt="Die Hero-Headline hell und dunkel: Das Wort Code steht als „&lt;Code/&gt;“ in Syntaxfarben auf dunklem Editor-Hintergrund, mit blinkendem Cursor.">
+          <img src="../assets/img/portfolio-code-ide.webp" width="660" height="520" loading="lazy" alt="Die Hero-Headline hell und dunkel: Das Wort Code steht als „&lt;Code/&gt;“ in Syntaxfarben auf dunklem Editor-Hintergrund, in der ersten Version noch mit blinkendem Cursor.">
         </figure>
         <div class="stack reveal">
           <h3 class="display-3">Ein Detail, das zeigt, wofür ich stehe</h3>
-          <p class="body-2">Das Wort „Code“ im Hero sieht aus wie in einer Entwicklungsumgebung, mit Syntaxfarben und blinkendem Cursor.</p>
+          <p class="body-2">Das Wort „Code“ im Hero sieht aus wie in einer Entwicklungsumgebung, mit Syntaxfarben. Den blinkenden Cursor der ersten Version habe ich wieder entfernt: Neben der Headline war er zu unruhig.</p>
           <p class="body-2"><strong>Was ich nicht gemacht habe:</strong> Eine Lauf-Animation im Werdegang hätte gut zur Pixel-Art gepasst. Ich habe sie bewusst weggelassen: Die Figuren sind dort zu klein, die Bewegung wäre kaum zu erkennen, und neben Blinzeln, Winken und Wedeln wäre es eine Animation zu viel.</p>
         </div>
       </div>
+
+      <h3 class="kicker case-sub">Nach dem Launch</h3>
+      <div class="stack reveal" style="max-width:46em">
+          <h3 class="display-3">Aus „damit kann man viel spielen“ wurde ein Spiel</h3>
+          <p class="body-2">Daria fand den Pixel-Avatar „super cute, damit kann man viel spielen“. Jetzt läuft meine Pixelfigur im Hero auf Knopfdruck mit unseren zwei Hunden durch vier Welten: Garten, Code, Forschung und Design. Mein Werdegang als Endless Runner.</p>
+          <p class="body-2">Drei Konzepte lagen auf dem Tisch: eine Gassi-Runde, ein Lauf durch meinen Werdegang und ein Post-it-Hüpfer. Ich habe die stärksten Elemente kombiniert. Nach dem ersten Testspielen habe ich zwei Dinge geändert: Die Sprunghöhe hängt jetzt davon ab, wie lange man drückt, und Post-its werden eingesammelt statt von unten angestoßen.</p>
+          <p class="body-2"><strong>Leitplanken:</strong> Das Spiel darf niemanden aufhalten, der nur scannen will. Es startet erst über den Button „Spielen“, Escape beendet es, gesteuert wird mit Leertaste, Pfeiltaste oder Tippen. Bei „Bewegung reduzieren“ läuft es langsamer und ohne Parallaxe. Punkte bleiben im Speicher, ohne Cookies.</p>
+          <p class="body-2">Die Handschrift-Notiz, die ich in Runde zwei abgelehnt hatte, ist als einzige Ausnahme zurück: „Psst … ich kann auch rennen!“ zeigt auf den Button und hat damit eine Aufgabe.</p>
+      </div>
+      <figure class="shot reveal" style="margin-top:40px">
+          <img src="../assets/img/portfolio-hero-spiel.webp" width="1152" height="410" loading="lazy" alt="Das Mini-Spiel im Hero: Meine Pixelfigur läuft vor einem Gartenzaun über die Wiese, hinter ihr die zwei Pixel-Hunde, vor ihr schweben Pfotenabdrücke zum Einsammeln. Oben stehen Welt und Punktestand, darunter der Button „Spiel beenden“.">
+          <figcaption><strong>Welt 1: Garten</strong>Die Hunde laufen mit und springen selbst.</figcaption>
+      </figure>
+      <h3 class="display-3 reveal" style="margin-top:72px">Feinschliff, der beim Scannen hilft</h3>
+      <ul class="list body-2 reveal" role="list" style="max-width:46em;margin-top:20px">
+        <li>Das Hauptmenü zeigt nur noch echte Seiten, Projekte und Lebenslauf, dazu Kontakt als Button. Vorher mischten sich Seiten und Sprungmarken wie Werdegang oder Skills. Jetzt ist Kontakt die einzige hervorgehobene Aktion.</li>
+        <li>Beide Case Studies haben eine Sprungnavigation, die beim Scrollen stehen bleibt und den aktuellen Abschnitt markiert. Wer nur Iteration und Fazit lesen will, ist mit einem Klick dort.</li>
+        <li>Die letzten runden Ecken, etwa am Lebenslauf-Button, sind jetzt Pixel-Ecken. Das System gilt überall.</li>
+        <li>Die Startseite zeigt nur noch Pfotenfinder. Diese Case Study steht in der Projektübersicht, zusammen mit einer Auswahl früherer Arbeiten aus Forschung und Entwicklung.</li>
+      </ul>
     </section>
 
     <!-- 06 Arbeit mit KI -->
@@ -351,6 +371,10 @@ no text-transform: uppercase; key/value facts are &lt;dl&gt; ...</pre>
           <li>Akzentfarbe Blau #2f5d8a mit rund 6,4:1 auf dem Hintergrund #f8f6f2, WCAG AA erfüllt.</li>
           <li>Klickflächen mindestens 44 px hoch.</li>
           <li>Alle Animationen respektieren „Bewegung reduzieren“.</li>
+          <li>Das Moodboard der Pfotenfinder-Case-Study ist für Screenreader als versteckte Tabelle mit neun Abschnitten beschrieben, statt in einem einzigen langen Alt-Text. Den Tipp gab mir meine Schwester.</li>
+          <li>Das vergrößerte Moodboard öffnet in einem nativen Dialog: Der Fokus bleibt darin, Escape oder der Schließen-Button führen zurück.</li>
+          <li>Die Kontraste der Kern-Farbpaare habe ich mit dem Colour Contrast Analyser gemessen und in der Pfotenfinder-Case-Study dokumentiert. Der orange Button erreicht auf Creme nur 1,9:1, erkennbar macht ihn der dunkle Rahmen mit 14,2:1 (WCAG 1.4.11).</li>
+          <li>Das Mini-Spiel ist vollständig per Tastatur bedienbar, und eine Beschreibung erklärt Screenreadern Ziel und Steuerung.</li>
         </ul>
       </div>
     </section>
@@ -363,14 +387,15 @@ no text-transform: uppercase; key/value facts are &lt;dl&gt; ...</pre>
           <h2 id="s8" class="display-2">Die Seite löst ein, was sie verspricht.</h2>
         </div>
         <div class="grid-auto" style="--min:300px">
-          <div class="dark-card reveal"><h3 class="display-3">Entwicklerseite belegt</h3><p>Öffentliches Repository, dokumentierte Commits und diese Case Study.</p></div>
+          <div class="dark-card reveal"><h3 class="display-3">Entwicklerseite belegt</h3><p>Öffentliches Repository, dokumentierte Commits, frühere Arbeiten aus Forschung und Entwicklung und diese Case Study.</p></div>
           <div class="dark-card reveal"><h3 class="display-3">Hintergrund einmal erzählt</h3><p>Im Werdegang. „Über mich“ zeigt Hunde, Garten, Fantasy und Ehrenamt.</p></div>
-          <div class="dark-card reveal"><h3 class="display-3">Persönlichkeit mit Absicht</h3><p>Statt Handschrift tragen Pixel-Art, Recursive Casual und kleine Details den Stil.</p></div>
+          <div class="dark-card reveal"><h3 class="display-3">Persönlichkeit mit Absicht</h3><p>Pixel-Art, Recursive Casual, ein Mini-Spiel und kleine Details tragen den Stil. Handschrift bleibt eine einzelne Randnotiz.</p></div>
           <div class="dark-card reveal"><h3 class="display-3">Case Study scannbar</h3><p>Pfotenfinder mit rund 1.500 Wörtern, Wireframes, Flows und Video weiter vorn.</p></div>
           <div class="dark-card reveal"><h3 class="display-3">Kein generischer Look</h3><p>Typische KI-Muster entfernt, eigene Bausteine ergänzt.</p></div>
+          <div class="dark-card reveal"><h3 class="display-3">Schneller zum Ziel</h3><p>Ein Menü mit drei Einträgen und eine Sprungnavigation in jeder Case Study.</p></div>
         </div>
         <figure class="shot reveal" style="margin-top:56px">
-          <img src="../assets/img/portfolio-startseite-dunkel.webp" width="1366" height="860" loading="lazy" alt="">
+          <img src="../assets/img/portfolio-startseite-dunkel.webp" width="1366" height="860" loading="lazy" alt="Die Startseite im dunklen Modus: schlankes Menü mit Projekte, Lebenslauf und Kontakt-Button, links die Headline mit dem Code-Chip, rechts der Pixel-Avatar mit dem Button „Spielen“.">
         </figure>
       </div>
     </section>
@@ -387,7 +412,7 @@ no text-transform: uppercase; key/value facts are &lt;dl&gt; ...</pre>
         <div class="panel panel--b reveal"><h3 class="display-3">Generisch und persönlich sind zwei Achsen</h3><p class="body-2">Ich habe zuerst beides zusammen reduziert. Erst danach habe ich gezielt Persönlichkeit zurückgeholt.</p></div>
         <div class="panel panel--c reveal"><h3 class="display-3">Tests finden, was Reviews übersehen</h3><p class="body-2">Der zu kleine „CV“-Link und die Buttons unter dem ersten Screen fielen erst bei 1366 × 768 auf.</p></div>
         <div class="panel reveal"><h3 class="display-3">Feedback gewichten</h3><p class="body-2">Bei Widersprüchen bin ich der Person mit der meisten Hiring-Erfahrung gefolgt, statt alles halb umzusetzen.</p></div>
-        <div class="panel panel--ink reveal"><h3 class="display-3">Als Nächstes</h3><p class="body-2">Eine dritte Case Study und die Kontrastwerte aller Farbpaare dokumentieren.</p></div>
+        <div class="panel panel--ink reveal"><h3 class="display-3">Als Nächstes</h3><p class="body-2">Die dritte Case Study ist in Arbeit: PLIX als AI-first Redesign. Danach ein 10-Sekunden-Test mit drei bis fünf Personen.</p></div>
       </div>
     </section>
 

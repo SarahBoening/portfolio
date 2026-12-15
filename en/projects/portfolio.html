@@ -102,7 +102,7 @@
         <div class="stats">
           <div class="stat reveal"><p class="stat__number">14</p><p>pages, 7 each in German and English, light and dark</p></div>
           <div class="stat reveal"><p class="stat__number">0</p><p>cookies, trackers and external requests</p></div>
-          <div class="stat reveal"><p class="stat__number">60</p><p>commits and 6 pull requests by mid-December, public on GitHub</p></div>
+          <div class="stat reveal"><p class="stat__number">80+</p><p>commits and 7 pull requests by mid-December, public on GitHub</p></div>
           <div class="stat reveal"><p class="stat__number">4</p><p>style iterations and one rejected mockup</p></div>
         </div>
       </div>
@@ -291,14 +291,34 @@
       </ol>
       <div class="split" style="margin-top:72px">
         <figure class="shot shot--narrow reveal">
-          <img src="../../assets/img/portfolio-code-ide.webp" width="660" height="520" loading="lazy" alt="The hero headline in light and dark: the word Code appears as “&lt;Code/&gt;” in syntax colours on a dark editor background, with a blinking cursor.">
+          <img src="../../assets/img/portfolio-code-ide.webp" width="660" height="520" loading="lazy" alt="The hero headline in light and dark: the word Code appears as “&lt;Code/&gt;” in syntax colours on a dark editor background, in the first version still with a blinking cursor.">
         </figure>
         <div class="stack reveal">
           <h3 class="display-3">A detail that shows what I stand for</h3>
-          <p class="body-2">The word “Code” in the hero looks like it does in a code editor, with syntax colours and a blinking cursor.</p>
+          <p class="body-2">The word “Code” in the hero looks like it does in a code editor, with syntax colours. I removed the blinking cursor from the first version again: next to the headline, it was too restless.</p>
           <p class="body-2"><strong>What I left out:</strong> A running animation in the journey section would have suited the pixel art. I left it out on purpose: the figures are too small there, the movement would be hard to see, and next to blinking, waving and wagging it would be one animation too many.</p>
         </div>
       </div>
+
+      <h3 class="kicker case-sub">After launch</h3>
+      <div class="stack reveal" style="max-width:46em">
+          <h3 class="display-3">From “you can play with that a lot” to an actual game</h3>
+          <p class="body-2">Daria called the pixel avatar “super cute, you can play with that a lot”. Now, at the push of a button, my pixel figure runs through four worlds in the hero with our two dogs: garden, code, research and design. My career path as an endless runner.</p>
+          <p class="body-2">Three concepts were on the table: a dog walk, a run through my career path and a sticky-note platformer. I combined the strongest parts. After the first play tests, I changed two things: jump height now depends on how long you press, and sticky notes are collected instead of bumped from below.</p>
+          <p class="body-2"><strong>Guardrails:</strong> the game must not get in the way of anyone who just wants to scan. It only starts via the “Play” button, Escape ends it, and it is controlled with the space bar, arrow key or a tap. With “reduce motion”, it runs slower and without parallax. Scores stay in memory, without cookies.</p>
+          <p class="body-2">The handwritten note I rejected in round two is back as the only exception: “Psst … I can run, too!” points to the button, so it has a job.</p>
+      </div>
+      <figure class="shot reveal" style="margin-top:40px">
+          <img src="../../assets/img/portfolio-hero-spiel.webp" width="1152" height="410" loading="lazy" alt="The mini-game in the hero: my pixel figure runs across the lawn in front of a garden fence, the two pixel dogs behind her, paw prints to collect floating ahead. World and score at the top, the “End game” button below.">
+          <figcaption><strong>World 1: Garden</strong>The dogs run along and jump on their own.</figcaption>
+      </figure>
+      <h3 class="display-3 reveal" style="margin-top:72px">Polish that helps scanning</h3>
+      <ul class="list body-2 reveal" role="list" style="max-width:46em;margin-top:20px">
+        <li>The main menu now only shows real pages, Projects and CV, plus Contact as a button. Before, pages and jump links like Journey or Skills were mixed. Now Contact is the only highlighted action.</li>
+        <li>Both case studies have a jump navigation that stays in place while scrolling and marks the current section. If you only want to read Iteration and Takeaways, you are one click away.</li>
+        <li>The last rounded corners, for example on the CV button, are now pixel corners. The system applies everywhere.</li>
+        <li>The home page now only shows Pfotenfinder. This case study lives on the projects page, together with a selection of earlier work from research and development.</li>
+      </ul>
     </section>
 
     <!-- 06 Working with AI -->
@@ -351,6 +371,10 @@ no text-transform: uppercase; key/value facts are &lt;dl&gt; ...</pre>
           <li>Accent blue #2f5d8a at about 6.4:1 on the background #f8f6f2, meeting WCAG AA.</li>
           <li>Click targets at least 44 px tall.</li>
           <li>All animations respect “reduce motion”.</li>
+          <li>For screen readers, the Pfotenfinder mood board is described as a hidden table with nine sections instead of one long alt text. The tip came from my sister.</li>
+          <li>The enlarged mood board opens in a native dialog: focus stays inside, and Escape or the close button lead back.</li>
+          <li>I measured the contrast of the core colour pairs with the Colour Contrast Analyser and documented it in the Pfotenfinder case study. The orange button only reaches 1.9:1 on cream; its dark border at 14.2:1 makes it recognisable (WCAG 1.4.11).</li>
+          <li>The mini-game is fully keyboard accessible, and a description explains its goal and controls to screen readers.</li>
         </ul>
       </div>
     </section>
@@ -363,14 +387,15 @@ no text-transform: uppercase; key/value facts are &lt;dl&gt; ...</pre>
           <h2 id="s8" class="display-2">The site delivers what it promises.</h2>
         </div>
         <div class="grid-auto" style="--min:300px">
-          <div class="dark-card reveal"><h3 class="display-3">Developer side proven</h3><p>Public repository, documented commits and this case study.</p></div>
+          <div class="dark-card reveal"><h3 class="display-3">Developer side proven</h3><p>Public repository, documented commits, earlier work from research and development, and this case study.</p></div>
           <div class="dark-card reveal"><h3 class="display-3">Background told once</h3><p>In the journey section. “About me” shows dogs, garden, fantasy and volunteering.</p></div>
-          <div class="dark-card reveal"><h3 class="display-3">Personality on purpose</h3><p>Instead of handwriting, pixel art, Recursive Casual and small details carry the style.</p></div>
+          <div class="dark-card reveal"><h3 class="display-3">Personality on purpose</h3><p>Pixel art, Recursive Casual, a mini-game and small details carry the style. Handwriting stays a single margin note.</p></div>
           <div class="dark-card reveal"><h3 class="display-3">Scannable case study</h3><p>Pfotenfinder at about 1,500 words, with wireframes, flows and video further up.</p></div>
           <div class="dark-card reveal"><h3 class="display-3">No generic look</h3><p>Typical AI patterns removed, my own building blocks added.</p></div>
+          <div class="dark-card reveal"><h3 class="display-3">Faster to the point</h3><p>A menu with three items and a jump navigation in every case study.</p></div>
         </div>
         <figure class="shot reveal" style="margin-top:56px">
-          <img src="../../assets/img/portfolio-startseite-dunkel.webp" width="1366" height="860" loading="lazy" alt="">
+          <img src="../../assets/img/portfolio-startseite-dunkel.webp" width="1366" height="860" loading="lazy" alt="The home page in dark mode: lean menu with Projects, CV and a Contact button, the headline with the code chip on the left, the pixel avatar with the play button on the right (German version).">
         </figure>
       </div>
     </section>
@@ -387,7 +412,7 @@ no text-transform: uppercase; key/value facts are &lt;dl&gt; ...</pre>
         <div class="panel panel--b reveal"><h3 class="display-3">Generic and personal are two axes</h3><p class="body-2">At first I reduced both together. Only then did I deliberately bring personality back.</p></div>
         <div class="panel panel--c reveal"><h3 class="display-3">Tests find what reviews miss</h3><p class="body-2">The tiny “CV” link and the buttons below the first screen only showed up at 1366 × 768.</p></div>
         <div class="panel reveal"><h3 class="display-3">Weighing feedback</h3><p class="body-2">Where feedback conflicted, I followed the person with the most hiring experience instead of half-doing everything.</p></div>
-        <div class="panel panel--ink reveal"><h3 class="display-3">Next up</h3><p class="body-2">A third case study and documenting the contrast values of all colour pairs.</p></div>
+        <div class="panel panel--ink reveal"><h3 class="display-3">Next up</h3><p class="body-2">The third case study is in progress: PLIX as an AI-first redesign. After that, a 10-second test with three to five people.</p></div>
       </div>
     </section>
 
