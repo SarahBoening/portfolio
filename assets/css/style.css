@@ -847,19 +847,16 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 
 /* Das Wort "Code" im Hero in der Mono-Variante */
-/* … und zwar so, als stünde es in einer IDE: dunkler Editor, Syntax-Farbe, blinkender Cursor */
+/* … und zwar so, als stünde es in einer IDE: dunkler Editor, Syntax-Farbe (ohne blinkenden Cursor: zu unruhig) */
 .code-word {
   display: inline-block; padding: 0.06em 0.22em 0.1em; margin-inline: 0.04em; vertical-align: 0.06em;
   font-family: var(--font-mono); font-variation-settings: "MONO" 1; font-weight: 700; font-size: 0.78em; line-height: 1.1; letter-spacing: 0;
   background: #1e2230; color: #c3e88d; clip-path: var(--pix-sm);
 }
+/* Ausgleich für den entfernten Cursor: hält den deutschen Zeilenumbruch (text-wrap: balance) wie bisher */
+.code-word:lang(de) { margin-right: 0.18em; }
 .code-word::before { content: "<"; content: "<" / ""; color: #89ddff; }
 .code-word::after { content: "/>"; content: "/>" / ""; color: #89ddff; }
-.code-word .caret { display: inline-block; width: 0.08em; height: 0.95em; margin-left: 0.06em; vertical-align: -0.1em; background: #ffcb6b; }
-@media (prefers-reduced-motion: no-preference) {
-  .code-word .caret { animation: caret 1.1s steps(1, end) infinite; }
-}
-@keyframes caret { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 :root[data-theme="dark"] .code-word { background: #0f121a; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .code-word { background: #0f121a; } }
 
