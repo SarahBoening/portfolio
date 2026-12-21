@@ -23,9 +23,11 @@
     <div class="header-island">
       <a class="brand" href="../../en/index.html">Sarah Böning</a>
       <nav class="nav" aria-label="Main navigation">
-          <a href="../../en/projects.html" aria-current="page">Work</a>
-          <a href="../../en/cv.html">CV</a>
-          <a class="btn btn--ink nav__cta" href="../../en/index.html#contact">Contact</a>
+          <ul role="list">
+            <li><a href="../../en/projects.html" aria-current="page">Work</a></li>
+            <li><a href="../../en/cv.html">CV</a></li>
+            <li><a class="btn btn--ink nav__cta" href="../../en/index.html#contact">Contact</a></li>
+          </ul>
       </nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language">
@@ -43,9 +45,11 @@
     </div>
   </header>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Main navigation">
-    <a href="../../en/projects.html" aria-current="page">Work</a>
-    <a href="../../en/cv.html">CV</a>
-    <a href="../../en/index.html#contact">Contact</a>
+    <ul role="list">
+      <li><a href="../../en/projects.html" aria-current="page">Work</a></li>
+      <li><a href="../../en/cv.html">CV</a></li>
+      <li><a href="../../en/index.html#contact">Contact</a></li>
+    </ul>
   </nav>
 
   <main id="inhalt">
@@ -60,7 +64,7 @@
           <p class="lead lead--lg">How people and shelter animals find each other, before the heart alone decides.</p>
           <dl class="case-meta">
             <div><dt class="kicker">My role</dt><dd>Solo: UX research, strategy, interaction &amp; visual design</dd></div>
-            <div><dt class="kicker">Timeframe</dt><dd>August to November 2026</dd></div>
+            <div><dt class="kicker">Timeframe</dt><dd>August to December 2026</dd></div>
           </dl>
         </div>
         <!-- Pfotenfinder im Einsatz: eingebettet in die Vermittlungsseite des Vereins (Figma, Vereinsversion) -->
@@ -107,7 +111,7 @@
             <div class="core" style="gap:16px;padding:36px">
               <p class="body-2">Amber had to go back after a single day because her new family gave her no peace to settle in. This is what the call for help sounded like:</p>
               <blockquote class="quote">Can anyone help? Amber is being returned after one day because the adopters won't give her any peace to settle in.</blockquote>
-              <figcaption style="padding:0">From the circle around Ein Herz für Streuner e.V., where I volunteer (translated)</figcaption>
+              <figcaption style="padding:0">From the circle around <span lang="de">Ein Herz für Streuner e.V.</span>, where I volunteer (translated)</figcaption>
             </div>
           </figure>
         </div>
@@ -271,7 +275,7 @@
                   <tr><th scope="row">First UI drafts</th><td>A “How it works” box with three steps and two animal cards with a placeholder image, a save heart and notes such as “good with cats” or “very active”.</td></tr>
                   <tr><th scope="row">Logo</th><td>A house with a paw and a heart, next to the word mark “Pfotenfinder” in brown handwriting.</td></tr>
                   <tr><th scope="row">Existing shelter websites</th><td>Screenshots of adoption sites as reference.</td></tr>
-                  <tr><th scope="row">Buttons and icons</th><td>An orange primary button “Pfoten finden” (find paws), “Next” in grey (inactive) and orange, “Back” in white, plus several icons.</td></tr>
+                  <tr><th scope="row">Buttons and icons</th><td>An orange primary button “<span lang="de">Pfoten finden</span>” (find paws), “Next” in grey (inactive) and orange, “Back” in white, plus several icons.</td></tr>
                   <tr><th scope="row">Imagery</th><td>Two warm animal photos representing the success: a dog looking out of a car window and a cat snuggling up to a dog in the grass.</td></tr>
                   <tr><th scope="row">Typography</th><td>Handwriting for a personal touch, a calm, modern typeface for trustworthy information and body text.</td></tr>
                 </tbody>
@@ -357,8 +361,8 @@
       <div class="split">
         <div class="stack reveal">
           <p class="eyebrow">09 · Association version</p>
-          <h2 id="s9" class="display-2">Adapted for Ein Herz für Streuner e.V.</h2>
-          <p class="lead">For Ein Herz für Streuner e.V. I switched Pfotenfinder to the association's colours, its real animals and its real processes. It shows that “module, not portal” holds up in practice.</p>
+          <h2 id="s9" class="display-2">Adapted for <span lang="de">Ein Herz für Streuner e.V.</span></h2>
+          <p class="lead">For <span lang="de">Ein Herz für Streuner e.V.</span> I switched Pfotenfinder to the association's colours, its real animals and its real processes. It shows that “module, not portal” holds up in practice.</p>
           <p class="body-2">The association's self-disclosure runs through PetOffice, with no interface. Instead of faking an integration, Pfotenfinder ends with an honest handover: “Ready for Murphy?” shows your answers to look up and then leads to the self-disclosure at the association.</p>
         </div>
         <figure class="wire-single reveal"><img src="../../assets/img/pfotenfinder-verein-uebergabe.webp" width="804" height="1748" loading="lazy" alt=""></figure>
@@ -428,7 +432,7 @@
       <div class="grid-auto" style="--min:240px">
         <div class="panel reveal"><h3 class="display-3">Emotion is part of the decision</h3><p class="body-2">The blind date idea would have worked on paper. The matching uses the photo, but at the right point.</p></div>
         <div class="panel panel--c reveal"><h3 class="display-3">Check the setup and the words first</h3><p class="body-2">A wrong prototype version and the word “Passung” (fit) slowed the test down. Today I check both beforehand.</p></div>
-        <div class="panel panel--ink reveal"><h3 class="display-3">Next up</h3><p class="body-2">First the hi-fi round with 5 people. After that I will build Pfotenfinder myself with coding agents: architecture, matching algorithm, automatic import of the animals from the association's website and the integration at Ein Herz für Streuner. A pilot there establishes the return rate as a baseline.</p></div>
+        <div class="panel panel--ink reveal"><h3 class="display-3">Next up</h3><p class="body-2">First the hi-fi round with 5 people. After that I will build Pfotenfinder myself with coding agents: architecture, matching algorithm, automatic import of the animals from the association's website and the integration at <span lang="de">Ein Herz für Streuner</span>. A pilot there establishes the return rate as a baseline.</p></div>
       </div>
     </section>
 
@@ -448,9 +452,11 @@
   <footer class="site-footer">
     <p>© 2026 Sarah Böning · No cookies, no tracking. Just content.</p>
     <nav aria-label="Legal">
-      <a href="../../en/legal-notice.html">Legal notice</a>
-      <a href="../../en/privacy.html">Privacy</a>
-      <a href="https://www.sitelock.com/verify.php?site=sarahboening.de" rel="noopener noreferrer" target="_blank">SiteLock verified</a>
+      <ul role="list">
+        <li><a href="../../en/legal-notice.html">Legal notice</a></li>
+        <li><a href="../../en/privacy.html">Privacy</a></li>
+        <li><a href="https://www.sitelock.com/verify.php?site=sarahboening.de" rel="noopener noreferrer" target="_blank">SiteLock verified</a></li>
+      </ul>
     </nav>
   </footer>
 </div>

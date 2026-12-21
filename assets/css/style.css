@@ -370,7 +370,11 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 }
 .brand { font-family: var(--font-site); font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; white-space: nowrap; }
 .brand:hover { color: var(--accent); }
-.nav { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 600; }
+.nav { display: flex; align-items: center; font-size: 15px; font-weight: 600; }
+/* Links als echte Liste (ul/li, WCAG 1.3.1); role="list" hält die Semantik in Safari trotz list-style: none. */
+.nav > ul, .mobile-nav > ul, .site-footer nav > ul, .work__links { list-style: none; margin: 0; padding: 0; }
+.nav > ul { display: flex; align-items: center; gap: 26px; }
+.nav li, .site-footer li, .work__links > li { display: flex; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; color: var(--text); text-decoration: none; transition: color 0.5s var(--ease); }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
 /* Kontakt als kleiner Pixel-Button: Aktion, kein weiterer Seitenlink.
@@ -411,19 +415,20 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: rotate(-45deg); width: 18px; }
 .mobile-nav {
   position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; justify-content: center;
-  padding: 120px 32px 48px; gap: 8px;
+  padding: 120px 32px 48px;
   background: var(--bg);
   opacity: 0; visibility: hidden; transition: opacity 0.6s var(--ease), visibility 0s linear 0.6s;
 }
+.mobile-nav > ul { display: flex; flex-direction: column; gap: 8px; }
 .mobile-nav.is-open { opacity: 1; visibility: visible; transition: opacity 0.6s var(--ease); }
 .mobile-nav a {
-  font-family: var(--font-site); font-size: 36px; font-weight: 600; color: var(--text); text-decoration: none;
+  display: block; font-family: var(--font-site); font-size: 36px; font-weight: 600; color: var(--text); text-decoration: none;
   padding: 6px 0; opacity: 0; transform: translateY(32px);
   transition: transform 0.8s var(--ease), opacity 0.8s var(--ease);
 }
 .mobile-nav.is-open a { opacity: 1; transform: none; }
-.mobile-nav.is-open a:nth-child(2) { transition-delay: 0.05s; }
-.mobile-nav.is-open a:nth-child(3) { transition-delay: 0.1s; }
+.mobile-nav.is-open li:nth-child(2) a { transition-delay: 0.05s; }
+.mobile-nav.is-open li:nth-child(3) a { transition-delay: 0.1s; }
 
 /* Footer */
 .site-footer {
@@ -431,7 +436,7 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px;
   font-size: 15px; color: var(--muted);
 }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.site-footer nav > ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .site-footer a { color: var(--muted); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 .site-footer a:hover { color: var(--text); }
 
@@ -620,6 +625,10 @@ figcaption { padding: 14px 16px 6px; font-size: 15px; color: var(--muted); }
 .case-top { padding-block: clamp(48px, 6vw, 88px) clamp(72px, 8vw, 112px); }
 .case-intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: clamp(40px, 5vw, 72px); align-items: center; }
 .case-intro .case-meta { margin-top: 4px; }
+/* Case-Study-Titel nie automatisch trennen: Schriftgröße folgt der Spaltenbreite (cqi), damit das Wort bis 320px in eine Zeile passt */
+.case-intro > .stack { container-type: inline-size; }
+.case-intro h1 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+.case-intro .display-1--xl { font-size: min(clamp(56px, 7vw, 104px), 18cqi); }
 .case-intro .case-hero { padding: clamp(24px, 4vw, 48px); }
 /* Sprungnavigation: eine Zeile, bleibt unter dem Header kleben. Gleiche Höhe in Ruhe und beim Kleben, damit nichts springt. */
 .case-top { padding-bottom: clamp(32px, 4vw, 48px); }
