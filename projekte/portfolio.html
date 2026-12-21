@@ -22,9 +22,11 @@
     <div class="header-island">
       <a class="brand" href="../index.html">Sarah Böning</a>
       <nav class="nav" aria-label="Hauptnavigation">
-          <a href="../projekte.html" aria-current="page">Projekte</a>
-          <a href="../lebenslauf.html">Lebenslauf</a>
-          <a class="btn btn--ink nav__cta" href="../index.html#kontakt">Kontakt</a>
+          <ul role="list">
+            <li><a href="../projekte.html" aria-current="page">Projekte</a></li>
+            <li><a href="../lebenslauf.html">Lebenslauf</a></li>
+            <li><a class="btn btn--ink nav__cta" href="../index.html#kontakt">Kontakt</a></li>
+          </ul>
       </nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Sprache">
@@ -42,9 +44,11 @@
     </div>
   </header>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Hauptnavigation">
-      <a href="../projekte.html" aria-current="page">Projekte</a>
-    <a href="../lebenslauf.html">Lebenslauf</a>
-    <a href="../index.html#kontakt">Kontakt</a>
+      <ul role="list">
+        <li><a href="../projekte.html" aria-current="page">Projekte</a></li>
+        <li><a href="../lebenslauf.html">Lebenslauf</a></li>
+        <li><a href="../index.html#kontakt">Kontakt</a></li>
+      </ul>
   </nav>
 
   <main id="inhalt">
@@ -114,14 +118,14 @@
         <div class="stack reveal">
           <p class="eyebrow">01 · Ausgangslage</p>
           <h2 id="s1" class="display-2">Entwicklerin, aber ohne Beleg</h2>
-          <p class="body-2 body-lg">Auf eine Design-Stelle kommen laut unserer Trainerin Daria Tarawneh 600 bis 2.000 Bewerbungen. Hiring Manager scannen Portfolios zwischen zwei Meetings, oft auf einem kleinen Laptop mit Trackpad.</p>
-          <p class="body-2 body-lg">Ich bringe etwas mit, das viele Mitbewerberinnen nicht haben: einen Informatik-Master und Jahre als Entwicklerin und Data Scientist. Mein Portfolio hat diesen Vorteil zwar behauptet, aber nirgends gezeigt.</p>
+          <p class="body-2 body-lg">Auf eine Design-Stelle kommen laut unserer Trainerin Daria Tarawneh 600 bis 2.000 Bewerbungen. <span lang="en">Hiring Manager</span> scannen Portfolios zwischen zwei Meetings, oft auf einem kleinen Laptop mit Trackpad.</p>
+          <p class="body-2 body-lg">Ich bringe etwas mit, das viele Mitbewerberinnen nicht haben: einen Informatik-Master und Jahre als Entwicklerin und <span lang="en">Data Scientist</span>. Mein Portfolio hat diesen Vorteil zwar behauptet, aber nirgends gezeigt.</p>
         </div>
         <div class="panel reveal">
           <h3 class="display-3">Meine Anforderungen aus dem eigenen Brief</h3>
           <ul class="list body-2" role="list">
             <li>In 3–5 Sekunden klar machen, wer ich bin, mit Kontakt-Button im ersten Screen</li>
-            <li>Der Weg von der Wissenschaft über Entwicklung und Data Science zum Product Design</li>
+            <li>Der Weg von der Wissenschaft über Entwicklung und <span lang="en">Data Science</span> zum Product Design</li>
             <li>Barrierefrei, Deutsch und Englisch, hell und dunkel, mobil und Desktop</li>
             <li>Datenschutz ohne Kompromiss: keine Cookies, kein Datensammeln, „kein Stalking ermöglichen“</li>
             <li>Wartbarer, sauberer Code</li>
@@ -243,10 +247,10 @@
       <div class="section-head reveal">
         <p class="eyebrow">05 · Iteration</p>
         <h2 id="s5" class="display-2">Erst zu generisch, dann zu steril</h2>
-        <p class="lead">Nach dem Merge sah ich die Seite mit Darias Begriff im Kopf an: AI Slop. Mein Prompt an Claude Code war kurz.</p>
+        <p class="lead">Nach dem Merge sah ich die Seite mit Darias Begriff im Kopf an: <span lang="en">AI Slop</span>. Mein Prompt an Claude Code war kurz.</p>
       </div>
       <div class="quotes" style="margin-top:0;margin-bottom:40px">
-        <figure class="reveal"><blockquote>„Redesigne alles, damit es weniger nach AI Slop aussieht.“</blockquote><figcaption>Mein Prompt</figcaption></figure>
+        <figure class="reveal"><blockquote>„Redesigne alles, damit es weniger nach <span lang="en">AI Slop</span> aussieht.“</blockquote><figcaption>Mein Prompt</figcaption></figure>
       </div>
       <p class="body-2 reveal" style="max-width:46em">Bevor wir etwas geändert haben, habe ich die Seite auf generische Muster analysiert: Glas-Navigation, Pillen-Chips, schwebende Badges um den Avatar, Hintergrund-Blobs, Einblenden mit Unschärfe, drei gleiche nummerierte Karten, runde Schriften und Satzpointen wie „nicht X, sondern Y“. Daraus entstanden drei Richtungen:</p>
       <ol class="hypo">
@@ -389,7 +393,7 @@ no text-transform: uppercase; key/value facts are &lt;dl&gt; ...</pre>
         <div class="panel panel--b reveal"><h3 class="display-3">Generisch und persönlich getrennt prüfen</h3><p class="body-2">Ich habe zuerst beides zusammen reduziert. Erst danach habe ich gezielt Persönlichkeit zurückgeholt.</p></div>
         <div class="panel panel--c reveal"><h3 class="display-3">Tests finden, was Reviews übersehen</h3><p class="body-2">Der zu kleine „CV“-Link und die Buttons unter dem ersten Screen fielen erst bei 1366 × 768 auf.</p></div>
         <div class="panel reveal"><h3 class="display-3">Feedback gewichten</h3><p class="body-2">Bei Widersprüchen bin ich der Person mit der meisten Hiring-Erfahrung gefolgt.</p></div>
-        <div class="panel panel--ink reveal"><h3 class="display-3">Als Nächstes</h3><p class="body-2">Die dritte Case Study ist in Arbeit: PLIX als AI-first Redesign. Danach ein 10-Sekunden-Test mit drei bis fünf Personen.</p></div>
+        <div class="panel panel--ink reveal"><h3 class="display-3">Als Nächstes</h3><p class="body-2">Die dritte Case Study ist in Arbeit: PLIX als <span lang="en">AI-first</span> Redesign. Danach ein 10-Sekunden-Test mit drei bis fünf Personen.</p></div>
       </div>
     </section>
 
@@ -409,9 +413,11 @@ no text-transform: uppercase; key/value facts are &lt;dl&gt; ...</pre>
   <footer class="site-footer">
     <p>© 2026 Sarah Böning</p>
     <nav aria-label="Rechtliches">
-      <a href="../impressum.html">Impressum</a>
-      <a href="../datenschutz.html">Datenschutz</a>
-      <a href="https://www.sitelock.com/verify.php?site=sarahboening.de" rel="noopener noreferrer" target="_blank">SiteLock-geprüft</a>
+      <ul role="list">
+        <li><a href="../impressum.html">Impressum</a></li>
+        <li><a href="../datenschutz.html">Datenschutz</a></li>
+        <li><a href="https://www.sitelock.com/verify.php?site=sarahboening.de" rel="noopener noreferrer" target="_blank">SiteLock-geprüft</a></li>
+      </ul>
     </nav>
   </footer>
 </div>

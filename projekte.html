@@ -22,9 +22,11 @@
     <div class="header-island">
       <a class="brand" href="index.html">Sarah Böning</a>
       <nav class="nav" aria-label="Hauptnavigation">
-          <a href="projekte.html" aria-current="page">Projekte</a>
-          <a href="lebenslauf.html">Lebenslauf</a>
-          <a class="btn btn--ink nav__cta" href="index.html#kontakt">Kontakt</a>
+          <ul role="list">
+            <li><a href="projekte.html" aria-current="page">Projekte</a></li>
+            <li><a href="lebenslauf.html">Lebenslauf</a></li>
+            <li><a class="btn btn--ink nav__cta" href="index.html#kontakt">Kontakt</a></li>
+          </ul>
       </nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Sprache">
@@ -42,9 +44,11 @@
     </div>
   </header>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Hauptnavigation">
-      <a href="projekte.html" aria-current="page">Projekte</a>
-    <a href="lebenslauf.html">Lebenslauf</a>
-    <a href="index.html#kontakt">Kontakt</a>
+      <ul role="list">
+        <li><a href="projekte.html" aria-current="page">Projekte</a></li>
+        <li><a href="lebenslauf.html">Lebenslauf</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
   </nav>
 
   <main id="inhalt">
@@ -98,7 +102,7 @@
             </div>
             <div class="project-card__body">
               <p class="eyebrow">In Arbeit</p>
-              <h2 class="display-3">PLIX, neu gedacht: ein AI-first Redesign</h2>
+              <h2 class="display-3">PLIX, neu gedacht: ein <span lang="en">AI-first</span> Redesign</h2>
               <p class="body-2">PLIX ist die Pipeline aus meiner Forschungszeit, die Werte aus technischen PDFs herauszieht (unten bei OntoHuman). Ich denke sie als AI-first-Produkt neu. Die Case Study entsteht gerade.</p>
             </div>
           </div>
@@ -123,7 +127,7 @@
             <p class="body-2">Ein Werkzeug, mit dem Fachleute prüfen und korrigieren, was automatisch aus technischen PDFs herausgelesen wird. Mein Teil im Paper: PLIX, die Pipeline, die die Werte aus den Dokumenten herauszieht.</p>
             <p class="meta">Mitautorin · Springer LNCS · CDVE 2022</p>
           </div>
-          <p class="work__links"><a class="work-link" href="https://doi.org/10.1007/978-3-031-16538-2_7" rel="noopener noreferrer">Paper ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="work-link" href="https://doi.org/10.5281/zenodo.6597263" rel="noopener noreferrer">PLIX-Code ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></p>
+          <ul class="work__links" role="list"><li><a class="work-link" href="https://doi.org/10.1007/978-3-031-16538-2_7" rel="noopener noreferrer">Paper ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a class="work-link" href="https://doi.org/10.5281/zenodo.6597263" rel="noopener noreferrer">PLIX-Code ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li></ul>
         </li>
         <li class="work">
           <p class="work__when"><span class="work__year">2022</span><span class="work__type">Projektleitung</span></p>
@@ -132,7 +136,7 @@
             <p class="body-2">Eine Oberfläche, mit der man Parameter zweier Schnittstellen per Bedeutung einander zuordnet. Ein Forschungsprojekt, das ich geleitet habe.</p>
             <p class="meta">NFDI4Ing Seed Fund · Poster · Software auf Zenodo</p>
           </div>
-          <p class="work__links"><a class="work-link" href="https://elib.dlr.de/189325/" rel="noopener noreferrer">Poster ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="work-link" href="https://doi.org/10.5281/zenodo.6641652" rel="noopener noreferrer">Code ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></p>
+          <ul class="work__links" role="list"><li><a class="work-link" href="https://elib.dlr.de/189325/" rel="noopener noreferrer">Poster ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a class="work-link" href="https://doi.org/10.5281/zenodo.6641652" rel="noopener noreferrer">Code ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li></ul>
         </li>
         <li class="work">
           <p class="work__when"><span class="work__year">2018</span><span class="work__type">App</span></p>
@@ -141,7 +145,7 @@
             <p class="body-2">Android-App, die Stadtplan, Radkarte und ÖPNV-Plan als halbtransparente Lupen übereinanderlegt. Im Kursteam habe ich die App gebaut und am Abschlussbericht mitgeschrieben.</p>
             <p class="meta">Kursprojekt · Bauhaus-Universität Weimar · Java</p>
           </div>
-          <p class="work__links"><a class="work-link" href="https://github.com/SarahBoening/CityLens" rel="noopener noreferrer">Code ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></p>
+          <ul class="work__links" role="list"><li><a class="work-link" href="https://github.com/SarahBoening/CityLens" rel="noopener noreferrer">Code ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li></ul>
         </li>
         <li class="work">
           <p class="work__when"><span class="work__year">2019–2020</span><span class="work__type">Code</span></p>
@@ -150,7 +154,7 @@
             <p class="body-2">BERT auf rund 2 Millionen Java-Dateien trainiert, um Code vorherzusagen. Dazu kamen eigene Skripte zum Testen der Modelle und eine Variante mit Java-Schlüsselwörtern im Vokabular.</p>
             <p class="meta">Masterarbeit und HiWi-Stelle · Python · PyTorch</p>
           </div>
-          <p class="work__links"><a class="work-link" href="https://github.com/SarahBoening/BERTTraining" rel="noopener noreferrer">Code ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></p>
+          <ul class="work__links" role="list"><li><a class="work-link" href="https://github.com/SarahBoening/BERTTraining" rel="noopener noreferrer">Code ansehen<span class="visually-hidden"> (externer Link)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li></ul>
         </li>
       </ul>
       <p class="earlier__all">Alles Weitere:
@@ -164,9 +168,11 @@
   <footer class="site-footer">
     <p>© 2026 Sarah Böning</p>
     <nav aria-label="Rechtliches">
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="https://www.sitelock.com/verify.php?site=sarahboening.de" rel="noopener noreferrer" target="_blank">SiteLock-geprüft</a>
+      <ul role="list">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="https://www.sitelock.com/verify.php?site=sarahboening.de" rel="noopener noreferrer" target="_blank">SiteLock-geprüft</a></li>
+      </ul>
     </nav>
   </footer>
 </div>
