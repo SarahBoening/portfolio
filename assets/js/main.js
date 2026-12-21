@@ -29,6 +29,20 @@
     syncThemeButton();
   }
 
+  /* Gespeicherte Wahl erneut anwenden: Beim Zurück/Vor-Blättern holt der
+     Browser die Seite oft unverändert aus dem Zwischenspeicher (bfcache),
+     dann läuft theme-init.js nicht noch einmal und die Seite zeigt den alten
+     Modus. Ebenso, wenn in einem anderen Tab umgeschaltet wurde. */
+  function applySavedTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) { /* egal */ }
+    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+    else delete root.dataset.theme;
+    syncThemeButton();
+  }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) applySavedTheme(); });
+  window.addEventListener("storage", function (e) { if (e.key === "theme" || e.key === null) applySavedTheme(); });
+
   /* ---------- Mobiles Menü ---------- */
   var menuToggle = document.querySelector(".menu-toggle");
   var mobileNav = document.getElementById("mobile-nav");
